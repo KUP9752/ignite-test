@@ -7,6 +7,8 @@ const tedFields: TedField[] = [
     'publication-number',
     'publication-date',
     'notice-type',
+    // BT-701 and BT-04: the same UUIDs oeffentlichevergabe.de gives a German notice and its procedure
+    'notice-identifier',
     'procedure-identifier',
     'buyer-name',
     'winner-name'
