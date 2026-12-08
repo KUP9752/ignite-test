@@ -1,7 +1,8 @@
 import { pgTable, text, timestamp } from "drizzle-orm/pg-core";
 import { plainDate } from "./columns";
 
-// the latest day loaded per source; the daily sync carries on from the day after
+// per source, the latest day the hourly plan has queued for the last time; each plan queues the days
+// after it through today. A queued day is loaded, still waiting in the queue, or in the dead letter queue.
 export const sourceCursor = pgTable('sourceCursor', {
     source: text().primaryKey(),
     lastLoadedOn: plainDate().notNull(),

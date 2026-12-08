@@ -57,6 +57,7 @@
         "@ignite/shared": "workspace:*",
         "@ignite/sources": "workspace:*",
         "pg-boss": "^12.41.0",
+        "remeda": "^2.62.4",
       },
       "devDependencies": {
         "@types/bun": "^1.4.5",
