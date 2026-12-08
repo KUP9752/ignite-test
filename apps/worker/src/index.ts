@@ -1,0 +1,16 @@
+import { db } from '@ignite/db';
+import { startBoss, stopBoss } from './boss';
+
+await startBoss();
+console.info('[worker] started');
+
+const shutdown = async (signal: NodeJS.Signals) => {
+    console.info(`[worker] ${signal}: stopping`);
+    await stopBoss().catch(error => console.error('[worker] stop failed', error));
+    // pg-boss leaves the client it was handed open
+    await db.$client.close();
+    process.exit(0);
+};
+
+process.once('SIGTERM', shutdown);
+process.once('SIGINT', shutdown);
