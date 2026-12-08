@@ -1,0 +1,22 @@
+{
+  "name": "@ignite/sources",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "generate": "openapi-ts",
+    "typecheck": "bun check",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@ignite/shared": "workspace:*",
+    "fast-xml-parser": "^5.12.1",
+    "valibot": "^1.6.0"
+  },
+  "devDependencies": {
+    "@hey-api/openapi-ts": "^0.99.0",
+    "@types/bun": "^1.4.5"
+  }
+}

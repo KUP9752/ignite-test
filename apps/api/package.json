@@ -1,13 +1,25 @@
 {
   "name": "@ignite/api",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "scripts": {
-    "dev": "bun run --hot src/index.ts"
+    "dev": "bun --env-file=../../.env --hot src/index.ts",
+    "start": "bun src/index.ts",
+    "typecheck": "bun check",
+    "test": "bun test"
   },
   "dependencies": {
-    "hono": "^5.0.0"
+    "@hono/valibot-validator": "^0.6.2",
+    "@ignite/db": "workspace:*",
+    "@ignite/shared": "workspace:*",
+    "hono": "^5.0.0",
+    "valibot": "^1.6.0"
   },
   "devDependencies": {
     "@hono/cli": "^1.0.0",
-    "@types/bun": "latest"
+    "@types/bun": "^1.4.5"
   }
 }

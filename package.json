@@ -1,18 +1,26 @@
 {
   "name": "ignite",
-  "type": "module",
   "private": true,
-  "devDependencies": {
-    "@types/bun": "latest"
-  },
-  "peerDependencies": {
-    "typescript": "^7.0.2"
-  },
-  "scripts": {
-    "typecheck": "bun check"
-  }, 
+  "type": "module",
   "workspaces": [
     "apps/*",
     "packages/*"
-  ]
+  ],
+  "scripts": {
+    "dev": "bun run --filter '*' dev",
+    "build": "bun run --filter @ignite/web build",
+    "typecheck": "bun run --filter '*' typecheck",
+    "test": "bun test",
+    "db:generate": "bun run --filter @ignite/db generate",
+    "db:check": "bun run --filter @ignite/db check",
+    "db:migrate": "bun run --filter @ignite/db migrate",
+    "sources:generate": "bun run --filter @ignite/sources generate",
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "stack": "docker compose --profile app up --build"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "~7.0.2"
+  }
 }
