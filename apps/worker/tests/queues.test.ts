@@ -1,0 +1,31 @@
+import { describe, expect, test } from 'bun:test';
+import { readJobData, type QueueData } from '../src/queues';
+
+// what pg-boss hands back: the data went in through JSON.stringify and comes out as parsed JSON
+const stored = (data: object): unknown => JSON.parse(JSON.stringify(data));
+
+describe('readJobData', () => {
+    test('a fetch-day job gets its day back as a PlainDate', () => {
+        const sent: QueueData['notices.fetch-day'] = { source: 'ted', day: Temporal.PlainDate.from('2024-02-29') };
+
+        const read = readJobData('notices.fetch-day', stored(sent));
+
+        expect(read.source).toBe('ted');
+        expect(read.day).toBeInstanceOf(Temporal.PlainDate);
+        expect(read.day.toString()).toBe('2024-02-29');
+    });
+
+    test('a dead-lettered fetch-day job reads the same way', () => {
+        const sent: QueueData['notices.fetch-day.failed'] = { source: 'ted', day: Temporal.PlainDate.from('2024-01-05') };
+
+        expect(readJobData('notices.fetch-day.failed', stored(sent)).day.toString()).toBe('2024-01-05');
+    });
+
+    test('a day that is not ISO text fails the job', () => {
+        expect(() => readJobData('notices.fetch-day', { source: 'ted', day: '05.01.2024' })).toThrow();
+    });
+
+    test('data missing a field fails the job', () => {
+        expect(() => readJobData('notices.plan', {})).toThrow();
+    });
+});

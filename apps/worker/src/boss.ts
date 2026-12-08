@@ -9,7 +9,7 @@ import {
     type SendOptions,
     type WorkOptions,
 } from 'pg-boss';
-import { queues, type QueueData, type QueueName } from './queues';
+import { queues, readJobData, type QueueData, type QueueName } from './queues';
 
 // shares @ignite/db's Bun SQL pool; pg-boss keeps its own tables in the pgboss schema
 export const boss = new PgBoss({ db: fromBunSql(db.$client) });
@@ -33,8 +33,7 @@ export const startBoss = async () => {
 // docker gives a container 10s after SIGTERM: stop taking jobs and let running ones finish within 8s
 export const stopBoss = () => boss.stop({ graceful: true, timeout: 8_000 });
 
-// The helpers below tie a queue's name to the data its jobs carry, so a send or a worker can't mix them up.
-
+// helpers to tie queue names to jobs' data
 export const sendJob = <Q extends QueueName>(name: Q, data: QueueData[Q], options?: SendOptions) =>
     boss.send(name, data, options);
 
@@ -49,8 +48,11 @@ export type JobHandler<Q extends QueueName> = (job: Job<QueueData[Q]>) => Promis
 // transactional and perJobResults change the handler's shape; neither is used here
 export type QueueWorkOptions = Omit<WorkOptions, 'transactional' | 'perJobResults'>;
 
-/** Works a queue job by job. With a batchSize over 1, a job that throws fails its whole batch. */
+/**
+ * Works a queue job by job, reading each job's data back through the queue's schema first.
+ * Data that doesn't fit fails the job. With a batchSize over 1, a job that throws fails its whole batch
+ */
 export const workQueue = <Q extends QueueName>(name: Q, options: QueueWorkOptions, handle: JobHandler<Q>) =>
-    boss.work<QueueData[Q]>(name, options, async jobs => {
-        for (const job of jobs) await handle(job);
+    boss.work<unknown>(name, options, async jobs => {
+        for (const job of jobs) await handle({ ...job, data: readJobData(name, job.data) });
     });

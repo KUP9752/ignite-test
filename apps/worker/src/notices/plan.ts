@@ -13,6 +13,7 @@ export const planNotices: JobHandler<'notices.plan'> = async ({ data: { source }
     const { startDay } = sourceAdapter(source);
     const today = Temporal.Now.plainDateISO(noticeTimeZone);
 
+    // transaction so the moving of the cursor is atomic and rolled back on cancellation/faliure
     const plan = await db.transaction(async tx => {
         const [cursor] = await tx
             .select({ lastLoadedOn: sourceCursor.lastLoadedOn })
@@ -22,11 +23,11 @@ export const planNotices: JobHandler<'notices.plan'> = async ({ data: { source }
         const plan = planDays({ startDay, lastLoadedOn: cursor?.lastLoadedOn, today });
 
         if (!isEmpty(plan.days)) {
-            const jobs = plan.days.map(planned => {
-                const day = planned.toString();
-                return { data: { source, day }, singletonKey: `${source}:${day}` };
-            });
-            // a day still queued or running from an earlier run is skipped, as the queue allows one job per key
+            const jobs = plan.days.map(day => ({
+                data: { source, day },
+                singletonKey: `${source}:${day}`
+            }));
+            // one job per key, so a day still queued or running from an earlier run is skipped
             await insertJobs('notices.fetch-day', jobs, { db: fromDrizzle(tx, sql) });
         }
 

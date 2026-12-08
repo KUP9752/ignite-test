@@ -8,10 +8,9 @@ import type { JobHandler } from '../boss';
  * source and external id, and a refetch only rewrites a notice whose payload has changed.
  */
 export const fetchNoticeDay: JobHandler<'notices.fetch-day'> = async ({ data: { source, day } }) => {
-    const notices = await sourceAdapter(source).fetchDay(Temporal.PlainDate.from(day));
+    const notices = await sourceAdapter(source).fetchDay(day);
 
     if (isEmpty(notices)) {
-        // nothing published that day, such as a weekend
         console.info(`[notices.fetch-day] ${source} ${day}: no notices`);
         return;
     }
@@ -19,10 +18,12 @@ export const fetchNoticeDay: JobHandler<'notices.fetch-day'> = async ({ data: { 
     await db
         .insert(rawNotice)
         .values(notices)
+        // new: insert
+        // already in with same payload, skip
+        // already in with new payload, update
         .onConflictDoUpdate({
             target: [rawNotice.source, rawNotice.externalId],
             set: { payload: sql`excluded."payload"`, fetchedAt: sql`now()` },
-            // open days are fetched every hour: leave notices that haven't changed untouched
             setWhere: sql`${rawNotice.payload} is distinct from excluded."payload"`,
         });
 

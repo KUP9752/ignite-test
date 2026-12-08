@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { planDays, type DayPlan } from './days';
+import { planDays, type DayPlan } from '../../src/notices/days';
 
 const day = (iso: string) => Temporal.PlainDate.from(iso);
 

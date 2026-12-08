@@ -1,6 +1,5 @@
 import { isNullish, times } from 'remeda';
 
-/** The register holds German notices, so a notice's day is a day in German time. */
 export const noticeTimeZone = 'Europe/Berlin';
 
 /**
@@ -33,7 +32,9 @@ const laterOf = (a: Temporal.PlainDate, b: Temporal.PlainDate) =>
  * The cursor then moves to the last day before the open days, and never moves back.
  */
 export const planDays = ({ startDay, lastLoadedOn, today }: DayPlanInput): DayPlan => {
-    const from = isNullish(lastLoadedOn) ? startDay : laterOf(startDay, lastLoadedOn.add({ days: 1 }));
+    const from = isNullish(lastLoadedOn)
+        ? startDay
+        : laterOf(startDay, lastLoadedOn.add({ days: 1 }));
     const lastClosedDay = today.subtract({ days: openDayCount });
 
     return {

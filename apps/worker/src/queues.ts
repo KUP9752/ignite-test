@@ -1,24 +1,40 @@
 import type { Queue } from 'pg-boss';
+import * as v from 'valibot';
 
-/** A calendar day as ISO text, e.g. 2024-01-05. Job data is stored as JSON, so days travel as strings. */
-export type IsoDay = string;
+// pg-boss stores job data with JSON.stringify, so a value goes in as its JSON (a PlainDate as its
+// ISO text, through toJSON) and comes back as plain JSON: each queue's schema turns it back into
+// the types its handlers work with
 
-export type PlanNotices = { source: string };
-export type FetchNoticeDay = { source: string; day: IsoDay };
+/** A calendar day: ISO text in the stored JSON, a Temporal.PlainDate in a handler. */
+const plainDay = v.pipe(v.string(), v.isoDate(), v.transform(text => Temporal.PlainDate.from(text)));
 
-/** What the jobs on each queue carry. */
-export type QueueData = {
-    'notices.plan': PlanNotices;
-    'notices.fetch-day': FetchNoticeDay;
-    'notices.fetch-day.failed': FetchNoticeDay;
+const planNotices = v.object({ source: v.string() });
+const fetchNoticeDay = v.object({ source: v.string(), day: plainDay });
+
+const schemas = {
+    'notices.plan': planNotices,
+    'notices.fetch-day': fetchNoticeDay,
+    'notices.fetch-day.failed': fetchNoticeDay,
 };
+
+/** What the jobs on each queue carry, as a sender passes it and a handler receives it. */
+export type QueueData = { [Q in keyof typeof schemas]: v.InferOutput<(typeof schemas)[Q]> };
 
 export type QueueName = keyof QueueData;
 
+// the same schemas, typed per queue so a lookup by a generic queue name still knows its output
+const queueSchemas: { [Q in QueueName]: v.GenericSchema<unknown, QueueData[Q]> } = schemas;
+
+/** Reads a job's data back from its stored JSON; throws when it doesn't fit the queue's schema. */
+export const readJobData = <Q extends QueueName>(name: Q, data: unknown): QueueData[Q] => {
+    const schema: v.GenericSchema<unknown, QueueData[Q]> = queueSchemas[name];
+    return v.parse(schema, data);
+};
+
 type QueueDefinition = Queue & { name: QueueName; deadLetter?: QueueName };
 
-const minutes = (count: number) => count * 60;
-const days = (count: number) => count * 86_400;
+const minutes = (seconds: number) => seconds * 60;
+const days = (seconds: number) => seconds * 86_400;
 
 /**
  * Every queue the worker uses, created at start-up in this order:
