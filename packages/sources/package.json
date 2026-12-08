@@ -9,7 +9,8 @@
     "generate": "openapi-ts",
     "typecheck": "bun check",
     "test": "bun test",
-    "smoke:oeffentlichevergabe": "bun scripts/oeffentlichevergabe-smoke.ts"
+    "smoke:oeffentlichevergabe": "bun scripts/oeffentlichevergabe-smoke.ts",
+    "census:platforms": "bun scripts/platform-census.ts"
   },
   "dependencies": {
     "@ignite/shared": "workspace:*",
