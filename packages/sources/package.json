@@ -8,7 +8,8 @@
   "scripts": {
     "generate": "openapi-ts",
     "typecheck": "bun check",
-    "test": "bun test"
+    "test": "bun test",
+    "smoke:oeffentlichevergabe": "bun scripts/oeffentlichevergabe-smoke.ts"
   },
   "dependencies": {
     "@ignite/shared": "workspace:*",
