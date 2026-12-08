@@ -1,0 +1,70 @@
+name: ignite
+
+## shared app parts
+x-app: &app
+  build: .
+  env_file: .env
+  environment:
+    # Overrides the localhost values in .env: inside the network, services use each other's names.
+    DATABASE_URL: postgres://postgres:${POSTGRES_PASS}@db:5432/ignite
+    TIKA_URL: http://tika:9998
+    DOCUMENTS_DIR: /data/documents
+  volumes:
+    - documents:/data/documents
+  profiles: [app]
+  restart: unless-stopped
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: ignite
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASS:?set POSTGRES_PASS in .env}
+    ports:
+      - 127.0.0.1:15432:5432
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ignite"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  tika:
+    image: apache/tika:latest-full
+    ports:
+      - 127.0.0.1:9998:9998
+    restart: unless-stopped
+
+  # ── apps (profile: app) ─────────────────────────────────
+  migrate:
+    <<: *app
+    command: bun packages/db/src/migrate.ts
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *app
+    command: bun apps/api/src/index.ts
+    ports:
+      - 5000:5000
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *app
+    command: bun apps/worker/src/index.ts
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      tika:
+        condition: service_started
+
+volumes:
+  postgres_data:
+  documents:
