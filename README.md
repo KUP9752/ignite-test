@@ -1,0 +1,53 @@
+# Requirements
+A tool that keeps a register of German tender notices up to date, categories every notice
+against search sets, and shows which private companies are behind the matches.
+
+## Sources and Register
+- Load German notices from TED into your own register. Start with a backfill of past
+notices, then keep loading new notices as they are published, without manual steps.
+
+- Add further tender platforms as sources. Find out which platforms matter and tell us
+how you found them. The same tender appearing on several sources is one record in
+the register.
+
+- Fetch the original tender documents wherever a notice links to them and use their
+content in the evaluation — not only the notice text.
+
+## Search sets
+- A search set is a named set of criteria that defines what to look for. Search sets are
+configuration, not code: a user must be able to add or change a search set without
+changing the program.
+
+- Build two search sets:
+    1. Forschungszulage: signs of R&D and innovation work in the tender.
+    2. A second search set that a user defines.
+
+- The Forschungszulage is only one of the schemes and topics we look for. The tool
+must handle any number of search sets.
+
+## Categorisation and companies
+- Categorize every notice against every search set. For each result, show the evidence:
+the passage and the document that led to it.
+
+- Link notices to the private companies involved, in both roles: companies that issue
+tenders and companies that win them. The same company across notices and sources
+is one record.
+
+- When someone enters a company name, show its notices, its role in each, the search
+set results, and how its matching activity develops over time.
+Display the results clearly — a basic UI, a table, or formatted terminal output. The format
+matters less than the clarity.
+Define your own test cases. Tell us why you chose them and what they show.
+
+## IF YOU WANT TO GO FURTHER
+1. Evaluate how to identify further sources for tenders issued by private companies
+1. Rank companies per search set and flag those with growing matching activity as hot
+prospects
+1. Let the user filter by region, sector, contract value or date, across many companies
+at once
+1. Send an alert when a new notice matches a search set
+1. Add CSV export so the sales team can pull data into a spreadsheet
+1. Measure how good the categorization is — for example on a sample you label by
+hand
+These stretch goals are suggestions. Add your own if you see something useful, we didn't list.
+
