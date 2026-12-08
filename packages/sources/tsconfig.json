@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    // the generated fetch client is written against the DOM fetch types (BodyInit, RequestInit)
+    "lib": ["ESNext", "DOM"],
+    "types": ["bun"]
+  },
+  "include": ["src", "openapi-ts.config.ts"]
+}
