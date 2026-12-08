@@ -1,3 +1,23 @@
+# Running
+Needs a `.env` in the repo root.
+
+```sh
+bun install
+bun run infra:up    # postgres, tika
+bun run db:migrate
+bun run --filter @ignite/worker dev
+bun run --filter @ignite/api dev
+bun run --filter @ignite/web dev
+```
+
+`bun run dev` starts all three, `bun run stack` runs everything in docker.
+
+The worker backfills TED from 2023-10-25 on its first run. To load only recent days, set a fake cursor first:
+
+```sql
+insert into "sourceCursor" (source, "lastLoadedOn") values ('ted', '2026-11-30');
+```
+
 # Requirements
 A tool that keeps a register of German tender notices up to date, categories every notice
 against search sets, and shows which private companies are behind the matches.
