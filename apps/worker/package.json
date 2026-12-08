@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@ignite/db": "workspace:*",
+    "@ignite/documents": "workspace:*",
     "@ignite/shared": "workspace:*",
     "@ignite/sources": "workspace:*",
     "pg-boss": "^12.41.0",

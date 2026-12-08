@@ -2,6 +2,7 @@ import { db, rawNotice, sql } from '@ignite/db';
 import { sourceAdapter } from '@ignite/sources';
 import { isEmpty } from 'remeda';
 import type { JobHandler } from '../boss';
+import { linkNoticeDocuments } from '../documents/link';
 
 /**
  * Fetches one day of one source into rawNotice. Safe to repeat: a notice is one row per
@@ -28,4 +29,6 @@ export const fetchNoticeDay: JobHandler<'notices.fetch-day'> = async ({ data: { 
         });
 
     console.info(`[notices.fetch-day] ${source} ${day}: ${notices.length} notices`);
+
+    await linkNoticeDocuments(source, notices);
 };
