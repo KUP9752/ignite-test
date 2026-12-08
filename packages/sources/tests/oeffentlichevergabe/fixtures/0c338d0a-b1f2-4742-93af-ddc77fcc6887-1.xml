@@ -1,0 +1,185 @@
+<cn:ContractNotice xmlns:cn="urn:oasis:names:specification:ubl:schema:xsd:ContractNotice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:efac="http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1" xmlns:efbc="http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1" xmlns:efext="http://data.europa.eu/p27/eforms-ubl-extensions/1" xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2">
+   <cbc:UBLVersionID>2.3</cbc:UBLVersionID>
+   <cbc:CustomizationID>eforms-sdk-0.1</cbc:CustomizationID>
+   <cbc:ID>0c338d0a-b1f2-4742-93af-ddc77fcc6887</cbc:ID>
+   <cbc:ContractFolderID>2ec1e6a5-ac71-4434-8413-f1285812f17c</cbc:ContractFolderID>
+   <cbc:IssueDate>2026-12-07+01:00</cbc:IssueDate>
+   <cbc:IssueTime>16:09:30+01:00</cbc:IssueTime>
+   <cbc:VersionID>1</cbc:VersionID>
+   <cbc:RequestedPublicationDate>2026-12-07</cbc:RequestedPublicationDate>
+   <cbc:RegulatoryDomain>de-vob</cbc:RegulatoryDomain>
+   <cbc:NoticeTypeCode listName="competition">cn-standard</cbc:NoticeTypeCode>
+   <cbc:NoticeLanguageCode>DEU</cbc:NoticeLanguageCode>
+   <cac:ContractingParty>
+      <cac:Party>
+         <cac:PartyName>
+            <cbc:Name languageID="DEU">Amt für Immobilien- und Baumanagement Magdeburg, Zentraleinheit Vergabe</cbc:Name>
+         </cac:PartyName>
+         <cac:PostalAddress>
+            <cbc:StreetName>Otto-Hahn-Straße 1</cbc:StreetName>
+            <cbc:CityName>Magdeburg</cbc:CityName>
+            <cbc:PostalZone>39014</cbc:PostalZone>
+            <cac:Country>
+               <cbc:IdentificationCode>DEU</cbc:IdentificationCode>
+            </cac:Country>
+         </cac:PostalAddress>
+         
+         <cac:ServiceProviderParty>
+            <cbc:ServiceTypeCode listName="organisation-role">ted-esen</cbc:ServiceTypeCode>
+            <cac:Party>
+               <cbc:EndpointID>http://bescha.bund.de:9930:DE122268496</cbc:EndpointID>
+               <cac:PartyName>
+                  <cbc:Name>Beschaffungsamt des BMI</cbc:Name>
+               </cac:PartyName>
+               <cac:PostalAddress>
+                  <cbc:StreetName>Brühler Str. 3</cbc:StreetName>
+                  <cbc:CityName>Bonn</cbc:CityName>
+                  <cbc:PostalZone>53119</cbc:PostalZone>
+                  <cbc:CountrySubentityCode listName="nuts">DEA22</cbc:CountrySubentityCode>
+                  <cac:Country>
+                     <cbc:IdentificationCode>DEU</cbc:IdentificationCode>
+                  </cac:Country>
+               </cac:PostalAddress>
+               <cac:PartyLegalEntity>
+                  <cbc:CompanyID>0204: 991-1405-10</cbc:CompanyID>
+               </cac:PartyLegalEntity>
+               
+            </cac:Party>
+         </cac:ServiceProviderParty>
+      </cac:Party>
+   </cac:ContractingParty>
+   <cac:TenderingTerms>
+      <cac:TenderValidityPeriod>
+         <cbc:DurationMeasure unitCode="DAY">30</cbc:DurationMeasure>
+      </cac:TenderValidityPeriod>
+   </cac:TenderingTerms>
+   <cac:TenderingProcess>
+      <cbc:ProcedureCode listName="procurement-procedure-type">de-open</cbc:ProcedureCode>
+   </cac:TenderingProcess>
+   <cac:ProcurementProject>
+      <cbc:ID schemeName="InternalID">NBB-2026-0470</cbc:ID>
+      <cbc:Name languageID="DEU">Elb-Havel-Kaserne Havelberg, WE: 04103, Neubau Wache Süd, Geb. 154, Wilsnacker Str. 50, 39539 Havelberg (NBB-2026-0470)</cbc:Name>
+      <cbc:Description languageID="DEU">Erw. Rohbau für den Neubau einer Wache (Grundfläche ca. 11m x 17m, ohne Keller, eingeschossig) bestehend aus
+- Baustelleneinrichtung
+- offene Wasserhaltung
+- Fassadengerüst 300m²
+- Erdarbeiten 350m³
+- Grundleitungen Abwasseranlagen
+- Betonarbeiten 100m³
+- Mauerarbeiten 420m²
+- Abdichtungsarbeiten 220m²
+- Dämmungsarbeiten 500m²
+- Estricharbeiten 150m²
+- Innenputzarbeiten 460m²</cbc:Description>
+      <cbc:ProcurementTypeCode listName="contract-nature">works</cbc:ProcurementTypeCode>
+      <cbc:Note languageID="DEU">Fertigstellung oder Dauer der Leistungen: 01.09.2027</cbc:Note>
+      <cac:MainCommodityClassification>
+         <cbc:ItemClassificationCode listName="cpv">45000000</cbc:ItemClassificationCode>
+      </cac:MainCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+         <cbc:ItemClassificationCode listName="cpv">43000000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+         <cbc:ItemClassificationCode listName="cpv">44000000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:AdditionalCommodityClassification>
+         <cbc:ItemClassificationCode listName="cpv">71000000</cbc:ItemClassificationCode>
+      </cac:AdditionalCommodityClassification>
+      <cac:RealizedLocation>
+         <cbc:Description languageID="DEU">Elb-Havel-Kaserne Havelberg
+Wilsnacker Str. 50
+39539 Havelberg</cbc:Description>
+      </cac:RealizedLocation>
+   </cac:ProcurementProject>
+   <cac:ProcurementProjectLot>
+      <cbc:ID schemeName="Lot">LOT-0000</cbc:ID>
+      <cac:TenderingTerms>
+         <ext:UBLExtensions>
+            <ext:UBLExtension>
+               <ext:ExtensionContent>
+                  <efext:EformsExtension>
+                     <efac:SelectionCriteria>
+                        <cbc:Description languageID="DEU">Bezug zum Formblatt: Das Formblatt 124 ist Inhalt der Vergabeunterlagen.</cbc:Description>
+                        <cbc:CalculationExpressionCode listName="usage">used</cbc:CalculationExpressionCode>
+                     </efac:SelectionCriteria>
+                  </efext:EformsExtension>
+               </ext:ExtensionContent>
+            </ext:UBLExtension>
+         </ext:UBLExtensions>
+         <cbc:VariantConstraintCode listName="permission">allowed</cbc:VariantConstraintCode>
+         <cbc:MultipleTendersCode>true</cbc:MultipleTendersCode>
+         <cac:RequiredFinancialGuarantee>
+            <cbc:GuaranteeTypeCode listName="required-guarantee">provisional</cbc:GuaranteeTypeCode>
+            <cbc:Description languageID="DEU">siehe Vergabeunterlagen</cbc:Description>
+         </cac:RequiredFinancialGuarantee>
+         <cac:CallForTendersDocumentReference>
+            <cbc:ID>No ID</cbc:ID>
+            <cbc:DocumentType>non-restricted-document</cbc:DocumentType>
+            <cac:Attachment>
+               <cac:ExternalReference>
+                  <cbc:URI>https://www.evergabe-online.de/tenderdetails.html?id=912575</cbc:URI>
+               </cac:ExternalReference>
+            </cac:Attachment>
+         </cac:CallForTendersDocumentReference>
+         
+         <cac:ContractExecutionRequirement>
+            <cbc:ExecutionRequirementCode listName="esignature-submission">false</cbc:ExecutionRequirementCode>
+         </cac:ContractExecutionRequirement>
+         <cac:AppealTerms>
+            <cac:PresentationPeriod>
+               <cbc:Description languageID="DEU">Nachprüfungsstelle: Ministerium der Finanzen des Landes Sachsen-Anhalt, Referat 35, Editharing 40, 39108 Magdeburg, Fax: 03 91/ 567 13 81; E-Mail: Fachaufsichtbundesbau@sachsen-anhalt.de</cbc:Description>
+            </cac:PresentationPeriod>
+         </cac:AppealTerms>
+         <cac:Language>
+            <cbc:ID>DEU</cbc:ID>
+         </cac:Language>
+         <cac:SecurityClearanceTerm>
+            <cbc:Code listName="required">false</cbc:Code>
+         </cac:SecurityClearanceTerm>
+      </cac:TenderingTerms>
+      <cac:TenderingProcess>
+         <cbc:SubmissionMethodCode listName="esubmission">required</cbc:SubmissionMethodCode>
+         <cac:TenderSubmissionDeadlinePeriod>
+            <cbc:EndDate>2027-01-13+01:00</cbc:EndDate>
+            <cbc:EndTime>10:00:00+01:00</cbc:EndTime>
+         </cac:TenderSubmissionDeadlinePeriod>
+      </cac:TenderingProcess>
+      <cac:ProcurementProject>
+         <cbc:ID schemeName="InternalID">NBB-2026-0470</cbc:ID>
+         <cbc:Name languageID="DEU">Elb-Havel-Kaserne Havelberg, WE: 04103, Neubau Wache Süd, Geb. 154, Wilsnacker Str. 50, 39539 Havelberg (NBB-2026-0470)</cbc:Name>
+         <cbc:Description languageID="DEU">Erw. Rohbau für den Neubau einer Wache (Grundfläche ca. 11m x 17m, ohne Keller, eingeschossig) bestehend aus
+- Baustelleneinrichtung
+- offene Wasserhaltung
+- Fassadengerüst 300m²
+- Erdarbeiten 350m³
+- Grundleitungen Abwasseranlagen
+- Betonarbeiten 100m³
+- Mauerarbeiten 420m²
+- Abdichtungsarbeiten 220m²
+- Dämmungsarbeiten 500m²
+- Estricharbeiten 150m²
+- Innenputzarbeiten 460m²</cbc:Description>
+         <cbc:Note languageID="DEU">Fertigstellung oder Dauer der Leistungen: 01.09.2027</cbc:Note>
+         <cac:MainCommodityClassification>
+            <cbc:ItemClassificationCode listName="cpv">45000000</cbc:ItemClassificationCode>
+         </cac:MainCommodityClassification>
+         <cac:AdditionalCommodityClassification>
+            <cbc:ItemClassificationCode listName="cpv">43000000</cbc:ItemClassificationCode>
+         </cac:AdditionalCommodityClassification>
+         <cac:AdditionalCommodityClassification>
+            <cbc:ItemClassificationCode listName="cpv">44000000</cbc:ItemClassificationCode>
+         </cac:AdditionalCommodityClassification>
+         <cac:AdditionalCommodityClassification>
+            <cbc:ItemClassificationCode listName="cpv">71000000</cbc:ItemClassificationCode>
+         </cac:AdditionalCommodityClassification>
+         <cac:RealizedLocation>
+            <cbc:Description languageID="DEU">Elb-Havel-Kaserne Havelberg
+Wilsnacker Str. 50
+39539 Havelberg</cbc:Description>
+         </cac:RealizedLocation>
+         <cac:PlannedPeriod>
+            <cbc:StartDate>2027-03-01</cbc:StartDate>
+         </cac:PlannedPeriod>
+      </cac:ProcurementProject>
+   </cac:ProcurementProjectLot>
+</cn:ContractNotice>
