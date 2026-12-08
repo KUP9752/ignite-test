@@ -74,6 +74,15 @@
         "drizzle-kit": "^0.31.11",
       },
     },
+    "packages/documents": {
+      "name": "@ignite/documents",
+      "dependencies": {
+        "remeda": "^2.62.4",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.4.5",
+      },
+    },
     "packages/shared": {
       "name": "@ignite/shared",
       "dependencies": {
@@ -247,6 +256,8 @@
     "@ignite/api": ["@ignite/api@workspace:apps/api"],
 
     "@ignite/db": ["@ignite/db@workspace:packages/db"],
+
+    "@ignite/documents": ["@ignite/documents@workspace:packages/documents"],
 
     "@ignite/shared": ["@ignite/shared@workspace:packages/shared"],
 
