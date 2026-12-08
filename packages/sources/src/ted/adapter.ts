@@ -1,0 +1,61 @@
+import { isEmpty, isNullish } from "remeda";
+import type { RawNoticeInput, SourceAdapter } from "../adapter";
+import type { TedField } from ".";
+import { tedClient } from "./client";
+
+const tedFields: TedField[] = [
+    'publication-number',
+    'publication-date',
+    'notice-type',
+    'procedure-identifier',
+    'buyer-name',
+    'winner-name'
+]
+
+export const tedAdapter: SourceAdapter = {
+    source: 'ted',
+    startDay: Temporal.PlainDate.from('2023-10-25'),
+    fetchDay: async (day: Temporal.PlainDate) => {
+        const rows: RawNoticeInput[] = [];
+        let token: string | undefined;
+        do {
+            const queryDate = day.toString().replaceAll('-', '');
+
+            const { data, error } = await tedClient.notices.search({
+                body: {
+                    query: `buyer-country=DEU AND publication-date=${queryDate}`,
+                    fields: tedFields,
+                    limit: 250, // this is max according to swagger
+                    paginationMode: "ITERATION", // used with toke to iterate the pages of results
+                    iterationNextToken: token, // empty on first call with iteration!
+                }
+            })
+
+            if (!isNullish(error)) {
+                throw new Error(`TED search failed: ${JSON.stringify(error, null , 2)}`) 
+            }
+
+            const notices = data?.notices ?? [];
+
+            // TED's last iteration page is empty; break (not return) so the rows collected so far are returned
+            if (isEmpty(notices)) break;
+
+            
+            for (const notice of notices) {
+                rows.push({
+                    source: 'ted',
+                    externalId: notice["publication-number"]!, // must exist!
+                    publishedOn: day,
+                    payload: notice,
+                })
+            }
+
+            token = data?.iterationNextToken;
+
+        } while (!isNullish(token))
+        
+        return rows;
+        
+    }
+
+}

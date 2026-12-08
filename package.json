@@ -12,7 +12,7 @@
     "typecheck": "bun run --filter '*' typecheck",
     "test": "bun test",
     "db:generate": "bun run --filter @ignite/db generate",
-    "db:check": "bun run --filter @ignite/db check",
+    "db:check": "bun run --filter @ignite/db check:migrations",
     "db:migrate": "bun run --filter @ignite/db migrate",
     "sources:generate": "bun run --filter @ignite/sources generate",
     "infra:up": "docker compose up -d",
