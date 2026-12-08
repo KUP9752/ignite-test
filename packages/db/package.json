@@ -7,7 +7,7 @@
   },
   "scripts": {
     "generate": "drizzle-kit generate",
-    "check": "drizzle-kit check",
+    "check:migrations": "drizzle-kit check",
     "migrate": "bun --env-file=../../.env src/migrate.ts",
     "typecheck": "bun check"
   },
