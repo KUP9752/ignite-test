@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import type { NormalizedNotice } from '@ignite/sources';
-import { noticeKeys, planTenders, type StoredKey } from '../../src/tenders/plan';
+import { noticeKeys, planTenders, type StoredTenderKey } from '../../src/tenders/plan';
 
 const empty: NormalizedNotice = { lotTitles: [], lotDescriptions: [], cpv: [], regions: [], buyers: [], winners: [] };
 
@@ -40,7 +40,7 @@ describe('noticeKeys', () => {
     });
 });
 
-const stored = (key: string, tenderId: string, createdAt: string): StoredKey => ({
+const stored = (key: string, tenderId: string, createdAt: string): StoredTenderKey => ({
     key,
     tenderId,
     tenderCreatedAt: new Date(createdAt),

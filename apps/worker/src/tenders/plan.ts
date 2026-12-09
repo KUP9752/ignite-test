@@ -1,6 +1,7 @@
 import { linkKeyText, matchDocumentUrl, type DocumentLinkKey } from '@ignite/documents';
 import type { NormalizedNotice, NoticeDocuments } from '@ignite/sources';
 import { isDefined, unique } from 'remeda';
+import { groupByKeys } from '../grouping';
 
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -39,7 +40,7 @@ export const noticeKeys = ({ rawNoticeId, source, notice, documents }: NoticeToK
 
 export type KeyedNotice = { rawNoticeId: string; keys: string[] };
 
-export type StoredKey = { key: string; tenderId: string; tenderCreatedAt: Date };
+export type StoredTenderKey = { key: string; tenderId: string; tenderCreatedAt: Date };
 
 export type TenderGroup = {
     rawNoticeIds: string[];
@@ -50,44 +51,9 @@ export type TenderGroup = {
     mergedTenderIds: string[];
 };
 
-/**
- * Groups notices that share a key, directly or through other notices or stored tenders.
- * A group goes to the oldest tender among those it touches, so a tender keeps its id as notices join it.
- */
-export const planTenders = (notices: readonly KeyedNotice[], storedKeys: readonly StoredKey[]): TenderGroup[] => {
-    const parent = new Map<string, string>();
-    const root = (node: string): string => {
-        const next = parent.get(node);
-        if (!isDefined(next) || next === node) return node;
-        const found = root(next);
-        parent.set(node, found);
-        return found;
-    };
-    const join = (a: string, b: string) => {
-        const [rootA, rootB] = [root(a), root(b)];
-        if (rootA !== rootB) parent.set(rootA, rootB);
-    };
-
-    for (const { keys } of notices) for (const key of keys) join(keys[0]!, key);
-    for (const { key, tenderId } of storedKeys) join(key, `tender:${tenderId}`);
-
-    type Group = { rawNoticeIds: string[]; keys: Set<string>; tenders: Map<string, Date> };
-    const groups = new Map<string, Group>();
-    for (const { rawNoticeId, keys } of notices) {
-        const groupRoot = root(keys[0]!);
-        const group: Group = groups.get(groupRoot) ?? { rawNoticeIds: [], keys: new Set(), tenders: new Map() };
-        group.rawNoticeIds.push(rawNoticeId);
-        for (const key of keys) group.keys.add(key);
-        groups.set(groupRoot, group);
-    }
-    for (const { key, tenderId, tenderCreatedAt } of storedKeys) {
-        groups.get(root(key))?.tenders.set(tenderId, tenderCreatedAt);
-    }
-
-    return [...groups.values()].map(({ rawNoticeIds, keys, tenders }) => {
-        const [oldest, ...others] = [...tenders.entries()]
-            .sort(([idA, createdA], [idB, createdB]) => createdA.getTime() - createdB.getTime() || idA.localeCompare(idB))
-            .map(([tenderId]) => tenderId);
-        return { rawNoticeIds, keys: [...keys], tenderId: oldest, mergedTenderIds: others };
-    });
-};
+/** Groups notices that share a key, directly or through other notices or stored tenders. */
+export const planTenders = (notices: readonly KeyedNotice[], storedKeys: readonly StoredTenderKey[]): TenderGroup[] =>
+    groupByKeys(
+        notices.map(({ rawNoticeId, keys }) => ({ id: rawNoticeId, keys })),
+        storedKeys.map(({ key, tenderId, tenderCreatedAt }) => ({ key, ownerId: tenderId, ownerCreatedAt: tenderCreatedAt })),
+    ).map(({ ids, keys, ownerId, mergedOwnerIds }) => ({ rawNoticeIds: ids, keys, tenderId: ownerId, mergedTenderIds: mergedOwnerIds }));
