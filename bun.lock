@@ -66,6 +66,16 @@
         "@types/bun": "^1.4.5",
       },
     },
+    "packages/companies": {
+      "name": "@ignite/companies",
+      "dependencies": {
+        "@ignite/sources": "workspace:*",
+        "remeda": "^2.62.4",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.4.5",
+      },
+    },
     "packages/db": {
       "name": "@ignite/db",
       "dependencies": {
@@ -269,6 +279,8 @@
     "@hono/valibot-validator": ["@hono/valibot-validator@0.6.2", "", { "peerDependencies": { "hono": ">=3.9.0", "valibot": "^1.0.0 || ^1.0.0-beta.4 || ^1.0.0-rc" } }, "sha512-glBQW4okjgX4iabeaQXqwa79aGuZovxHMZTuWyCnoWyWH6v0z06OKnwvnHygZaIEeOgtXB29aCzIqQTUhU5yvg=="],
 
     "@ignite/api": ["@ignite/api@workspace:apps/api"],
+
+    "@ignite/companies": ["@ignite/companies@workspace:packages/companies"],
 
     "@ignite/db": ["@ignite/db@workspace:packages/db"],
 
