@@ -6,6 +6,7 @@
     "dev": "bun --env-file=../../.env --watch src/index.ts",
     "start": "bun src/index.ts",
     "documents:download": "bun --env-file=../../.env scripts/download-documents.ts",
+    "evaluations:measure": "bun --env-file=../../.env scripts/measure.ts",
     "typecheck": "bun check",
     "test": "bun test"
   },
