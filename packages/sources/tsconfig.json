@@ -5,5 +5,5 @@
     "lib": ["ESNext", "DOM"],
     "types": ["bun"]
   },
-  "include": ["src", "tests", "openapi-ts.config.ts"]
+  "include": ["src", "tests", "scripts", "openapi-ts.config.ts"]
 }

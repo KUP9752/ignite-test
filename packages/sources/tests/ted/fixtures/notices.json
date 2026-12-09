@@ -1,0 +1,756 @@
+{
+  "835303-2026": {
+    "organisation-post-code-tenderer": [
+      "40221",
+      "87448",
+      "87700",
+      "81829"
+    ],
+    "notice-type": "can-standard",
+    "publication-number": "835303-2026",
+    "result-value-notice": "20287835",
+    "winner-country": [
+      "DEU",
+      "DEU",
+      "DEU",
+      "DEU"
+    ],
+    "procedure-identifier": "6b606b96-b004-4831-bc88-1dd44504330a",
+    "buyer-country-sub": [
+      "DE712",
+      "DE300"
+    ],
+    "winner-identifier": [
+      "c656a353-00b0-493b-b15f-33767bdd06d1",
+      "a610abdc-ebed-4cb5-b585-12e84ff833f0",
+      "6aeab17c-e7be-4695-a92a-c83b3f850c10",
+      "9191435d-c80f-4a65-ab6a-7a541d4abc2e"
+    ],
+    "publication-date": "2026-12-02+01:00",
+    "winner-decision-date": [
+      "2026-11-13+01:00",
+      "2026-11-13+01:00",
+      "2026-11-13+01:00",
+      "2026-11-13+01:00"
+    ],
+    "contract-nature-main-proc": "services",
+    "organisation-country-tenderer": [
+      "DEU",
+      "DEU",
+      "DEU",
+      "DEU"
+    ],
+    "buyer-post-code": [
+      "60327",
+      "10557"
+    ],
+    "buyer-city": {
+      "mul": [
+        "Frankfurt Main",
+        "Berlin"
+      ]
+    },
+    "notice-identifier": "57aae853-ec26-44cd-88a3-7cd7f534f981",
+    "title-proc": {
+      "deu": "2.SBSS München, Rahmenvertrag Entsorgungsleistungen 2027 bis 2030"
+    },
+    "place-of-performance-subdiv-lot": [
+      "DE212"
+    ],
+    "organisation-city-tenderer": [
+      "Düsseldorf",
+      "Waltenhofen",
+      "Memmingen",
+      "München"
+    ],
+    "winner-city": [
+      "Düsseldorf",
+      "Waltenhofen",
+      "Memmingen",
+      "München"
+    ],
+    "winner-size": [
+      "large",
+      "large",
+      "large",
+      "medium"
+    ],
+    "buyer-country": [
+      "DEU",
+      "DEU"
+    ],
+    "description-lot": {
+      "deu": [
+        "2.SBSS München, Rahmenvertrag Entsorgungsleistungen 2027 bis 2030"
+      ]
+    },
+    "procedure-type": "neg-w-call",
+    "organisation-identifier-tenderer": [
+      "c656a353-00b0-493b-b15f-33767bdd06d1",
+      "a610abdc-ebed-4cb5-b585-12e84ff833f0",
+      "6aeab17c-e7be-4695-a92a-c83b3f850c10",
+      "9191435d-c80f-4a65-ab6a-7a541d4abc2e"
+    ],
+    "classification-cpv": [
+      "90500000",
+      "90500000"
+    ],
+    "buyer-name": {
+      "deu": [
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)",
+        "DB InfraGO AG – Geschäftsbereich Personenbahnhöfe (Bukr 11)"
+      ]
+    },
+    "organisation-name-tenderer": {
+      "deu": [
+        "REMEX GmbH",
+        "Geiger Boden- und - Baustoffkonzepte GmbH",
+        "RESULT-Recycling GmbH & Co. KG",
+        "BLUES Bayuwarische Logistik Umwelt - Entsorgungs Systeme GmbH"
+      ]
+    },
+    "buyer-internet-address": [
+      "http://www.deutschebahn.com/bieterportal/",
+      "http://www.deutschebahn.com/bieterportal/"
+    ],
+    "winner-name": {
+      "deu": [
+        "REMEX GmbH",
+        "Geiger Boden- und - Baustoffkonzepte GmbH",
+        "RESULT-Recycling GmbH & Co. KG",
+        "BLUES Bayuwarische Logistik Umwelt - Entsorgungs Systeme GmbH"
+      ]
+    },
+    "winner-post-code": [
+      "40221",
+      "87448",
+      "87700",
+      "81829"
+    ],
+    "result-value-cur-notice": "EUR",
+    "title-lot": {
+      "deu": [
+        "2.SBSS München, Rahmenvertrag Entsorgungsleistungen 2027 bis 2030"
+      ]
+    },
+    "description-proc": {
+      "deu": "2.SBSS München, Rahmenvertrag Entsorgungsleistungen 2027 bis 2030"
+    },
+    "buyer-identifier": [
+      "fb197f94-7578-4673-8a57-4642ae120532",
+      "a6ceb1fb-e3c6-459d-a608-8a792d7bf449"
+    ]
+  },
+  "835866-2026": {
+    "organisation-post-code-tenderer": [
+      "12489",
+      "30165"
+    ],
+    "notice-type": "can-social",
+    "publication-number": "835866-2026",
+    "winner-country": [
+      "DEU",
+      "DEU"
+    ],
+    "procedure-identifier": "cd8a437c-a899-49f2-a4fb-6e4222fb2ba5",
+    "buyer-country-sub": [
+      "DE300"
+    ],
+    "result-value-lot": [
+      "-1",
+      "-1",
+      "-1"
+    ],
+    "winner-identifier": [
+      "DE206934391_1",
+      "DE212798426_2"
+    ],
+    "publication-date": "2026-12-02+01:00",
+    "contract-nature-main-proc": "services",
+    "organisation-country-tenderer": [
+      "DEU",
+      "DEU"
+    ],
+    "buyer-post-code": [
+      "10969"
+    ],
+    "buyer-city": {
+      "mul": [
+        "Berlin"
+      ]
+    },
+    "notice-identifier": "8fa5e553-9f3e-44ff-9bcc-0a844e9b63cf",
+    "title-proc": {
+      "deu": "REZ BBSAT 16k"
+    },
+    "place-of-performance-subdiv-lot": [
+      "DE300",
+      "DE405",
+      "DE405"
+    ],
+    "organisation-city-tenderer": [
+      "Berlin",
+      "Hannover"
+    ],
+    "winner-city": [
+      "Berlin",
+      "Hannover"
+    ],
+    "buyer-legal-type": [
+      "body-pl-cga"
+    ],
+    "winner-size": [
+      "medium",
+      "large"
+    ],
+    "buyer-country": [
+      "DEU"
+    ],
+    "description-lot": {
+      "deu": [
+        "REZ BBSAT 16k",
+        "REZ BBSAT 16k",
+        "REZ BBSAT 16k"
+      ]
+    },
+    "result-value-cur-lot": [
+      "EUR"
+    ],
+    "procedure-type": "open",
+    "organisation-identifier-tenderer": [
+      "DE206934391_1",
+      "DE212798426_2"
+    ],
+    "classification-cpv": [
+      "80400000",
+      "80400000",
+      "80400000",
+      "80400000"
+    ],
+    "buyer-name": {
+      "deu": [
+        "Bundesagentur für Arbeit, Regionales Einkaufszentrum BB/SAT"
+      ]
+    },
+    "organisation-name-tenderer": {
+      "deu": [
+        "SBB Studienakademie gGmbH",
+        "SBH Nordost GmbH"
+      ]
+    },
+    "buyer-internet-address": [
+      "http://www.arbeitsagentur.de"
+    ],
+    "winner-name": {
+      "deu": [
+        "SBB Studienakademie gGmbH",
+        "SBH Nordost GmbH",
+        "SBH Nordost GmbH"
+      ]
+    },
+    "winner-post-code": [
+      "12489",
+      "30165"
+    ],
+    "title-lot": {
+      "deu": [
+        "901-26-16k-78177",
+        "901-26-16k-78177",
+        "901-26-16k-78177"
+      ]
+    },
+    "description-proc": {
+      "deu": "Konzeption und Durchführung der ganzheitlichen Betreuung nach § 16k des Sozialgesetzbuches Zweites Buch (SGB II) für ca. 19.500 Betreuungsstunden im Bezirk des Regionalen Einkaufszentrums Berlin-Brandenburg / Sachsen-Anhalt-Thüringen"
+    },
+    "buyer-identifier": [
+      "DE811458858"
+    ]
+  },
+  "835516-2026": {
+    "organisation-post-code-tenderer": [
+      "16244",
+      "34414",
+      "29227",
+      "52353",
+      "48455"
+    ],
+    "notice-type": "can-standard",
+    "publication-number": "835516-2026",
+    "winner-country": [
+      "DEU",
+      "DEU",
+      "DEU",
+      "DEU",
+      "DEU"
+    ],
+    "procedure-identifier": "f9d56cd9-61f5-482b-bbef-9baa5618d6ee",
+    "buyer-country-sub": [
+      "DEA11"
+    ],
+    "winner-identifier": [
+      "DE292236815",
+      "DE126711718",
+      "DE194948036",
+      "DE2354317441",
+      "HRB217191 Osnabrück"
+    ],
+    "publication-date": "2026-12-02+01:00",
+    "contract-nature-main-proc": "services",
+    "organisation-country-tenderer": [
+      "DEU",
+      "DEU",
+      "DEU",
+      "DEU",
+      "DEU"
+    ],
+    "buyer-post-code": [
+      "40474"
+    ],
+    "buyer-city": {
+      "mul": [
+        "Düsseldorf"
+      ]
+    },
+    "notice-identifier": "e7cb18f2-f3d7-4c20-a4a5-5c27d2d5689c",
+    "title-proc": {
+      "deu": "Bezugsverträge Kampfmittelbeseitigung Rheinland"
+    },
+    "place-of-performance-subdiv-lot": [
+      "DEA11",
+      "DEA11",
+      "DEA11",
+      "DEA11",
+      "DEA11",
+      "DEA11",
+      "DEA11",
+      "DEA11",
+      "DEA11",
+      "DEA11",
+      "DEA11",
+      "DEA11",
+      "DEA11",
+      "DEA11",
+      "DEA11",
+      "DEA11",
+      "DEA11"
+    ],
+    "organisation-city-tenderer": [
+      "Schorfheide",
+      "Warburg-Scherfede",
+      "Celle",
+      "Düren",
+      "Bad Bentheim"
+    ],
+    "winner-city": [
+      "Schorfheide",
+      "Warburg-Scherfede",
+      "Celle",
+      "Düren",
+      "Bad Bentheim"
+    ],
+    "buyer-legal-type": [
+      "ra"
+    ],
+    "winner-size": [
+      "small",
+      "medium",
+      "large",
+      "medium",
+      "medium"
+    ],
+    "buyer-country": [
+      "DEU"
+    ],
+    "description-lot": {
+      "deu": [
+        "Oberflächendetektion Magnetik < 15.000 qm im Regierungsbezirk Düsseldorf",
+        "Oberflächendetektion Magnetik < 15.000 qm im Regierungsbezirk Köln",
+        "Freilegen von Verdachtsmomenten < 15.000 qm im Regierungsbezirk Düsseldorf",
+        "Freilegen von Verdachtsmomenten < 15.000 qm im Regierungsbezirk Köln",
+        "Flächenräumung (alle Flächen ? 5.000 qm) in den Regierungsbezirken Düsseldorf und Köln",
+        "Flächenräumung (alle Flächen < 5000 qm) in den Regierungsbezirken Düsseldorf und Köln",
+        "Oberflächendetektion Elektromagnetik in den Regierungsbezirken Düsseldorf und Köln",
+        "Kleinbohrgerät für die Regierungsbezirke Düsseldorf und Köln",
+        "Oberflächendetektion Magnetik ? 15.000 qm für Regierungsbezirk Düsseldorf",
+        "Oberflächendetektion Magnetik ? 15.000 qm für Regierungsbezirk Köln nördlich der A4 und Stadtgebiet Köln",
+        "Oberflächendetektion Magnetik ? 15.000 qm für Regierungsbezirk Köln südlich der A4 ohne Stadtgebiet Köln",
+        "Freilegen von Verdachtsmomenten ? 15.000 qm im Regierungsbezirk Düsseldorf",
+        "Freilegen von Verdachtsmomenten ? 15.000 qm im Regierungsbezirk Köln nördlich der A4 und Stadtgebiet Köln",
+        "Freilegen von Verdachtsmomenten ? 15.000 qm im Regierungsbezirk Köln südlich der A4 ohne Stadtgebiet Köln",
+        "Verdachtspunkt im Regierungsbezirk Düsseldorf",
+        "Verdachtspunkt im Regierungsbezirk Köln rechtsrheinisch (ohne Stadtgebiet Bonn)",
+        "Verdachtspunkt im Regierungsbezirk Köln rechtsrheinisch (ohne Stadtgebiet Bonn)"
+      ]
+    },
+    "procedure-type": "open",
+    "organisation-identifier-tenderer": [
+      "DE292236815",
+      "DE126711718",
+      "DE194948036",
+      "DE2354317441",
+      "HRB217191 Osnabrück"
+    ],
+    "classification-cpv": [
+      "90523100",
+      "90523100",
+      "90523100",
+      "90523100",
+      "90523100",
+      "90523100",
+      "90523100",
+      "90523100",
+      "90523100",
+      "90523100",
+      "90523100",
+      "90523100",
+      "90523100",
+      "90523100",
+      "90523100",
+      "90523100",
+      "90523100",
+      "90523100"
+    ],
+    "buyer-name": {
+      "deu": [
+        "Bezirksregierung Düsseldorf"
+      ]
+    },
+    "organisation-name-tenderer": {
+      "deu": [
+        "FGGK Kampfmittelbergung Gmbh & Co. KG",
+        "Lutomsky GmbH",
+        "Schollenberger Kampfmittelbergung GmbH",
+        "P-H-Röhll NRW GmbH",
+        "Tom Kampfmittelbeseitigung GmbH"
+      ]
+    },
+    "buyer-internet-address": [
+      "http://www.brd.nrw.de"
+    ],
+    "winner-internet-address": [
+      "http://www.fggk.de",
+      "http://www.tom-kampfmittel.de"
+    ],
+    "winner-name": {
+      "deu": [
+        "Lutomsky GmbH",
+        "Lutomsky GmbH",
+        "Lutomsky GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "Schollenberger Kampfmittelbergung GmbH",
+        "Schollenberger Kampfmittelbergung GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "Tom Kampfmittelbeseitigung GmbH",
+        "Tom Kampfmittelbeseitigung GmbH",
+        "Tom Kampfmittelbeseitigung GmbH",
+        "Tom Kampfmittelbeseitigung GmbH",
+        "Lutomsky GmbH",
+        "Lutomsky GmbH",
+        "Lutomsky GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "Schollenberger Kampfmittelbergung GmbH",
+        "Schollenberger Kampfmittelbergung GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "Tom Kampfmittelbeseitigung GmbH",
+        "Tom Kampfmittelbeseitigung GmbH",
+        "Tom Kampfmittelbeseitigung GmbH",
+        "Tom Kampfmittelbeseitigung GmbH",
+        "Lutomsky GmbH",
+        "Lutomsky GmbH",
+        "Lutomsky GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "Tom Kampfmittelbeseitigung GmbH",
+        "Tom Kampfmittelbeseitigung GmbH",
+        "Tom Kampfmittelbeseitigung GmbH",
+        "Tom Kampfmittelbeseitigung GmbH",
+        "Tom Kampfmittelbeseitigung GmbH",
+        "Tom Kampfmittelbeseitigung GmbH",
+        "Tom Kampfmittelbeseitigung GmbH",
+        "Tom Kampfmittelbeseitigung GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "P-H-Röhll NRW GmbH",
+        "FGGK Kampfmittelbergung Gmbh & Co. KG"
+      ]
+    },
+    "winner-post-code": [
+      "16244",
+      "34414",
+      "29227",
+      "52353",
+      "48455"
+    ],
+    "result-value-cur-notice": "EUR",
+    "title-lot": {
+      "deu": [
+        "Oberflächendetektion Magnetik < 15.000 qm im Regierungsbezirk Düsseldorf",
+        "Oberflächendetektion Magnetik < 15.000 qm im Regierungsbezirk Köln",
+        "Freilegen von Verdachtsmomenten < 15.000 qm im Regierungsbezirk Düsseldorf",
+        "Freilegen von Verdachtsmomenten < 15.000 qm im Regierungsbezirk Köln",
+        "Flächenräumung (alle Flächen ? 5.000 qm) in den Regierungsbezirken Düsseldorf und Köln",
+        "Flächenräumung (alle Flächen < 5000 qm) in den Regierungsbezirken Düsseldorf und Köln",
+        "Oberflächendetektion Elektromagnetik in den Regierungsbezirken Düsseldorf und Köln",
+        "Kleinbohrgerät für die Regierungsbezirke Düsseldorf und Köln",
+        "Oberflächendetektion Magnetik ? 15.000 qm für Regierungsbezirk Düsseldorf",
+        "Oberflächendetektion Magnetik ? 15.000 qm für Regierungsbezirk Köln nördlich der A4 und Stadtgebiet Köln",
+        "Oberflächendetektion Magnetik ? 15.000 qm für Regierungsbezirk Köln südlich der A4 ohne Stadtgebiet Köln",
+        "Freilegen von Verdachtsmomenten ? 15.000 qm im Regierungsbezirk Düsseldorf",
+        "Freilegen von Verdachtsmomenten ? 15.000 qm im Regierungsbezirk Köln nördlich der A4 und Stadtgebiet Köln",
+        "Freilegen von Verdachtsmomenten ? 15.000 qm im Regierungsbezirk Köln südlich der A4 ohne Stadtgebiet Köln",
+        "Verdachtspunkt im Regierungsbezirk Düsseldorf",
+        "Verdachtspunkt im Regierungsbezirk Köln rechtsrheinisch (ohne Stadtgebiet Bonn)",
+        "Verdachtspunkt im Regierungsbezirk Köln rechtsrheinisch (ohne Stadtgebiet Bonn)"
+      ]
+    },
+    "description-proc": {
+      "deu": "Räumleistung von Kampfmitteln in den Regierungsbezirken Düsseldorf und Köln für die Zeit vom 01.02.2027 bis 31.01.2030"
+    },
+    "buyer-identifier": [
+      "051110300459"
+    ]
+  },
+  "835453-2026": {
+    "deadline-receipt-tender-date-lot": [
+      "2027-02-12+01:00",
+      "2027-02-12+01:00"
+    ],
+    "notice-type": "cn-standard",
+    "publication-number": "835453-2026",
+    "procedure-identifier": "5a7cb925-5211-47d5-8571-a76cbd34e11d",
+    "buyer-country-sub": [
+      "DEA23"
+    ],
+    "document-url-lot": [
+      "https://www.dtvp.de/Satellite/notice/CXP4YZG4DYY/documents",
+      "https://www.dtvp.de/Satellite/notice/CXP4YZG4DYY/documents"
+    ],
+    "publication-date": "2026-12-02+01:00",
+    "estimated-value-proc": "1.00",
+    "contract-nature-main-proc": "services",
+    "buyer-post-code": [
+      "50667"
+    ],
+    "buyer-city": {
+      "mul": [
+        "Köln"
+      ]
+    },
+    "notice-identifier": "f4328bfe-8cff-45fd-bc13-1f937fb84008",
+    "title-proc": {
+      "deu": "Instandhaltung der Kälte-, Klima-, Lüftungstechnik und Heizungs-, Sanitärtechnik"
+    },
+    "place-of-performance-subdiv-lot": [
+      "DEA23",
+      "DEA22",
+      "DEA2D",
+      "DEA11",
+      "DEA52",
+      "DEA23",
+      "DEA22",
+      "DEA2D",
+      "DEA11",
+      "DEA52"
+    ],
+    "buyer-legal-type": [
+      "body-pl-ra"
+    ],
+    "estimated-value-cur-proc": "EUR",
+    "buyer-country": [
+      "DEU"
+    ],
+    "description-lot": {
+      "deu": [
+        "Der Auftraggeber schreibt die Instandhaltung von Kälte-, Klima-, Lüftungstechnik und Heizungs-, Sanitärtechnik in einem offenen EU-Vergabeverfahren aus. Die Ausschreibung umfasst sämtliche erforderlichen Leistungen zur fachgerechten Wartung, Inspektion und Instandsetzung der technischen Anlagen gemäß den geltenden technischen Regelwerken und Herstellervorgaben. Die Vergabe erfolgt in zwei regionalen Losen. Los 1 umfasst die WDR-Objekte in der Kölner Innenstadt (50667 Köln), das Produktionsgelände Köln Bocklemünd (50829 Köln), Studio Bonn (53175 Bonn) und Studio Aachen (52064 Aachen). Der Bieter führt in den Objekten Instandhaltungsleistungen im Bereich der Kälte-, Klima-, Lüftungstechnik und Heizungs-, Sanitärtechnik aus. Weiterhin sind festes Objektleitungs-, Stördienst- und haustechnisches Personal zu stellen. Los 2 umfasst die WDR-Objekte in Düsseldorf (40221 Düsseldorf) und Dortmund (44225 Dortmund). Der Bieter führt im Objekt Düsseldorf Instandhaltungsleistungen im Bereich der Kälte-, Klima-, Lüftungstechnik und Heizungs-, Sanitärtechnik, sowie Sprinkleranlagen aus. Im Objekt Dortmund fallen lediglich Instandhaltungsleistungen im Bereich der Kälte-, Klima-, Lüftungstechnik an. Weiterhin sind festes Objektleitungs-, Stördienst- und haustechnisches Personal zu stellen. Der Vertragsbeginn für beide Lose ist für den 01. Mai 2027 vorgesehen, wobei der Leistungsbeginn zum 01. Juni 2027 erfolgen soll. Eine dreimonatige Implementierungsphase unterteilt sich in eine einmonatige Auftragsvorbereitung und eine zweimonatige Start-Up Phase und dient der ordnungsgemäßen Übergabe der Anlagen, der Einarbeitung des beauftragten Unternehmens sowie der Abstimmung aller organisatorischen und technischen Abläufe. Die Start-Up-Phase wird vergütet (siehe jeweilige Leistungsbeschreibung Pos. 1.1.01.1). Die Laufzeit des Vertrages beträgt 5 Jahre. Es besteht die Möglichkeit nach Ablauf der Festpreisbindung von 2 Jahren Preisanpassungen vorzunehmen. Der WDR hat außerdem die Möglichkeit nach Ablauf dieser 2 Jahre den Vertrag jederzeit mit einer Frist von 6 Monaten zum Monatsende ordentlich zu kündigen. (siehe hierzu Ziffern 7 und 8 im jeweiligen Mustervertrag) Der Leistungsumfang ist je Los in der Leistungsbeschreibung und den dazugehörigen Anlagen umfassend beschrieben.",
+        "Der Auftraggeber schreibt die Instandhaltung von Kälte-, Klima-, Lüftungstechnik und Heizungs-, Sanitärtechnik in einem offenen EU-Vergabeverfahren aus. Die Ausschreibung umfasst sämtliche erforderlichen Leistungen zur fachgerechten Wartung, Inspektion und Instandsetzung der technischen Anlagen gemäß den geltenden technischen Regelwerken und Herstellervorgaben. Die Vergabe erfolgt in zwei regionalen Losen. Los 1 umfasst die WDR-Objekte in der Kölner Innenstadt (50667 Köln), das Produktionsgelände Köln Bocklemünd (50829 Köln), Studio Bonn (53175 Bonn) und Studio Aachen (52064 Aachen). Der Bieter führt in den Objekten Instandhaltungsleistungen im Bereich der Kälte-, Klima-, Lüftungstechnik und Heizungs-, Sanitärtechnik aus. Weiterhin sind festes Objektleitungs-, Stördienst- und haustechnisches Personal zu stellen. Los 2 umfasst die WDR-Objekte in Düsseldorf (40221 Düsseldorf) und Dortmund (44225 Dortmund). Der Bieter führt im Objekt Düsseldorf Instandhaltungsleistungen im Bereich der Kälte-, Klima-, Lüftungstechnik und Heizungs-, Sanitärtechnik, sowie Sprinkleranlagen aus. Im Objekt Dortmund fallen lediglich Instandhaltungsleistungen im Bereich der Kälte-, Klima-, Lüftungstechnik an. Weiterhin sind festes Objektleitungs-, Stördienst- und haustechnisches Personal zu stellen. Der Vertragsbeginn für beide Lose ist für den 01. Mai 2027 vorgesehen, wobei der Leistungsbeginn zum 01. Juni 2027 erfolgen soll. Eine dreimonatige Implementierungsphase unterteilt sich in eine einmonatige Auftragsvorbereitung und eine zweimonatige Start-Up Phase und dient der ordnungsgemäßen Übergabe der Anlagen, der Einarbeitung des beauftragten Unternehmens sowie der Abstimmung aller organisatorischen und technischen Abläufe. Die Start-Up-Phase wird vergütet (siehe jeweilige Leistungsbeschreibung Pos. 1.1.01.1). Die Laufzeit des Vertrages beträgt 5 Jahre. Es besteht die Möglichkeit nach Ablauf der Festpreisbindung von 2 Jahren Preisanpassungen vorzunehmen. Der WDR hat außerdem die Möglichkeit nach Ablauf dieser 2 Jahre den Vertrag jederzeit mit einer Frist von 6 Monaten zum Monatsende ordentlich zu kündigen. (siehe hierzu Ziffern 7 und 8 im jeweiligen Mustervertrag) Der Leistungsumfang ist je Los in der Leistungsbeschreibung und den dazugehörigen Anlagen umfassend beschrieben."
+      ]
+    },
+    "deadline-receipt-tender-time-lot": [
+      "23:59:00+01:00",
+      "23:59:00+01:00"
+    ],
+    "procedure-type": "open",
+    "classification-cpv": [
+      "50700000",
+      "50700000",
+      "50700000"
+    ],
+    "buyer-name": {
+      "deu": [
+        "Westdeutscher Rundfunk Köln"
+      ]
+    },
+    "title-lot": {
+      "deu": [
+        "Köln, Bonn, Aachen",
+        "Düsseldorf, Dortmund"
+      ]
+    },
+    "description-proc": {
+      "deu": "Der Auftraggeber schreibt die Instandhaltung von Kälte-, Klima-, Lüftungstechnik und Heizungs-, Sanitärtechnik in einem offenen EU-Vergabeverfahren aus. Die Ausschreibung umfasst sämtliche erforderlichen Leistungen zur fachgerechten Wartung, Inspektion und Instandsetzung der technischen Anlagen gemäß den geltenden technischen Regelwerken und Herstellervorgaben. Die Vergabe erfolgt in zwei regionalen Losen. Los 1 umfasst die WDR-Objekte in der Kölner Innenstadt (50667 Köln), das Produktionsgelände Köln Bocklemünd (50829 Köln), Studio Bonn (53175 Bonn) und Studio Aachen (52064 Aachen). Der Bieter führt in den Objekten Instandhaltungsleistungen im Bereich der Kälte-, Klima-, Lüftungstechnik und Heizungs-, Sanitärtechnik aus. Weiterhin sind festes Objektleitungs-, Stördienst- und haustechnisches Personal zu stellen. Los 2 umfasst die WDR-Objekte in Düsseldorf (40221 Düsseldorf) und Dortmund (44225 Dortmund). Der Bieter führt im Objekt Düsseldorf Instandhaltungsleistungen im Bereich der Kälte-, Klima-, Lüftungstechnik und Heizungs-, Sanitärtechnik, sowie Sprinkleranlagen aus. Im Objekt Dortmund fallen lediglich Instandhaltungsleistungen im Bereich der Kälte-, Klima-, Lüftungstechnik an. Weiterhin sind festes Objektleitungs-, Stördienst- und haustechnisches Personal zu stellen. Der Vertragsbeginn für beide Lose ist für den 01. Mai 2027 vorgesehen, wobei der Leistungsbeginn zum 01. Juni 2027 erfolgen soll. Eine dreimonatige Implementierungsphase unterteilt sich in eine einmonatige Auftragsvorbereitung und eine zweimonatige Start-Up Phase und dient der ordnungsgemäßen Übergabe der Anlagen, der Einarbeitung des beauftragten Unternehmens sowie der Abstimmung aller organisatorischen und technischen Abläufe. Die Start-Up-Phase wird vergütet (siehe jeweilige Leistungsbeschreibung Pos. 1.1.01.1). Die Laufzeit des Vertrages beträgt 5 Jahre. Es besteht die Möglichkeit nach Ablauf der Festpreisbindung von 2 Jahren Preisanpassungen vorzunehmen. Der WDR hat außerdem die Möglichkeit nach Ablauf dieser 2 Jahre den Vertrag jederzeit mit einer Frist von 6 Monaten zum Monatsende ordentlich zu kündigen. (siehe hierzu Ziffern 7 und 8 im jeweiligen Mustervertrag) Der Leistungsumfang ist je Los in der Leistungsbeschreibung und den dazugehörigen Anlagen umfassend beschrieben."
+    },
+    "buyer-identifier": [
+      "DE122790169"
+    ]
+  },
+  "835280-2026": {
+    "organisation-post-code-tenderer": [
+      "10829 "
+    ],
+    "notice-type": "can-modif",
+    "publication-number": "835280-2026",
+    "result-value-notice": "0.00",
+    "procedure-identifier": "ac34ba9f-491e-4771-9161-6d8e4388c667",
+    "buyer-country-sub": [
+      "DE712"
+    ],
+    "publication-date": "2026-12-02+01:00",
+    "winner-decision-date": [
+      "2024-08-08+01:00"
+    ],
+    "contract-nature-main-proc": "services",
+    "organisation-country-tenderer": [
+      "DEU"
+    ],
+    "buyer-post-code": [
+      "60327"
+    ],
+    "buyer-city": {
+      "mul": [
+        "Frankfurt Main"
+      ]
+    },
+    "notice-identifier": "f23129e2-594c-4829-bcaf-da77522b9ed4",
+    "title-proc": {
+      "deu": "Knoten Stadion 2. Baustufe - Bauüberwachung"
+    },
+    "place-of-performance-subdiv-lot": [
+      "DE712"
+    ],
+    "organisation-city-tenderer": [
+      "Berlin"
+    ],
+    "buyer-country": [
+      "DEU"
+    ],
+    "description-lot": {
+      "deu": [
+        "Innerhalb von diesem Vergabevorgang sollen die Bauüberwachungsleistungen für den Umbau der Forsthausstrecke (Strecke 3624) vergeben werden. Der eingleisige Streckenabschnitt soll auf einer Länge von ca. 1,3km (von ca. km 6,110 – km 7,411) in Richtung Westen verschwenkt werden, um für den späteren Neubau der zwei zusätzlichen Gleise Platz zu schaffen. Neben den erforderlichen Oberbau- und Tiefbau-/Kabeltiefbauarbeiten, umfasst die Vergabe im Wesentlichen die Bauüberwachungsleistungen für den Bau des neuen Kreuzungsbauwerks Gleisdreieck (ca. km 6,38), den Neubau der EÜ Golfstraße (ca. km 6,48) sowie den Ausbau eines Fangedamms (ca. km 6,42 – 6,46 und km 6,49 - 7,02) und Bau einer Lärmschutzwand (km 6,421 – 6,941). Weiterhin beinhaltet die Vergabe die Bauüberwachungsleistungen für die Bauwerke EÜ Gutleutstraße und die 3. Mainbrücke."
+      ]
+    },
+    "organisation-identifier-tenderer": [
+      "ad868403-98d3-4567-a8f0-4efd366abccb"
+    ],
+    "classification-cpv": [
+      "71521000",
+      "71521000"
+    ],
+    "buyer-name": {
+      "deu": [
+        "DB InfraGO AG – Geschäftsbereich Fahrweg (Bukr 16)"
+      ]
+    },
+    "organisation-name-tenderer": {
+      "deu": [
+        "BIEGE Knoten Stadion 2. Baustufe - Bauüberwachung c/o DB Engineering & Consulting GmbH"
+      ]
+    },
+    "buyer-internet-address": [
+      "http://www.deutschebahn.com/bieterportal/"
+    ],
+    "result-value-cur-notice": "EUR",
+    "title-lot": {
+      "deu": [
+        "Knoten Stadion 2. Baustufe - Bauüberwachung"
+      ]
+    },
+    "description-proc": {
+      "deu": "Innerhalb von diesem Vergabevorgang sollen die Bauüberwachungsleistungen für den Umbau der Forsthausstrecke (Strecke 3624) vergeben werden. Der eingleisige Streckenabschnitt soll auf einer Länge von ca. 1,3km (von ca. km 6,110 – km 7,411) in Richtung Westen verschwenkt werden, um für den späteren Neubau der zwei zusätzlichen Gleise Platz zu schaffen. Neben den erforderlichen Oberbau- und Tiefbau-/Kabeltiefbauarbeiten, umfasst die Vergabe im Wesentlichen die Bauüberwachungsleistungen für den Bau des neuen Kreuzungsbauwerks Gleisdreieck (ca. km 6,38), den Neubau der EÜ Golfstraße (ca. km 6,48) sowie den Ausbau eines Fangedamms (ca. km 6,42 – 6,46 und km 6,49 - 7,02) und Bau einer Lärmschutzwand (km 6,421 – 6,941). Weiterhin beinhaltet die Vergabe die Bauüberwachungsleistungen für die Bauwerke EÜ Gutleutstraße und die 3. Mainbrücke."
+    },
+    "buyer-identifier": [
+      "fb197f94-7578-4673-8a57-4642ae120532"
+    ]
+  },
+  "835535-2026": {
+    "notice-identifier": "bb6f5531-a147-4a20-9ce4-52ce56c09a56",
+    "title-proc": {
+      "deu": "Vergabe Rahmenvereinbarung Bewachung von Flüchtlingsunterkünften"
+    },
+    "notice-type": "pin-only",
+    "publication-number": "835535-2026",
+    "buyer-legal-type": [
+      "la"
+    ],
+    "buyer-country-sub": [
+      "DEA27"
+    ],
+    "buyer-country": [
+      "DEU"
+    ],
+    "classification-cpv": [
+      "79710000",
+      "79710000"
+    ],
+    "publication-date": "2026-12-02+01:00",
+    "buyer-name": {
+      "deu": [
+        "Stadt Pulheim"
+      ]
+    },
+    "contract-nature-main-proc": "services",
+    "buyer-post-code": [
+      "50259"
+    ],
+    "buyer-city": {
+      "mul": [
+        "Pulheim"
+      ]
+    },
+    "description-proc": {
+      "deu": "Sicherheitsdienstleistung (Bewachung von Flüchtlingsunterkünften)"
+    },
+    "buyer-identifier": [
+      "000000"
+    ]
+  }
+}

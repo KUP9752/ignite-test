@@ -1,0 +1,58 @@
+{
+  "name": "Innovative Beschaffung",
+  "description": "Public buyers trying out or bringing in new technology: pilots, trials, test fields, proofs of concept, innovation partnerships and first deployments.",
+  "signals": {
+    "terms": [
+      { "match": "innovativ", "as": "prefix", "weight": 2 },
+      { "match": "innovation", "weight": 2 },
+      { "match": "innovationspartnerschaft", "weight": 3 },
+      { "match": "vorkommerziell", "weight": 3 },
+      { "match": "pilot", "as": "prefix", "weight": 2 },
+      { "match": "erprobung", "weight": 2 },
+      { "match": "testfeld", "weight": 2 },
+      { "match": "reallabor", "weight": 3 },
+      { "match": "modellprojekt", "weight": 2 },
+      { "match": "modellvorhaben", "weight": 2 },
+      { "match": "proof of concept", "as": "word", "weight": 3 },
+      { "match": "machbarkeitsstudie", "weight": 1 },
+      { "match": "prototyp", "weight": 2 },
+      { "match": "neue technologie", "as": "prefix", "weight": 2 },
+      { "match": "künstliche intelligenz", "as": "word", "weight": 2 },
+      { "match": "ki", "as": "word", "weight": 2 },
+      { "match": "maschinelles lernen", "as": "word", "weight": 2 },
+      { "match": "digitaler zwilling", "as": "word", "weight": 2 },
+      { "match": "autonom", "as": "prefix", "weight": 2 },
+      { "match": "wasserstoff", "weight": 1 },
+      { "match": "smart city", "as": "word", "weight": 1 },
+      { "match": "sensorik", "weight": 1 },
+      { "match": "markterkundung", "weight": 1 },
+      { "match": "wartung", "weight": -2 },
+      { "match": "reinigung", "weight": -3 },
+      { "match": "winterdienst", "weight": -3 },
+      { "match": "verbrauchsmaterial", "weight": -2 }
+    ],
+    "cpv": [
+      { "code": "73000000", "weight": 2 },
+      { "code": "45000000", "weight": -2 },
+      { "code": "50000000", "weight": -2 },
+      { "code": "90900000", "weight": -3 }
+    ],
+    "minScore": 3
+  },
+  "judge": {
+    "instructions": "Ignite helps companies secure public funding for their innovation work. This set finds tenders where a public buyer tries out or brings in technology that is new to the market or still unproven in practice: pilots, trials, test fields, proofs of concept, innovation partnerships, pre-commercial procurement and first deployments. Unlike the Forschungszulage, the work need not be research itself: it counts when the buyer or the supplier works with a solution that is not yet established. A modern product bought off the shelf, operation, maintenance and standard construction do not count.",
+    "questions": [
+      { "id": "new-technology", "question": "Does the contract involve a technology or solution that is new to the market or not yet established in practice?" },
+      { "id": "trial", "question": "Is the work a pilot, trial, test field, proof of concept or first deployment, where it is still open how well the solution works in practice?" },
+      { "id": "development", "question": "Does the supplier have to develop or substantially adapt the solution, beyond delivering and installing it ready-made?" },
+      { "id": "innovation-procedure", "question": "Does the tender use an innovation procedure, such as an innovation partnership or pre-commercial procurement, or explicitly ask for innovative solutions?" },
+      { "id": "routine", "question": "Is the work mainly routine, such as operation, maintenance, support, or a standard implementation of established technology?" },
+      { "id": "purchase", "question": "Is the contract mainly a purchase or delivery of established products that are already widely on the market?" }
+    ],
+    "match": {
+      "allOf": ["new-technology"],
+      "anyOf": ["trial", "development", "innovation-procedure"],
+      "noneOf": ["routine", "purchase"]
+    }
+  }
+}

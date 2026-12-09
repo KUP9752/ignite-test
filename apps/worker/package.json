@@ -6,12 +6,16 @@
     "dev": "bun --env-file=../../.env --watch src/index.ts",
     "start": "bun src/index.ts",
     "documents:download": "bun --env-file=../../.env scripts/download-documents.ts",
+    "evaluations:measure": "bun --env-file=../../.env scripts/measure.ts",
     "typecheck": "bun check",
     "test": "bun test"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@ignite/companies": "workspace:*",
     "@ignite/db": "workspace:*",
     "@ignite/documents": "workspace:*",
+    "@ignite/search-sets": "workspace:*",
     "@ignite/shared": "workspace:*",
     "@ignite/sources": "workspace:*",
     "pg-boss": "^12.41.0",

@@ -1,7 +1,7 @@
 import { and, db, documentBlob, eq } from '@ignite/db';
 import { blobPath, extractText } from '@ignite/documents';
 import { isEmpty, isNullish } from 'remeda';
-import { insertJobs, type GiveUpHandler, type JobHandler } from '../boss';
+import { insertJobs, sendJob, type GiveUpHandler, type JobHandler } from '../boss';
 import { documentsDir, tikaUrl } from './store';
 
 // the most files a plan run queues; while those wait, the next runs find the same files and queue nothing new
@@ -50,6 +50,8 @@ export const extractDocumentText: JobHandler<'documents.extract'> = async ({ dat
         .set({ extractStatus: 'done', extractError: null, text, textSha256: new Bun.CryptoHasher('sha256').update(text).digest('hex') })
         .where(eq(documentBlob.sha256, sha256));
     console.info(`[documents.extract] ${sha256.slice(0, 12)}: ${text.length} characters in ${seconds}s`);
+    // the tenders whose pages hold the file are evaluated again with its text
+    await sendJob('evaluations.run', {}, { singletonKey: 'evaluations' });
 };
 
 /** A file whose extraction errored on every attempt is marked failed, so plan runs stop queueing it. */

@@ -3,11 +3,14 @@ import type { RawNoticeInput, SourceAdapter } from "../adapter";
 import type { TedField } from ".";
 import { tedClient } from "./client";
 import { tedNoticeDocuments } from "./documents";
+import { normalizeTedNotice } from "./normalize";
 
 const tedFields: TedField[] = [
     'publication-number',
     'publication-date',
     'notice-type',
+    // BT-701 and BT-04: the same UUIDs oeffentlichevergabe.de gives a German notice and its procedure
+    'notice-identifier',
     'procedure-identifier',
     'buyer-name',
     'winner-name',
@@ -24,12 +27,45 @@ const tedFields: TedField[] = [
     'title-lot',
     'description-proc',
     'description-lot',
+    'contract-nature-main-proc',
+    'procedure-type',
+    'place-of-performance-subdiv-lot',
+    // each per organisation, in the same order; an organisation without the field is left out, not left empty
+    'buyer-identifier',
+    'buyer-legal-type',
+    'buyer-city',
+    'buyer-post-code',
+    'buyer-country',
+    'buyer-country-sub',
+    'buyer-internet-address',
+    'winner-identifier',
+    'winner-city',
+    'winner-post-code',
+    'winner-country',
+    'winner-size',
+    'winner-internet-address',
+    'winner-decision-date',
+    'organisation-name-tenderer',
+    'organisation-identifier-tenderer',
+    'organisation-city-tenderer',
+    'organisation-post-code-tenderer',
+    'organisation-country-tenderer',
+    'estimated-value-proc',
+    'estimated-value-cur-proc',
+    'result-value-notice',
+    'result-value-cur-notice',
+    'result-value-lot',
+    'result-value-cur-lot',
 ]
+
+// TED caps a page at 250 notices and at 10000 fields across them, counting one field more per notice than asked for
+const pageLimit = Math.min(250, Math.floor(10_000 / (tedFields.length + 1)));
 
 export const tedAdapter: SourceAdapter = {
     source: 'ted',
     startDay: Temporal.PlainDate.from('2023-10-25'),
     noticeDocuments: tedNoticeDocuments,
+    normalize: normalizeTedNotice,
     fetchDay: async (day: Temporal.PlainDate) => {
         const rows: RawNoticeInput[] = [];
         let token: string | undefined;
@@ -40,7 +76,7 @@ export const tedAdapter: SourceAdapter = {
                 body: {
                     query: `buyer-country=DEU AND publication-date=${queryDate}`,
                     fields: tedFields,
-                    limit: 250, // this is max according to swagger
+                    limit: pageLimit,
                     paginationMode: "ITERATION", // used with toke to iterate the pages of results
                     iterationNextToken: token, // empty on first call with iteration!
                 }

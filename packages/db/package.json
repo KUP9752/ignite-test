@@ -12,6 +12,9 @@
     "typecheck": "bun check"
   },
   "dependencies": {
+    "@ignite/companies": "workspace:*",
+    "@ignite/search-sets": "workspace:*",
+    "@ignite/sources": "workspace:*",
     "drizzle-orm": "^0.45.4"
   },
   "devDependencies": {

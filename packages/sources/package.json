@@ -3,16 +3,20 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./adapter": "./src/adapter.ts"
   },
   "scripts": {
     "generate": "openapi-ts",
     "typecheck": "bun check",
-    "test": "bun test"
+    "test": "bun test",
+    "smoke:oeffentlichevergabe": "bun scripts/oeffentlichevergabe-smoke.ts",
+    "census:platforms": "bun scripts/platform-census.ts"
   },
   "dependencies": {
     "@ignite/shared": "workspace:*",
     "fast-xml-parser": "^5.12.1",
+    "fflate": "^0.8.4",
     "remeda": "^2.62.4",
     "valibot": "^1.6.0"
   },

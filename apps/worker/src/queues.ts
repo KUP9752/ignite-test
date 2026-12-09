@@ -13,6 +13,9 @@ const fetchNoticeDay = v.object({ source: v.string(), day: plainDay });
 const planDocuments = v.object({});
 const checkDocuments = v.object({ documentLinkId: v.pipe(v.string(), v.uuid()) });
 const extractDocument = v.object({ sha256: v.pipe(v.string(), v.regex(/^[0-9a-f]{64}$/)) });
+const assignTenders = v.object({});
+const assignCompanies = v.object({});
+const runEvaluations = v.object({});
 
 const schemas = {
     'notices.plan': planNotices,
@@ -23,6 +26,9 @@ const schemas = {
     'documents.check.failed': checkDocuments,
     'documents.extract': extractDocument,
     'documents.extract.failed': extractDocument,
+    'tenders.assign': assignTenders,
+    'companies.assign': assignCompanies,
+    'evaluations.run': runEvaluations,
 };
 
 /** What the jobs on each queue carry, as a sender passes it and a handler receives it. */
@@ -109,5 +115,33 @@ export const queues: readonly QueueDefinition[] = [
         name: 'documents.plan',
         policy: 'exclusive',
         expireInSeconds: minutes(5),
+    },
+    {
+        // reads the stored notices still to read and puts each into its tender; one runs at a time,
+        // and one more waits, so a day fetched while it runs is read straight after
+        name: 'tenders.assign',
+        policy: 'stately',
+        retryLimit: 3,
+        retryDelay: 60,
+        // a run takes batches for 4 minutes, then queues the next
+        expireInSeconds: minutes(10),
+    },
+    {
+        // matches the buyers and winners of notices read since to organisations; one runs at a time, one more waits
+        name: 'companies.assign',
+        policy: 'stately',
+        retryLimit: 3,
+        retryDelay: 60,
+        expireInSeconds: minutes(10),
+    },
+    {
+        // evaluates tenders against the search sets where the tender, its documents or the set changed;
+        // one runs at a time, one more waits
+        name: 'evaluations.run',
+        policy: 'stately',
+        retryLimit: 3,
+        retryDelay: 60,
+        // a run starts tenders for 4 minutes, then queues the next; the last judge calls can take a minute
+        expireInSeconds: minutes(10),
     },
 ];

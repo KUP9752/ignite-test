@@ -1,0 +1,19 @@
+{
+  "name": "@ignite/companies",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "bun check",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@ignite/sources": "workspace:*",
+    "remeda": "^2.62.4"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5"
+  }
+}
