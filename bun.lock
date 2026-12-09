@@ -70,6 +70,7 @@
       "name": "@ignite/db",
       "dependencies": {
         "@ignite/search-sets": "workspace:*",
+        "@ignite/sources": "workspace:*",
         "drizzle-orm": "^0.45.4",
       },
       "devDependencies": {
