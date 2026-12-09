@@ -6,4 +6,4 @@ export const db = drizzle({ connection: process.env.DATABASE_URL!, schema, casin
 
 export * from './schema';
 // re-exported so every package builds queries with the same drizzle-orm copy
-export { and, eq, inArray, sql } from 'drizzle-orm';
+export { and, eq, gt, inArray, isNull, lt, notInArray, or, sql } from 'drizzle-orm';
