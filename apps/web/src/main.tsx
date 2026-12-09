@@ -5,7 +5,11 @@ import { createRoot } from 'react-dom/client'
 import App from './App.tsx'
 
 const queryClient = new QueryClient()
-const theme = createTheme({ colorSchemes: { dark: true } })
+const colorMode = import.meta.env.VITE_COLOR_MODE
+const theme = colorMode === 'light' || colorMode === 'dark'
+  ? createTheme({ palette: { mode: colorMode } })
+  : createTheme({ colorSchemes: { dark: true } })
+
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
