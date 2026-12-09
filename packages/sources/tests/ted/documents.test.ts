@@ -45,6 +45,35 @@ describe('tedNoticeDocuments', () => {
         expect(tedNoticeDocuments({ 'change-procurement-documents': [false] }).changed).toBe(false);
     });
 
+    test('the deadline is the latest across lots, with its time and offset', () => {
+        const documents = tedNoticeDocuments({
+            'deadline-receipt-tender-date-lot': ['2027-01-12+01:00', '2027-01-26+01:00'],
+            'deadline-receipt-tender-time-lot': ['10:20:00+01:00', '11:30:00+01:00'],
+        });
+
+        expect(documents.deadline).toEqual(new Date('2027-01-26T10:30:00Z'));
+    });
+
+    test('a request deadline counts when it is later than the tender deadline', () => {
+        const documents = tedNoticeDocuments({
+            'deadline-receipt-tender-date-lot': ['2027-01-12+01:00'],
+            'deadline-receipt-tender-time-lot': ['10:00:00+01:00'],
+            'deadline-receipt-request-date-lot': ['2027-02-01Z'],
+            'deadline-receipt-request-time-lot': ['09:00:00+01:00'],
+        });
+
+        expect(documents.deadline).toEqual(new Date('2027-02-01T08:00:00Z'));
+    });
+
+    test('a lot without a time is due by the end of its day', () => {
+        expect(tedNoticeDocuments({ 'deadline-receipt-tender-date-lot': '2027-01-12+01:00' }).deadline)
+            .toEqual(new Date('2027-01-12T22:59:59Z'));
+    });
+
+    test('a notice without deadlines has none', () => {
+        expect(tedNoticeDocuments({ 'deadline-receipt-tender-date-lot': ['not a date', null] }).deadline).toBeUndefined();
+    });
+
     test('values that are not text are skipped', () => {
         expect(tedNoticeDocuments({ 'document-url-lot': [null, 42, 'https://www.had.de/x'] }).refs)
             .toEqual([{ url: 'https://www.had.de/x', restricted: false }]);

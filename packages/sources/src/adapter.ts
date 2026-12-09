@@ -16,6 +16,8 @@ export type NoticeDocuments = {
     refs: NoticeDocumentRef[];
     /** A change notice says the documents changed with it. */
     changed: boolean;
+    /** When tenders or requests to take part are due, the latest across lots; the documents stop changing after it. */
+    deadline?: Date;
 };
 
 export interface SourceAdapter {
