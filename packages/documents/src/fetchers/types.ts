@@ -5,6 +5,8 @@ export type DocumentPage = Pick<DocumentLinkKey, 'platform' | 'host' | 'tenderKe
 export type RemoteFile = {
     /** `<folder>/<name>` as the platform files it, unique on its page. Untrusted: not a safe file system path. */
     path: string;
+    /** What the platform shows of the file (a date, a size), which changes when the file does; left out where it shows nothing. */
+    version?: string;
 };
 
 export type PageListing = {

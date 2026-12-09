@@ -19,14 +19,23 @@ const decodeName = (segment: string) => {
     }
 };
 
-export type SatelliteFile = { path: string; url: string };
+export type SatelliteFile = { path: string; url: string; version: string };
 
 /** The files listed on a documents page, read from its HTML; `pageUrl` is where the page was served from. */
 export const parseSatelliteFiles = (html: string, pageUrl: string): SatelliteFile[] => {
-    const files = new Map<string, string>();
     const base = withoutSession(pageUrl);
+    const files = new Map<string, { url: string; row: { text: string } | undefined }>();
+    let row: { text: string } | undefined;
 
     new HTMLRewriter()
+        // a file's row shows its name, date and size, so its text is the file's version
+        .on('tr', {
+            element: tr => {
+                row = { text: '' };
+                tr.onEndTag(() => { row = undefined; });
+            },
+        })
+        .on('td', { text: chunk => { if (row) row.text += chunk.text; } })
         .on('a[href^="./documents/"]', {
             element: link => {
                 const href = link.getAttribute('href') ?? '';
@@ -34,12 +43,12 @@ export const parseSatelliteFiles = (html: string, pageUrl: string): SatelliteFil
                 if (isNullish(match)) return;
 
                 const [, folder = '', name = ''] = match;
-                files.set(`${decodeName(folder)}/${decodeName(name)}`, new URL(withoutSession(href), base).href);
+                files.set(`${decodeName(folder)}/${decodeName(name)}`, { url: new URL(withoutSession(href), base).href, row });
             },
         })
         .transform(html);
 
-    return [...files].map(([path, url]) => ({ path, url }));
+    return [...files].map(([path, { url, row }]) => ({ path, url, version: row?.text.replace(/\s+/g, ' ').trim() ?? '' }));
 };
 
 /** cosinex Vergabemarktplatz, whose public pages sit under /Satellite/ or /VMPSatellite/. */
@@ -55,12 +64,15 @@ export const satelliteFetcher: PlatformFetcher = {
         // a tender whose documents need a login redirects to its overview
         if (!/\/documents(?:;|$)/.test(new URL(response.url).pathname)) return { status: 'restricted' };
 
-        const files = parseSatelliteFiles(await response.text(), response.url);
+        // served as ISO-8859-1, which text() would read as UTF-8
+        const latin1 = /charset=iso-8859-1/i.test(response.headers.get('content-type') ?? '');
+        const html = new TextDecoder(latin1 ? 'iso-8859-1' : 'utf-8').decode(await response.arrayBuffer());
+        const files = parseSatelliteFiles(html, response.url);
         const urls = new Map(files.map(({ path, url }) => [path, url]));
 
         return {
             status: 'ok',
-            files: files.map(({ path }) => ({ path })),
+            files: files.map(({ path, version }) => ({ path, version })),
             download: async ({ path }) => {
                 const url = urls.get(path);
                 if (isNullish(url)) throw new Error(`${page.url}: no file ${path}`);
