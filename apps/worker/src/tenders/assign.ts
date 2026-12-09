@@ -94,6 +94,8 @@ const storeTenders = (notices: readonly ReadNotice[]) =>
                     notice: sql`excluded."notice"`,
                     version: sql`excluded."version"`,
                     normalizedAt: sql`now()`,
+                    // read again, so its parties are matched again
+                    partiesVersion: null,
                 },
             });
 
@@ -113,6 +115,7 @@ export const assignTenders: JobHandler<'tenders.assign'> = async () => {
         const rows = await pendingNotices(unreadable);
         if (isEmpty(rows)) {
             console.info(`[tenders.assign] ${totals.notices} notices, ${totals.created} new tenders, ${totals.merged} merged; none left`);
+            if (totals.notices > 0) await sendJob('companies.assign', {}, { singletonKey: 'companies' });
             return;
         }
 
@@ -138,4 +141,5 @@ export const assignTenders: JobHandler<'tenders.assign'> = async () => {
 
     console.info(`[tenders.assign] ${totals.notices} notices, ${totals.created} new tenders, ${totals.merged} merged; more to come`);
     await sendJob('tenders.assign', {}, { singletonKey: 'tenders' });
+    await sendJob('companies.assign', {}, { singletonKey: 'companies' });
 };

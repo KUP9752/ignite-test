@@ -10,6 +10,7 @@
     "test": "bun test"
   },
   "dependencies": {
+    "@ignite/companies": "workspace:*",
     "@ignite/db": "workspace:*",
     "@ignite/documents": "workspace:*",
     "@ignite/shared": "workspace:*",

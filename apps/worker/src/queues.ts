@@ -14,6 +14,7 @@ const planDocuments = v.object({});
 const checkDocuments = v.object({ documentLinkId: v.pipe(v.string(), v.uuid()) });
 const extractDocument = v.object({ sha256: v.pipe(v.string(), v.regex(/^[0-9a-f]{64}$/)) });
 const assignTenders = v.object({});
+const assignCompanies = v.object({});
 
 const schemas = {
     'notices.plan': planNotices,
@@ -25,6 +26,7 @@ const schemas = {
     'documents.extract': extractDocument,
     'documents.extract.failed': extractDocument,
     'tenders.assign': assignTenders,
+    'companies.assign': assignCompanies,
 };
 
 /** What the jobs on each queue carry, as a sender passes it and a handler receives it. */
@@ -120,6 +122,14 @@ export const queues: readonly QueueDefinition[] = [
         retryLimit: 3,
         retryDelay: 60,
         // a run takes batches for 4 minutes, then queues the next
+        expireInSeconds: minutes(10),
+    },
+    {
+        // matches the buyers and winners of notices read since to organisations; one runs at a time, one more waits
+        name: 'companies.assign',
+        policy: 'stately',
+        retryLimit: 3,
+        retryDelay: 60,
         expireInSeconds: minutes(10),
     },
 ];
