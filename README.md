@@ -20,6 +20,14 @@ insert into "sourceCursor" (source, "lastLoadedOn") values ('ted', '2026-11-30')
 
 The worker stores tender documents in `DOCUMENTS_DIR` (default `data/documents`) and checks at most `DOCUMENT_PAGE_LIMIT` pages (default 50), rechecking those daily until their tender deadline. It reads their text through Tika at `TIKA_URL` (default `http://localhost:9998`, started by `infra:up`).
 
+Jobs, their retries and errors are in `pgboss.job`; jobs out of retries move to the `*.failed` queues:
+
+```sql
+select name, state, retry_count, start_after, output from pgboss.job where name like 'documents%' order by created_on desc;
+select status, count(*) from "documentLink" group by 1;
+select "extractStatus", "extractError", count(*) from "documentBlob" group by 1, 2;
+```
+
 To download the files of pending document pages to `downloads/`:
 
 ```sh
