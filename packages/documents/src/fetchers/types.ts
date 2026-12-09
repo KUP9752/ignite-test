@@ -7,9 +7,13 @@ export type RemoteFile = {
     path: string;
 };
 
-export type PageListing =
-    | { status: 'ok'; files: RemoteFile[]; download(file: RemoteFile): Promise<Response> }
-    | { status: 'restricted' | 'not_found' };
+export type PageListing = {
+    status: 'ok';
+    files: RemoteFile[];
+    download(file: RemoteFile): Promise<Response>
+}| {
+    status: 'restricted' | 'not_found'
+};
 
 /**
  * Reads the tender pages of one platform product, on every host that runs it. Files are downloaded

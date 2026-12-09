@@ -47,8 +47,11 @@ export const satelliteFetcher: PlatformFetcher = {
     platform: 'satellite',
     open: async page => {
         const response = await fetch(page.url, { signal: AbortSignal.timeout(listTimeoutMs) });
+
         if (response.status === 404) return { status: 'not_found' };
+
         if (!response.ok) throw new Error(`${page.url}: HTTP ${response.status}`);
+        
         // a tender whose documents need a login redirects to its overview
         if (!/\/documents(?:;|$)/.test(new URL(response.url).pathname)) return { status: 'restricted' };
 
