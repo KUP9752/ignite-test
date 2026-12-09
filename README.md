@@ -36,6 +36,22 @@ from tender t join "tenderNotice" n on n."tenderId" = t.id join "rawNotice" r on
 group by t.id order by notices desc limit 20;
 ```
 
+Then `companies.assign` matches each notice's buyers and winners (`organisationMention`) to an `organisation`. Mentions sharing an identifier (VAT number, register number with its court, Leitweg-ID, a buyer's own UUID) or a name at one postcode are one organisation; `packages/companies` holds the rules. An organisation's `kind` (authority, public-undertaking, private, unknown) comes from buyers' legal types, else from a company form in the name.
+
+```sql
+select o.name, o.kind, m.role, count(*) notices
+from organisation o join "organisationMention" m on m."organisationId" = o.id
+group by 1, 2, 3 order by notices desc limit 20;
+```
+
+Tenders and organisations are joined up as notices arrive, never split. After changing the rules, rebuild them:
+
+```sql
+truncate "organisationMention", "organisationKey", organisation;
+update "tenderNotice" set "partiesVersion" = null;
+-- and for tenders: truncate "tenderNotice", "tenderKey", tender, "organisationMention", "organisationKey", organisation;
+```
+
 Search sets live in the `searchSet` table and are edited on the web app's start page. On start, the API adds each file in `packages/search-sets/definitions/` whose key is not stored yet; a stored set is never overwritten by its file. The web dev server sends `/api` to `API_URL` (default `http://localhost:5000`).
 
 To download the files of pending document pages to `downloads/`:
