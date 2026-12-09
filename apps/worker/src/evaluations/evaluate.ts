@@ -1,4 +1,5 @@
 import {
+    and,
     db,
     eq,
     evaluation,
@@ -12,6 +13,7 @@ import {
 import { tenderPassages, type DocumentText, type Passage, type SearchSetDefinition } from '@ignite/search-sets';
 import { groupBy, isEmpty, uniqueBy } from 'remeda';
 import { sendJob, type JobHandler } from '../boss';
+import { sendAlerts, type NewMatch } from './alerts';
 import { JudgeBusy, JudgeUnavailable, configuredJudge, type JudgeClient } from './judge';
 import { evaluate, evidenceOf, type Result } from './result';
 
@@ -90,7 +92,11 @@ const store = (pending: Pending, set: StoredSet, passages: Passage[], result: Re
     db.transaction(async tx => {
         // holds the tender until the end, so a merge can't delete it under the insert
         const [held] = await tx.execute(sql`select 1 from "tender" where "id" = ${pending.tenderId} for key share`);
-        if (!held) return;
+        if (!held) return { newMatch: false };
+        const [previous] = await tx
+            .select({ outcome: evaluation.outcome })
+            .from(evaluation)
+            .where(and(eq(evaluation.tenderId, pending.tenderId), eq(evaluation.searchSetKey, pending.searchSetKey)));
 
         const answers = result.verdict?.ok
             ? Object.fromEntries(result.verdict.answers.map(({ questionId, answer, reason }): [string, JudgeAnswer] => [questionId, { answer, reason }]))
@@ -120,12 +126,15 @@ const store = (pending: Pending, set: StoredSet, passages: Passage[], result: Re
         if (!isEmpty(evidence)) {
             await tx.insert(evaluationEvidence).values(evidence.map((entry, position) => ({ ...entry, evaluationId: id, position })));
         }
+        return { newMatch: result.outcome === 'match' && previous?.outcome !== 'match' };
     });
 
 type Totals = Record<EvaluationOutcome, number>;
 
 /** Evaluates one tender against the sets it is pending for. Returns false when the judge is busy and the run should stop. */
-const evaluateTender = async (tenderId: string, pending: Pending[], sets: Map<string, StoredSet>, judge: { current: JudgeClient | null }, totals: Totals) => {
+type Run = { judge: JudgeClient | null; totals: Totals; newMatches: NewMatch[] };
+
+const evaluateTender = async (tenderId: string, pending: Pending[], sets: Map<string, StoredSet>, run: Run) => {
     const { notices, documents } = await tenderInputs(tenderId);
     const passages = tenderPassages(notices.map(({ rawNoticeId, notice }) => ({ rawNoticeId, ...notice })), documents);
     const cpv = notices.flatMap(({ rawNoticeId, notice }) => notice.cpv.map(code => ({ rawNoticeId, code })));
@@ -136,11 +145,11 @@ const evaluateTender = async (tenderId: string, pending: Pending[], sets: Map<st
 
         let result: Result;
         try {
-            result = await evaluate(set.definition, passages, cpv, judge.current);
+            result = await evaluate(set.definition, passages, cpv, run.judge);
         } catch (error) {
             if (error instanceof JudgeUnavailable) {
                 console.warn(`[evaluations.run] no judge: ${error.message}; tenders above a set's minimum are kept as not judged`);
-                judge.current = null;
+                run.judge = null;
                 result = await evaluate(set.definition, passages, cpv, null);
             } else if (error instanceof JudgeBusy) {
                 console.warn(`[evaluations.run] judge busy: ${error.message}`);
@@ -148,8 +157,9 @@ const evaluateTender = async (tenderId: string, pending: Pending[], sets: Map<st
             } else throw error;
         }
 
-        await store(entry, set, passages, result);
-        totals[result.outcome] += 1;
+        const { newMatch } = await store(entry, set, passages, result);
+        run.totals[result.outcome] += 1;
+        if (newMatch) run.newMatches.push({ tenderId, searchSetKey: entry.searchSetKey });
     }
     return true;
 };
@@ -160,33 +170,39 @@ const evaluateTender = async (tenderId: string, pending: Pending[], sets: Map<st
  */
 export const runEvaluations: JobHandler<'evaluations.run'> = async () => {
     const started = Date.now();
-    const judge = { current: configuredJudge() };
-    const totals: Totals = { match: 0, 'no-match': 0, 'below-threshold': 0, 'not-judged': 0, 'judge-failed': 0 };
-    const report = (end: string) =>
-        console.info(`[evaluations.run] ${Object.entries(totals).map(([outcome, count]) => `${count} ${outcome}`).join(', ')}; ${end}`);
+    const run: Run = {
+        judge: configuredJudge(),
+        totals: { match: 0, 'no-match': 0, 'below-threshold': 0, 'not-judged': 0, 'judge-failed': 0 },
+        newMatches: [],
+    };
 
     const sets = new Map((await db
         .select({ key: searchSet.key, definition: searchSet.definition, definitionHash: sql<string>`md5(${searchSet.definition}::text)` })
         .from(searchSet)).map(set => [set.key, set]));
 
-    const pending = await pendingEvaluations(judge.current !== null);
+    const report = async (end: string) => {
+        console.info(`[evaluations.run] ${Object.entries(run.totals).map(([outcome, count]) => `${count} ${outcome}`).join(', ')}; ${end}`);
+        await sendAlerts(run.newMatches, new Map([...sets.values()].map(set => [set.key, set.definition.name])));
+    };
+
+    const pending = await pendingEvaluations(run.judge !== null);
     const byTender = Object.entries(groupBy(pending, entry => entry.tenderId));
 
     for (let next = 0; next < byTender.length; next += concurrency) {
         if (Date.now() - started > jobBudgetMs) {
-            report('more to come');
+            await report('more to come');
             await sendJob('evaluations.run', {}, { singletonKey: 'evaluations' });
             return;
         }
         const results = await Promise.all(byTender.slice(next, next + concurrency).map(([tenderId, entries]) =>
-            evaluateTender(tenderId, entries, sets, judge, totals)));
+            evaluateTender(tenderId, entries, sets, run)));
         if (results.includes(false)) {
-            report('judge busy, trying again in 5 minutes');
+            await report('judge busy, trying again in 5 minutes');
             await sendJob('evaluations.run', {}, { singletonKey: 'evaluations', startAfter: 300 });
             return;
         }
     }
 
-    report(`${byTender.length} tenders, none left`);
+    await report(`${byTender.length} tenders, none left`);
 };
 
