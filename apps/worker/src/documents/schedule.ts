@@ -12,6 +12,15 @@ export const retryAt = (now: Date, failCount: number) =>
 // some 404s pass within minutes, so a page is given up only after 404s over about 15 hours
 export const notFoundLimit = 5;
 
+// errors such as timeouts and 500s can last while a platform is down, so a page is given up after errors over about 3 days
+const errorLimit = 8;
+
+/** A page that errored is checked again later, or given up once it has errored too often in a row. */
+export const afterError = (now: Date, failCount: number) =>
+    failCount >= errorLimit
+        ? { status: 'failed' as const, nextCheckAt: null }
+        : { status: 'failing' as const, nextCheckAt: retryAt(now, failCount) };
+
 // 95% of TED notices that give a deadline are due within 56 days of their publication
 const undatedOpenDays = 60;
 

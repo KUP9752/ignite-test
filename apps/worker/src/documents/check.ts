@@ -16,7 +16,7 @@ import { sourceAdapter } from '@ignite/sources';
 import { isEmpty, isNullish } from 'remeda';
 import type { JobHandler } from '../boss';
 import { changedFiles, filesToDownload, removedFiles, type DownloadedFile } from './files';
-import { notFoundLimit, pageClosesAt, recheckAt, retryAt, type PageNotice } from './schedule';
+import { afterError, notFoundLimit, pageClosesAt, recheckAt, retryAt, type PageNotice } from './schedule';
 import { documentsDir } from './store';
 
 type LinkUpdate = Partial<typeof documentLink.$inferInsert>;
@@ -152,8 +152,9 @@ export const checkDocumentPage: JobHandler<'documents.check'> = async ({ data: {
     } catch (error) {
         const failCount = link.failCount + 1;
         const lastError = error instanceof Error ? error.message : String(error);
-        await update({ status: 'failing', failCount, lastError, nextCheckAt: retryAt(now, failCount) });
-        console.warn(`${name}: failed ${failCount} times in a row: ${lastError}`);
+        const next = afterError(now, failCount);
+        await update({ ...next, failCount, lastError });
+        console.warn(`${name}: failed ${failCount} times in a row${next.status === 'failed' ? ', given up' : ''}: ${lastError}`);
         return;
     }
 

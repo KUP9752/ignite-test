@@ -13,7 +13,7 @@ import {
 } from 'drizzle-orm/pg-core';
 import { rawNotice } from './rawNotice';
 
-export type DocumentLinkStatus = 'pending' | 'ok' | 'restricted' | 'not_found' | 'unsupported' | 'failing' | 'closed';
+export type DocumentLinkStatus = 'pending' | 'ok' | 'restricted' | 'not_found' | 'unsupported' | 'failing' | 'failed' | 'closed';
 
 export type DocumentExtractStatus = 'pending' | 'done' | 'failed';
 

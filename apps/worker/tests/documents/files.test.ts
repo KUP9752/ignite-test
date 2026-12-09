@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { changedFiles, filesToDownload, removedFiles, type StoredFile } from '../../src/documents/files';
-import { pageClosesAt, recheckAt, retryAt } from '../../src/documents/schedule';
+import { afterError, pageClosesAt, recheckAt, retryAt } from '../../src/documents/schedule';
 
 const stored = (path: string, set: Partial<StoredFile> = {}): StoredFile => ({
     id: `id-${path}`,
@@ -66,6 +66,11 @@ describe('schedule', () => {
 
     test('failures back off from an hour to a day', () => {
         expect([1, 2, 3, 4, 5, 6, 10].map(failCount => hoursLater(retryAt(now, failCount)))).toEqual([1, 2, 4, 8, 16, 24, 24]);
+    });
+
+    test('a page that keeps erroring is given up on the eighth error in a row', () => {
+        expect(afterError(now, 7)).toEqual({ status: 'failing', nextCheckAt: retryAt(now, 7) });
+        expect(afterError(now, 8)).toEqual({ status: 'failed', nextCheckAt: null });
     });
 
     const day = (text: string) => Temporal.PlainDate.from(text);
