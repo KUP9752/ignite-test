@@ -34,7 +34,7 @@ export const linkNoticeDocuments = async (source: string, notices: readonly RawN
             .values(plan.links.map(({ restricted, ...key }): typeof documentLink.$inferInsert => ({
                 ...key,
                 status: restricted ? 'restricted' : 'pending',
-                nextCheckAt: restricted ? null : new Date(),
+                nextCheckAt: restricted ? null : new Date(), // mark null when in flight or unavailable
             })))
             .onConflictDoNothing();
 
@@ -82,7 +82,7 @@ export const linkNoticeDocuments = async (source: string, notices: readonly RawN
         if (!isEmpty(changedLinkIds)) {
             await tx
                 .update(documentLink)
-                .set({ nextCheckAt: sql`now()` })
+                .set({ nextCheckAt: sql`now()` }) // chaned doc shuold repull/download
                 .where(and(inArray(documentLink.id, changedLinkIds), sql`${documentLink.status} <> 'restricted'`));
         }
 

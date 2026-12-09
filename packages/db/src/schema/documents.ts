@@ -36,6 +36,7 @@ export const documentLink = pgTable('documentLink', {
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
 }, t => [
     uniqueIndex('IX_documentLink_platform_host_tenderKey_uq').on(t.platform, t.host, t.tenderKey),
+    // makes which pages are due a faster check
     index('IX_documentLink_nextCheckAt').on(t.nextCheckAt).where(sql`"nextCheckAt" is not null`),
 ]);
 
