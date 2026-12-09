@@ -28,6 +28,8 @@ select status, count(*) from "documentLink" group by 1;
 select "extractStatus", "extractError", count(*) from "documentBlob" group by 1, 2;
 ```
 
+Search sets live in the `searchSet` table and are edited on the web app's start page. On start, the API adds each file in `packages/search-sets/definitions/` whose key is not stored yet; a stored set is never overwritten by its file. The web dev server sends `/api` to `API_URL` (default `http://localhost:5000`).
+
 To download the files of pending document pages to `downloads/`:
 
 ```sh
