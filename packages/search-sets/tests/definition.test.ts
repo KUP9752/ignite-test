@@ -40,7 +40,7 @@ describe('parseSearchSetDefinition', () => {
         expect(definition.description).toBe('');
         expect(definition.signals.terms[0]?.as).toBe('part');
         expect(definition.signals.cpv).toEqual([]);
-        expect(definition.judge.model).toBe('claude-opus-5-5');
+        expect(definition.judge.model).toBe('claude-haiku-5-5');
         expect(definition.judge.match).toEqual({ allOf: ['hydrogen'], anyOf: [], noneOf: ['fuel-only'] });
     });
 
