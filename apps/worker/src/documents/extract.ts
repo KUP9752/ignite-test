@@ -1,7 +1,7 @@
-import { db, documentBlob, eq } from '@ignite/db';
+import { and, db, documentBlob, eq } from '@ignite/db';
 import { blobPath, extractText } from '@ignite/documents';
 import { isEmpty, isNullish } from 'remeda';
-import { insertJobs, type JobHandler } from '../boss';
+import { insertJobs, type GiveUpHandler, type JobHandler } from '../boss';
 import { documentsDir, tikaUrl } from './store';
 
 // the most files a plan run queues; while those wait, the next runs find the same files and queue nothing new
@@ -35,7 +35,10 @@ export const extractDocumentText: JobHandler<'documents.extract'> = async ({ dat
     const seconds = ((performance.now() - started) / 1000).toFixed(1);
 
     if (result.status === 'failed') {
-        await db.update(documentBlob).set({ extractStatus: 'failed' }).where(eq(documentBlob.sha256, sha256));
+        await db
+            .update(documentBlob)
+            .set({ extractStatus: 'failed', extractError: result.reason })
+            .where(eq(documentBlob.sha256, sha256));
         console.warn(`[documents.extract] ${sha256.slice(0, 12)}: ${result.reason}`);
         return;
     }
@@ -44,7 +47,16 @@ export const extractDocumentText: JobHandler<'documents.extract'> = async ({ dat
     const text = result.text.replaceAll('\u0000', '');
     await db
         .update(documentBlob)
-        .set({ extractStatus: 'done', text, textSha256: new Bun.CryptoHasher('sha256').update(text).digest('hex') })
+        .set({ extractStatus: 'done', extractError: null, text, textSha256: new Bun.CryptoHasher('sha256').update(text).digest('hex') })
         .where(eq(documentBlob.sha256, sha256));
     console.info(`[documents.extract] ${sha256.slice(0, 12)}: ${text.length} characters in ${seconds}s`);
+};
+
+/** A file whose extraction errored on every attempt is marked failed, so plan runs stop queueing it. */
+export const giveUpExtraction: GiveUpHandler<'documents.extract'> = async ({ data: { sha256 } }, reason) => {
+    await db
+        .update(documentBlob)
+        .set({ extractStatus: 'failed', extractError: reason })
+        .where(and(eq(documentBlob.sha256, sha256), eq(documentBlob.extractStatus, 'pending')));
+    console.warn(`[documents.extract] ${sha256.slice(0, 12)}: given up: ${reason}`);
 };

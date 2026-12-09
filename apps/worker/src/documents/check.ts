@@ -14,7 +14,7 @@ import {
 import { manifestHash, platformFetcher, storeBlob, type PageListing } from '@ignite/documents';
 import { sourceAdapter } from '@ignite/sources';
 import { isEmpty, isNullish } from 'remeda';
-import type { JobHandler } from '../boss';
+import type { GiveUpHandler, JobHandler } from '../boss';
 import { changedFiles, filesToDownload, removedFiles, type DownloadedFile } from './files';
 import { afterError, notFoundLimit, pageClosesAt, recheckAt, retryAt, type PageNotice } from './schedule';
 import { documentsDir } from './store';
@@ -170,4 +170,13 @@ export const checkDocumentPage: JobHandler<'documents.check'> = async ({ data: {
         });
     }
     console.info(`${name}: ${listing.status}`);
+};
+
+/** A page whose check job errored on every attempt is marked failed, so plan runs stop queueing it. */
+export const giveUpCheck: GiveUpHandler<'documents.check'> = async ({ data: { documentLinkId } }, reason) => {
+    await db
+        .update(documentLink)
+        .set({ status: 'failed', lastError: reason, nextCheckAt: null })
+        .where(eq(documentLink.id, documentLinkId));
+    console.warn(`[documents.check] ${documentLinkId}: given up: ${reason}`);
 };

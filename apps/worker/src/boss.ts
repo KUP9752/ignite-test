@@ -3,8 +3,8 @@ import {
     PgBoss,
     fromBunSql,
     type InsertOptions,
-    type Job,
     type JobInsert,
+    type JobWithMetadata,
     type ScheduleOptions,
     type SendOptions,
     type WorkOptions,
@@ -43,16 +43,38 @@ export const insertJobs = <Q extends QueueName>(name: Q, jobs: JobInsert<QueueDa
 export const scheduleJob = <Q extends QueueName>(name: Q, cron: string, data: QueueData[Q], options?: ScheduleOptions) =>
     boss.schedule(name, cron, data, options);
 
-export type JobHandler<Q extends QueueName> = (job: Job<QueueData[Q]>) => Promise<void>;
+export type QueueJob<Q extends QueueName> = JobWithMetadata<QueueData[Q]>;
 
-// transactional and perJobResults change the handler's shape; neither is used here
-export type QueueWorkOptions = Omit<WorkOptions, 'transactional' | 'perJobResults'>;
+export type JobHandler<Q extends QueueName> = (job: QueueJob<Q>) => Promise<void>;
+
+/** Marks what a job stood for as failed, so it isn't planned again once the job has run out of attempts. */
+export type GiveUpHandler<Q extends QueueName> = (job: QueueJob<Q>, reason: string) => Promise<void>;
+
+// transactional and perJobResults change the handler's shape; neither is used here. includeMetadata is always on
+export type QueueWorkOptions = Omit<WorkOptions, 'transactional' | 'perJobResults' | 'includeMetadata'>;
 
 /**
  * Works a queue job by job, reading each job's data back through the queue's schema first.
- * Data that doesn't fit fails the job. With a batchSize over 1, a job that throws fails its whole batch
+ * Data that doesn't fit fails the job. With a batchSize over 1, a job that throws fails its whole batch.
+ * A job that throws on its last attempt goes to `giveUp` before pg-boss moves it to the dead letter queue.
  */
-export const workQueue = <Q extends QueueName>(name: Q, options: QueueWorkOptions, handle: JobHandler<Q>) =>
-    boss.work<unknown>(name, options, async jobs => {
-        for (const job of jobs) await handle({ ...job, data: readJobData(name, job.data) });
+export const workQueue = <Q extends QueueName>(
+    name: Q,
+    options: QueueWorkOptions,
+    handle: JobHandler<Q>,
+    giveUp?: GiveUpHandler<Q>,
+) =>
+    boss.work<unknown, void, QueueWorkOptions & { includeMetadata: true }>(name, { ...options, includeMetadata: true }, async jobs => {
+        for (const job of jobs) {
+            const queueJob = { ...job, data: readJobData(name, job.data) };
+            try {
+                await handle(queueJob);
+            } catch (error) {
+                // pg-boss retries a job while its retryCount is under its retryLimit
+                if (job.retryCount >= job.retryLimit) {
+                    await giveUp?.(queueJob, error instanceof Error ? error.message : String(error));
+                }
+                throw error;
+            }
+        }
     });

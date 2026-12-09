@@ -1,6 +1,6 @@
 import { scheduleJob, sendJob, workQueue } from '../boss';
-import { checkDocumentPage } from './check';
-import { extractDocumentText, queuePendingExtractions } from './extract';
+import { checkDocumentPage, giveUpCheck } from './check';
+import { extractDocumentText, giveUpExtraction, queuePendingExtractions } from './extract';
 import { planDocumentChecks } from './planChecks';
 
 // pages fall due as notices link them and as their checks set the next one
@@ -18,8 +18,8 @@ export const startDocumentJobs = async () => {
         await planDocumentChecks(job);
         await queuePendingExtractions();
     });
-    await workQueue('documents.check', { localConcurrency: checkConcurrency }, checkDocumentPage);
-    await workQueue('documents.extract', { localConcurrency: extractConcurrency }, extractDocumentText);
+    await workQueue('documents.check', { localConcurrency: checkConcurrency }, checkDocumentPage, giveUpCheck);
+    await workQueue('documents.extract', { localConcurrency: extractConcurrency }, extractDocumentText, giveUpExtraction);
 
     await scheduleJob('documents.plan', planCron, {}, { singletonKey: 'documents' });
     await sendJob('documents.plan', {}, { singletonKey: 'documents' });

@@ -57,6 +57,8 @@ export const documentBlob = pgTable('documentBlob', {
     size: bigint({ mode: 'number' }).notNull(),
     mimeType: text(),
     extractStatus: text().$type<DocumentExtractStatus>().notNull().default('pending'),
+    // why Tika couldn't read it, when it failed
+    extractError: text(),
     text: text(),
     // a re-exported PDF gets new bytes but keeps its text, and needs no new evaluation
     textSha256: text(),

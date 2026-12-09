@@ -1,0 +1,1 @@
+ALTER TABLE "documentBlob" ADD COLUMN "extractError" text;
