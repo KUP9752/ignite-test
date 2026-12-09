@@ -1,13 +1,10 @@
 import { db, documentBlob, documentFile, documentLink, documentVersion, eq, inArray, sql, type DocumentLink } from '@ignite/db';
 import { manifestHash, platformFetcher, storeBlob, type PageListing } from '@ignite/documents';
-import { resolve } from 'node:path';
 import { isEmpty, isNullish } from 'remeda';
 import type { JobHandler } from '../boss';
 import { changedFiles, filesToDownload, removedFiles, type DownloadedFile } from './files';
 import { notFoundLimit, recheckAt, retryAt } from './schedule';
-
-// docker-compose sets DOCUMENTS_DIR; a local run keeps the store in the repo's data/ folder
-const documentsDir = process.env['DOCUMENTS_DIR'] ?? resolve(import.meta.dir, '../../../../data/documents');
+import { documentsDir } from './store';
 
 type LinkUpdate = Partial<typeof documentLink.$inferInsert>;
 

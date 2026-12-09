@@ -12,6 +12,7 @@ const planNotices = v.object({ source: v.string() });
 const fetchNoticeDay = v.object({ source: v.string(), day: plainDay });
 const planDocuments = v.object({});
 const checkDocuments = v.object({ documentLinkId: v.pipe(v.string(), v.uuid()) });
+const extractDocument = v.object({ sha256: v.pipe(v.string(), v.regex(/^[0-9a-f]{64}$/)) });
 
 const schemas = {
     'notices.plan': planNotices,
@@ -20,6 +21,8 @@ const schemas = {
     'documents.plan': planDocuments,
     'documents.check': checkDocuments,
     'documents.check.failed': checkDocuments,
+    'documents.extract': extractDocument,
+    'documents.extract.failed': extractDocument,
 };
 
 /** What the jobs on each queue carry, as a sender passes it and a handler receives it. */
@@ -86,7 +89,23 @@ export const queues: readonly QueueDefinition[] = [
         deadLetter: 'documents.check.failed',
     },
     {
-        // queues the checks of the pages that are due; at most one queued or running
+        name: 'documents.extract.failed',
+        retentionSeconds: days(90),
+    },
+    {
+        // one stored file, keyed by its sha256: its text read through Tika
+        name: 'documents.extract',
+        policy: 'exclusive',
+        // Tika being down or out of memory; a file it can't read is marked failed rather than retried
+        retryLimit: 3,
+        retryDelay: 60,
+        retryBackoff: true,
+        // a long scanned PDF goes through OCR page by page
+        expireInSeconds: minutes(15),
+        deadLetter: 'documents.extract.failed',
+    },
+    {
+        // queues the checks of the pages that are due and the extraction of new files; at most one queued or running
         name: 'documents.plan',
         policy: 'exclusive',
         expireInSeconds: minutes(5),

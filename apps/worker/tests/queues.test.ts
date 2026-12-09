@@ -35,4 +35,11 @@ describe('readJobData', () => {
         expect(readJobData('documents.check', stored({ documentLinkId }))).toEqual({ documentLinkId });
         expect(() => readJobData('documents.check', { documentLinkId: 'CXP4Y5P4DT4' })).toThrow();
     });
+
+    test('a text extraction needs a sha256 in lowercase hex', () => {
+        const sha256 = 'dae0cb1e74aa97e78a822ca02721a26928c2d1e3fd3803443e9491a76f7242a4';
+
+        expect(readJobData('documents.extract', stored({ sha256 }))).toEqual({ sha256 });
+        expect(() => readJobData('documents.extract', { sha256: '../../etc/passwd' })).toThrow();
+    });
 });
