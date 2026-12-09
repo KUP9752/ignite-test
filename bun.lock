@@ -16,6 +16,7 @@
         "@ignite/db": "workspace:*",
         "@ignite/search-sets": "workspace:*",
         "@ignite/shared": "workspace:*",
+        "@ignite/sources": "workspace:*",
         "hono": "^5.0.0",
         "valibot": "^1.6.0",
       },
