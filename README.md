@@ -52,6 +52,15 @@ update "tenderNotice" set "partiesVersion" = null;
 -- and for tenders: truncate "tenderNotice", "tenderKey", tender, "organisationMention", "organisationKey", organisation;
 ```
 
+Then `evaluations.run` evaluates every tender against every search set (`evaluation`, with its `evaluationEvidence`). The set's signals score the tender's notices and the text of its documents; a tender that reaches the set's `minScore` goes to the judge, Claude (`judge.model`, Haiku by default), which answers the set's questions over the passages that say most and cites the ones it relied on. The match rule turns the answers into `match` or `no-match`. A tender is evaluated again when its notices, its documents' text or the set's definition change. The judge needs `ANTHROPIC_API_KEY` in `.env`; without it, or with `EVALUATION_JUDGE=off`, tenders above the minimum are kept as `not-judged` and judged once a key is there.
+
+```sql
+select "searchSetKey", outcome, count(*) from evaluation group by 1, 2 order by 1, 2;
+select e.outcome, x.kind, x.label, x.passage, x."documentPath"
+from evaluation e join "evaluationEvidence" x on x."evaluationId" = e.id
+where e."searchSetKey" = 'forschungszulage' and e.outcome = 'match' order by e.id, x.position;
+```
+
 Search sets live in the `searchSet` table and are edited on the web app's start page. On start, the API adds each file in `packages/search-sets/definitions/` whose key is not stored yet; a stored set is never overwritten by its file. The web dev server sends `/api` to `API_URL` (default `http://localhost:5000`).
 
 To download the files of pending document pages to `downloads/`:
