@@ -7,7 +7,7 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "bun run --filter '*' dev",
+    "dev": "bun run --filter '*' --parallel dev",
     "build": "bun run --filter @ignite/web build",
     "typecheck": "bun run --filter '*' typecheck",
     "test": "bun test",
