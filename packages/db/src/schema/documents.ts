@@ -68,9 +68,8 @@ export const documentFile = pgTable('documentFile', {
     documentLinkId: uuid().notNull().references(() => documentLink.id, { onDelete: 'cascade' }),
     // a ZIP entry as "<zip path>/<entry path>"
     path: text().notNull(),
-    remoteSize: bigint({ mode: 'number' }),
-    remoteModifiedAt: timestamp({ withTimezone: true }),
-    remoteEtag: text(),
+    // what the platform shows of the file (a date, a size), so a check downloads it again only when that changes
+    remoteVersion: text(),
     currentSha256: text().references(() => documentBlob.sha256),
     removedAt: timestamp({ withTimezone: true }),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
