@@ -1,7 +1,7 @@
 import { describe, expect, mock, test } from 'bun:test';
 import { parseSearchSetDefinition, readDefinitionFiles, tenderPassages, type Passage } from '@ignite/search-sets';
 import { readVerdict, type JudgeClient, type Verdict } from '../../src/evaluations/judge';
-import { evaluate, evidenceOf } from '../../src/evaluations/result';
+import { citedEvidence, evaluate, evidenceOf } from '../../src/evaluations/result';
 
 const definitions = await readDefinitionFiles();
 const parsed = parseSearchSetDefinition(definitions.find(file => file.key === 'forschungszulage')!.input);
@@ -15,7 +15,7 @@ const stubJudge = (verdict: Verdict | ((passages: readonly Passage[]) => Verdict
 
 const answers = (yes: string[], passageIds: string[] = []) => ({
     ok: true as const,
-    answers: judgeOf.questions.map(({ id }) => ({ questionId: id, answer: yes.includes(id), reason: `${id} reason`, passageIds: yes.includes(id) ? passageIds : [] })),
+    answers: judgeOf.questions.map(({ id }) => ({ questionId: id, answer: yes.includes(id), reason: `${id} reason`, passageIds: yes.includes(id) ? passageIds : [], quote: '' })),
 });
 
 // a research contract as notices word them: CPV 73 and the words of a study with an open outcome
@@ -59,7 +59,7 @@ describe('evaluate', () => {
         expect(result.outcome).toBe('match');
         const evidence = evidenceOf(result, research);
         expect(evidence.filter(entry => entry.kind === 'answer' && entry.label === 'systematic')).toEqual([
-            expect.objectContaining({ passage: research[1]!.text, rawNoticeId: 'n1', noticeField: 'description' }),
+            expect.objectContaining({ passage: research[1]!.text.slice(0, 300), rawNoticeId: 'n1', noticeField: 'description' }),
             expect.objectContaining({ documentVersionId: 'v1', documentPath: 'Leistungsbeschreibung.pdf' }),
         ]);
         expect(evidence).toContainEqual(expect.objectContaining({ kind: 'cpv', label: '73000000', passage: 'CPV 73100000', rawNoticeId: 'n1' }));
@@ -102,5 +102,21 @@ describe('readVerdict', () => {
 
         expect(readVerdict(judgeOf, passages, partial)).toMatchObject({ ok: false, error: expect.stringContaining('new-knowledge') });
         expect(readVerdict(judgeOf, passages, 'Sorry')).toMatchObject({ ok: false });
+    });
+});
+
+describe('citedEvidence', () => {
+    const answer = { questionId: 'systematic', answer: true, reason: 'phases', passageIds: ['N2', 'D1'] };
+
+    test('a quote one of the cited passages holds is the evidence, with that passage as its source', () => {
+        const evidence = citedEvidence({ ...answer, quote: 'Phase 2:  Prototyp.' }, [research[1]!, research[2]!]);
+
+        expect(evidence).toEqual([expect.objectContaining({ passage: 'Phase 2: Prototyp.', documentVersionId: 'v1', documentPath: 'Leistungsbeschreibung.pdf' })]);
+    });
+
+    test('a quote no cited passage holds is not kept: each cited passage shows its opening instead', () => {
+        const evidence = citedEvidence({ ...answer, quote: 'Ein Satz, den es nicht gibt.' }, [research[1]!, research[2]!]);
+
+        expect(evidence.map(entry => entry.passage)).toEqual([research[1]!.text, research[2]!.text]);
     });
 });

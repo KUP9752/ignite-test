@@ -1,10 +1,11 @@
 import Anthropic from '@anthropic-ai/sdk';
 import type { Passage, SearchSetDefinition } from '@ignite/search-sets';
+import { unique } from 'remeda';
 import * as v from 'valibot';
 
 type Judge = SearchSetDefinition['judge'];
 
-export type JudgedAnswer = { questionId: string; answer: boolean; reason: string; passageIds: string[] };
+export type JudgedAnswer = { questionId: string; answer: boolean; reason: string; passageIds: string[]; quote: string };
 
 export type Verdict =
     | { ok: true; answers: JudgedAnswer[] }
@@ -26,7 +27,7 @@ const system = (judge: Judge) => `You review German public procurement notices a
 
 ${judge.instructions}
 
-You get the tender's passages, each with an id, and questions about the contract they describe. Answer every question with yes or no. Answer yes only when the passages support it; when they say too little to tell, answer no. For each answer give the ids of the passages that best support it, at most three, and none when no passage bears on the question. Give the reason in one short English sentence.`;
+You get the tender's passages, each with an id, and questions about the contract they describe. Answer every question with yes or no. Answer yes only when the passages support it; when they say too little to tell, answer no. For each answer give the ids of the passages that best support it, at most three, and none when no passage bears on the question. Quote the one sentence from those passages that shows it best, copied word for word in its own language, or leave the quote empty when you cite none. Give the reason in one short English sentence.`;
 
 const prompt = (judge: Judge, passages: readonly Passage[]) => {
     const tender = passages
@@ -48,9 +49,10 @@ const outputSchema = (judge: Judge) => ({
                     question: { type: 'string', enum: judge.questions.map(question => question.id) },
                     answer: { type: 'boolean' },
                     passages: { type: 'array', items: { type: 'string' } },
+                    quote: { type: 'string' },
                     reason: { type: 'string' },
                 },
-                required: ['question', 'answer', 'passages', 'reason'],
+                required: ['question', 'answer', 'passages', 'quote', 'reason'],
                 additionalProperties: false,
             },
         },
@@ -60,7 +62,7 @@ const outputSchema = (judge: Judge) => ({
 });
 
 const output = v.object({
-    answers: v.array(v.object({ question: v.string(), answer: v.boolean(), passages: v.array(v.string()), reason: v.string() })),
+    answers: v.array(v.object({ question: v.string(), answer: v.boolean(), passages: v.array(v.string()), quote: v.optional(v.string(), ''), reason: v.string() })),
 });
 
 /** Reads the judge's JSON into one answer per question, keeping only passage ids it was given. */
@@ -83,7 +85,7 @@ export const readVerdict = (judge: Judge, passages: readonly Passage[], json: st
         ok: true,
         answers: judge.questions.map(({ id }) => {
             const answer = byQuestion.get(id)!;
-            return { questionId: id, answer: answer.answer, reason: answer.reason.trim(), passageIds: answer.passages.filter(passageId => known.has(passageId)).slice(0, 3) };
+            return { questionId: id, answer: answer.answer, reason: answer.reason.trim(), passageIds: unique(answer.passages.filter(passageId => known.has(passageId))).slice(0, 3), quote: answer.quote.trim() };
         }),
     };
 };

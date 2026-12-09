@@ -14,6 +14,7 @@ import {
   TableRow,
   Typography,
 } from '@mui/material'
+import { useState } from 'react'
 import { OutcomeChip, type Outcome } from '../OutcomeChip'
 import { day, money, noticeTypeLabel, sourceLabel } from '../format'
 import { useTender } from '../results/queries'
@@ -39,9 +40,22 @@ function EvidenceSource({ evidence, notices }: { evidence: Evidence; notices: No
 }
 
 function Passage({ evidence, notices }: { evidence: Evidence; notices: Notice[] }) {
+  const [open, setOpen] = useState(false)
+  const long = evidence.passage.length > 400
   return (
     <Box sx={{ borderLeft: 3, borderColor: 'divider', pl: 1.5, py: 0.25 }}>
-      <Typography variant="body2" sx={{ whiteSpace: 'pre-line' }}>{evidence.passage}</Typography>
+      <Typography
+        variant="body2"
+        onClick={() => long && setOpen(!open)}
+        title={long && !open ? 'Show all' : undefined}
+        sx={{
+          whiteSpace: 'pre-line',
+          cursor: long ? 'pointer' : undefined,
+          ...(long && !open && { display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical', overflow: 'hidden' }),
+        }}
+      >
+        {evidence.passage}
+      </Typography>
       <Typography variant="caption" color="text.secondary"><EvidenceSource evidence={evidence} notices={notices} /></Typography>
     </Box>
   )

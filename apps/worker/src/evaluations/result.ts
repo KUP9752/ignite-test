@@ -7,7 +7,7 @@ import {
     type SearchSetDefinition,
     type SignalScore,
 } from '@ignite/search-sets';
-import type { JudgeClient, Verdict } from './judge';
+import type { JudgeClient, JudgedAnswer, Verdict } from './judge';
 
 export type Result = {
     outcome: EvaluationOutcome;
@@ -18,6 +18,29 @@ export type Result = {
 };
 
 export type Evidence = Omit<typeof evaluationEvidence.$inferInsert, 'evaluationId' | 'position'>;
+
+const comparable = (text: string) => text.replace(/\s+/g, ' ').trim().toLowerCase();
+
+// what a cited passage shows without its quote: its opening
+const excerptLength = 300;
+
+/**
+ * The evidence for one answer: the judge's quote, kept only when one of the passages it cited
+ * holds it word for word (a quote it made up is no evidence), with that passage's source.
+ * Without a quote that holds, the opening of each cited passage.
+ */
+export const citedEvidence = (answer: JudgedAnswer, cited: readonly Passage[]): Evidence[] => {
+    const quote = comparable(answer.quote);
+    const quoted = quote.length >= 10 ? cited.find(passage => comparable(passage.text).includes(quote)) : undefined;
+    if (quoted) return [{ kind: 'answer', label: answer.questionId, passage: answer.quote.replace(/\s+/g, ' ').trim(), ...passageSource(quoted) }];
+
+    return cited.map(passage => ({
+        kind: 'answer',
+        label: answer.questionId,
+        passage: passage.text.length > excerptLength ? `${passage.text.slice(0, excerptLength).replace(/\s\S*$/, '')}…` : passage.text,
+        ...passageSource(passage),
+    }));
+};
 
 const passageSource = ({ source }: Passage) => source.kind === 'notice'
     ? { rawNoticeId: source.rawNoticeId, noticeField: source.field }
@@ -31,10 +54,7 @@ export const evidenceOf = ({ signals, verdict, read }: Result, passages: readonl
         : { kind: 'cpv', label: hit.code, weight: hit.weight, passage: `CPV ${hit.noticeCode}`, rawNoticeId: hit.rawNoticeId, noticeField: 'cpv' });
 
     const readById = new Map((read ?? []).map(passage => [passage.id, passage]));
-    const cited = verdict?.ok ? verdict.answers.flatMap(answer => answer.passageIds.map((passageId): Evidence => {
-        const passage = readById.get(passageId)!;
-        return { kind: 'answer', label: answer.questionId, passage: passage.text, ...passageSource(passage) };
-    })) : [];
+    const cited = verdict?.ok ? verdict.answers.flatMap(answer => citedEvidence(answer, answer.passageIds.map(passageId => readById.get(passageId)!))) : [];
 
     return [...signalEvidence, ...cited];
 };
