@@ -19,6 +19,11 @@ const tedFields: TedField[] = [
     'deadline-receipt-tender-time-lot',
     'deadline-receipt-request-date-lot',
     'deadline-receipt-request-time-lot',
+    'classification-cpv',
+    'title-proc',
+    'title-lot',
+    'description-proc',
+    'description-lot',
 ]
 
 export const tedAdapter: SourceAdapter = {
