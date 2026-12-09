@@ -1,0 +1,45 @@
+{
+  "name": "Forschungszulage",
+  "description": "Signs of research and development work: new knowledge, an uncertain technical outcome and a planned, systematic approach.",
+  "signals": {
+    "terms": [
+      { "match": "forschung", "weight": 2 },
+      { "match": "entwicklung", "weight": 1 },
+      { "match": "f&e", "as": "word", "weight": 3 },
+      { "match": "fue", "as": "word", "weight": 3 },
+      { "match": "prototyp", "weight": 2 },
+      { "match": "demonstrator", "weight": 2 },
+      { "match": "machbarkeitsstudie", "weight": 2 },
+      { "match": "innovationspartnerschaft", "weight": 3 },
+      { "match": "vorkommerziell", "weight": 3 },
+      { "match": "neuartig", "weight": 2 },
+      { "match": "erprobung", "weight": 1 },
+      { "match": "pilotprojekt", "weight": 1 },
+      { "match": "wissenschaftlich", "weight": 1 },
+      { "match": "stand der technik", "as": "word", "weight": 1 },
+      { "match": "laborbedarf", "weight": -2 },
+      { "match": "verbrauchsmaterial", "weight": -2 }
+    ],
+    "cpv": [
+      { "code": "73000000", "weight": 3 },
+      { "code": "38000000", "weight": -2 },
+      { "code": "45000000", "weight": -3 },
+      { "code": "90900000", "weight": -3 }
+    ],
+    "minScore": 3
+  },
+  "judge": {
+    "instructions": "The Forschungszulage is the German tax credit for research and development. Work counts as R&D when it aims at new knowledge, has an uncertain technical outcome, and follows a planned, systematic approach. Routine work, standard implementation and pure purchases of existing products do not count. Judge the work the contract covers, not who buys it: cleaning a research institute is not R&D, while a city commissioning a new kind of sensor can be.",
+    "questions": [
+      { "id": "new-knowledge", "question": "Does the contract ask for work that aims at new knowledge or a technically new solution, beyond the current state of the art?" },
+      { "id": "uncertain-outcome", "question": "Is the technical outcome uncertain at the start, so it is open whether or how the goal can be reached?" },
+      { "id": "systematic", "question": "Is the work planned and systematic, for example in phases with defined methods, experiments, milestones or evaluation?" },
+      { "id": "routine", "question": "Is the work mainly routine, such as operation, maintenance, support, or a standard implementation of established technology?" },
+      { "id": "purchase", "question": "Is the contract mainly a purchase or delivery of existing products, such as equipment, materials or software licences?" }
+    ],
+    "match": {
+      "allOf": ["new-knowledge", "uncertain-outcome", "systematic"],
+      "noneOf": ["routine", "purchase"]
+    }
+  }
+}
