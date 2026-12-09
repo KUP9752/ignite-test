@@ -44,7 +44,7 @@ export type OeffentlichevergabeNotice = {
 };
 
 // every element as an array, and every leaf as { '#text' }, so the notice is walked one way only
-type XmlNode = { '#text'?: string; [name: string]: XmlNode[] | string | undefined };
+export type XmlNode = { '#text'?: string; [name: string]: XmlNode[] | string | undefined };
 
 // prefixes differ between notices (cbc: in eForms-DE, ns3: in eforms-sdk-0.1), so they are dropped;
 // tag values stay text, so a version '01' and an ID '0123' keep their zeros
@@ -68,21 +68,21 @@ const children = (nodes: XmlNode[], name: string) =>
     });
 
 /** Walks down from `node` through elements named in order, collecting every match. */
-const path = (node: XmlNode, ...names: string[]) =>
+export const path = (node: XmlNode, ...names: string[]) =>
     names.reduce<XmlNode[]>((nodes, name) => children(nodes, name), [node]);
 
-const text = (node: XmlNode | undefined) => {
+export const text = (node: XmlNode | undefined) => {
     const value = node?.['#text'];
     return isString(value) && value.trim() !== '' ? value.trim() : undefined;
 };
 
-const texts = (nodes: XmlNode[]) => nodes.map(text).filter(isDefined);
+export const texts = (nodes: XmlNode[]) => nodes.map(text).filter(isDefined);
 
 // names come in one element per language: prefer German, as the register reads German
-const germanText = (nodes: XmlNode[]) =>
+export const germanText = (nodes: XmlNode[]) =>
     text(nodes.find(node => node['@_languageID'] === 'DEU')) ?? texts(nodes)[0];
 
-const eformsExtension = (root: XmlNode) =>
+export const eformsExtension = (root: XmlNode) =>
     path(root, 'UBLExtensions', 'UBLExtension', 'ExtensionContent', 'EformsExtension');
 
 // eForms-DE names buyers by a reference into the organisations of the extension;
@@ -112,6 +112,16 @@ const periodEnds = (lots: XmlNode[], period: string) => {
     return { dates: ends.map(end => end.date!), times: ends.map(end => end.time) };
 };
 
+/** The notice element of an eForms XML document. */
+export const noticeRoot = (xml: string): XmlNode => {
+    const document = parser.parse(xml) as Record<string, XmlNode[] | undefined>;
+    const root = noticeRoots.map(name => document[name]?.[0]).find(isNonNullish)
+        ?? Object.entries(document).find(([name]) => !name.startsWith('?'))?.[1]?.[0];
+
+    if (!isNonNullish(root)) throw new Error('Notice XML has no root element');
+    return root;
+};
+
 const documentUrlPath = ['CallForTendersDocumentReference', 'Attachment', 'ExternalReference', 'URI'];
 
 /**
@@ -119,11 +129,7 @@ const documentUrlPath = ['CallForTendersDocumentReference', 'Attachment', 'Exter
  * `fallbackId` (the export's file name, `<id>-<version>.xml`) fills in an identifier or version the XML lacks.
  */
 export const parseNotice = (xml: string, fallbackId?: { id: string; version: string }): OeffentlichevergabeNotice => {
-    const document = parser.parse(xml) as Record<string, XmlNode[] | undefined>;
-    const root = noticeRoots.map(name => document[name]?.[0]).find(isNonNullish)
-        ?? Object.entries(document).find(([name]) => !name.startsWith('?'))?.[1]?.[0];
-
-    if (!isNonNullish(root)) throw new Error('Notice XML has no root element');
+    const root = noticeRoot(xml);
 
     const noticeIdentifier = text(path(root, 'ID')[0]) ?? fallbackId?.id;
     const noticeVersion = text(path(root, 'VersionID')[0]) ?? fallbackId?.version;
