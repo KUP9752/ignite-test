@@ -28,6 +28,14 @@ select status, count(*) from "documentLink" group by 1;
 select "extractStatus", "extractError", count(*) from "documentBlob" group by 1, 2;
 ```
 
+After each fetched day, `tenders.assign` reads new and changed notices into one shape (`tenderNotice.notice`) and puts each into its `tender`. Notices sharing a procedure identifier, a notice identifier or a tender's page on a known platform are one tender, whichever source they came from. Raise `normalizeVersion` in `apps/worker/src/tenders/assign.ts` to read every notice again.
+
+```sql
+select t.id, count(*) notices, array_agg(distinct r.source) sources, min(n.notice->>'title') title
+from tender t join "tenderNotice" n on n."tenderId" = t.id join "rawNotice" r on r.id = n."rawNoticeId"
+group by t.id order by notices desc limit 20;
+```
+
 Search sets live in the `searchSet` table and are edited on the web app's start page. On start, the API adds each file in `packages/search-sets/definitions/` whose key is not stored yet; a stored set is never overwritten by its file. The web dev server sends `/api` to `API_URL` (default `http://localhost:5000`).
 
 To download the files of pending document pages to `downloads/`:
