@@ -18,6 +18,13 @@ The worker backfills TED from 2023-10-25 on its first run. To load only recent d
 insert into "sourceCursor" (source, "lastLoadedOn") values ('ted', '2026-11-30');
 ```
 
+To download the files of pending document pages to `downloads/`:
+
+```sh
+cd apps/worker
+bun run documents:download --limit 20    # --platform satellite, --out <dir>
+```
+
 # Requirements
 A tool that keeps a register of German tender notices up to date, categories every notice
 against search sets, and shows which private companies are behind the matches.

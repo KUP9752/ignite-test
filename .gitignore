@@ -1,6 +1,9 @@
 # dependencies (bun install)
 node_modules
 
+# tender documents downloaded by the worker's documents:download script
+downloads
+
 # output
 out
 dist

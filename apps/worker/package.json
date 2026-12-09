@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "bun --env-file=../../.env --watch src/index.ts",
     "start": "bun src/index.ts",
+    "documents:download": "bun --env-file=../../.env scripts/download-documents.ts",
     "typecheck": "bun check",
     "test": "bun test"
   },
