@@ -1,9 +1,11 @@
 import { db } from '@ignite/db';
 import { startBoss, stopBoss } from './boss';
+import { startDocumentJobs } from './documents';
 import { startNoticeJobs } from './notices';
 
 await startBoss();
 await startNoticeJobs();
+await startDocumentJobs();
 console.info('[worker] started');
 
 const shutdown = async (signal: NodeJS.Signals) => {
