@@ -18,6 +18,8 @@ The worker backfills TED from 2023-10-25 on its first run. To load only recent d
 insert into "sourceCursor" (source, "lastLoadedOn") values ('ted', '2026-11-30');
 ```
 
+The worker stores tender documents in `DOCUMENTS_DIR` (default `data/documents`) and checks at most `DOCUMENT_PAGE_LIMIT` pages (default 50), rechecking those as they fall due.
+
 To download the files of pending document pages to `downloads/`:
 
 ```sh
