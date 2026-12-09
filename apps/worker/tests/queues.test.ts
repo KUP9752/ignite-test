@@ -28,4 +28,11 @@ describe('readJobData', () => {
     test('data missing a field fails the job', () => {
         expect(() => readJobData('notices.plan', {})).toThrow();
     });
+
+    test('a document check needs the id of a documentLink', () => {
+        const documentLinkId = '0b6bd1c6-3c4f-4a4f-9a52-5e0f3c1d2e7a';
+
+        expect(readJobData('documents.check', stored({ documentLinkId }))).toEqual({ documentLinkId });
+        expect(() => readJobData('documents.check', { documentLinkId: 'CXP4Y5P4DT4' })).toThrow();
+    });
 });

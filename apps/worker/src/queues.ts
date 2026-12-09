@@ -10,12 +10,14 @@ const plainDay = v.pipe(v.string(), v.isoDate(), v.transform(text => Temporal.Pl
 
 const planNotices = v.object({ source: v.string() });
 const fetchNoticeDay = v.object({ source: v.string(), day: plainDay });
+const planDocuments = v.object({});
 const checkDocuments = v.object({ documentLinkId: v.pipe(v.string(), v.uuid()) });
 
 const schemas = {
     'notices.plan': planNotices,
     'notices.fetch-day': fetchNoticeDay,
     'notices.fetch-day.failed': fetchNoticeDay,
+    'documents.plan': planDocuments,
     'documents.check': checkDocuments,
     'documents.check.failed': checkDocuments,
 };
@@ -82,5 +84,11 @@ export const queues: readonly QueueDefinition[] = [
         // a page can hold hundreds of MB
         expireInSeconds: minutes(30),
         deadLetter: 'documents.check.failed',
+    },
+    {
+        // queues the checks of the pages that are due; at most one queued or running
+        name: 'documents.plan',
+        policy: 'exclusive',
+        expireInSeconds: minutes(5),
     },
 ];
