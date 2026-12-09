@@ -1,0 +1,19 @@
+{
+  "name": "@ignite/search-sets",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "bun check",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "remeda": "^2.62.4",
+    "valibot": "^1.6.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5"
+  }
+}

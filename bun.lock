@@ -84,6 +84,16 @@
         "@types/bun": "^1.4.5",
       },
     },
+    "packages/search-sets": {
+      "name": "@ignite/search-sets",
+      "dependencies": {
+        "remeda": "^2.62.4",
+        "valibot": "^1.6.0",
+      },
+      "devDependencies": {
+        "@types/bun": "^1.4.5",
+      },
+    },
     "packages/shared": {
       "name": "@ignite/shared",
       "dependencies": {
@@ -259,6 +269,8 @@
     "@ignite/db": ["@ignite/db@workspace:packages/db"],
 
     "@ignite/documents": ["@ignite/documents@workspace:packages/documents"],
+
+    "@ignite/search-sets": ["@ignite/search-sets@workspace:packages/search-sets"],
 
     "@ignite/shared": ["@ignite/shared@workspace:packages/shared"],
 
