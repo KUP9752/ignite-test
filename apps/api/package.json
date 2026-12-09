@@ -14,6 +14,7 @@
   "dependencies": {
     "@hono/valibot-validator": "^0.6.2",
     "@ignite/db": "workspace:*",
+    "@ignite/search-sets": "workspace:*",
     "@ignite/shared": "workspace:*",
     "hono": "^5.0.0",
     "valibot": "^1.6.0"
