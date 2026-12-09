@@ -1,0 +1,1000 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="de" xml:lang="de">
+<head><script type="text/javascript" src="../../../../wicket/resource/org.apache.wicket.resource.JQueryResourceReference/jquery/jquery-3.7.1-ver-962A4A135B116C30221466C5E4F0E7A1.js" nonce="X0ai-PIyLNZwX4deK4ytRL6O"></script>
+<script type="text/javascript" src="../../../../wicket/resource/org.apache.wicket.ajax.AbstractDefaultAjaxBehavior/res/js/wicket-ajax-jquery-ver-8FBF37ACEFA139878F1F4590E87D62F8.js" nonce="X0ai-PIyLNZwX4deK4ytRL6O"></script>
+<script type="text/javascript" id="wicket-ajax-base-url" nonce="X0ai-PIyLNZwX4deK4ytRL6O">
+/*<![CDATA[*/
+Wicket.Ajax.baseUrl="company/project/CXP4Y5P4DT4/de/documents";
+/*]]>*/
+</script>
+<script type="text/javascript" src="../../../../wicket/resource/com.cosinex.commons.ui.wicket.components.FeedbackPanel/FeedbackPanel-ver-A9988A55A436AD812EA1F007CC99011E.js" nonce="X0ai-PIyLNZwX4deK4ytRL6O"></script>
+<script type="text/javascript" src="../../../../wicket/resource/com.cosinex.commons.ui.wicket.components.MainNavPanel/MainNavPanel-ver-63D3ECC9F7712DF1AC14A1891C2A8B89.js" nonce="X0ai-PIyLNZwX4deK4ytRL6O"></script>
+<script type="text/javascript" src="../../../../../assets/js/project_room_header.js" nonce="X0ai-PIyLNZwX4deK4ytRL6O"></script>
+<script type="text/javascript" src="../../../../wicket/resource/com.cosinex.ikm.satellite.web.common.project.HeaderInfoPanel/HeaderInfoPanel-ver-17A3A2618E1A38BC79E5FF7AB7FCA67A.js" nonce="X0ai-PIyLNZwX4deK4ytRL6O"></script>
+<link rel="stylesheet" type="text/css" href="../../../../wicket/resource/com.cosinex.basic.dialog.CsxModalDialog/CsxModalDialog-ver-CEBBA2D78A5CD5BFD30A276289FA728C.css" nonce="X0ai-PIyLNZwX4deK4ytRL6O" />
+<script type="text/javascript" src="../../../../wicket/resource/com.cosinex.basic.dialog.CsxModalDialog/CsxModalDialog-ver-7812088561340D9E76BE38874C20410D.js" nonce="X0ai-PIyLNZwX4deK4ytRL6O"></script>
+<link rel="stylesheet" type="text/css" href="../../../../wicket/resource/org.apache.wicket.extensions.ajax.markup.html.modal.theme.DefaultTheme/theme-ver-BBC518C7938CD2F60EC1F58AC73E7CC1.css" nonce="X0ai-PIyLNZwX4deK4ytRL6O" />
+
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<meta http-equiv="Expires" content="Fri, 05 Mar 1999 06:00:00 GMT" />
+<meta http-equiv="Last-Modified" content="Wed, 09 Dec 2026 08:44:08 +0100" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Cache-Control" content="no-cache" />
+<meta http-equiv="Cache-Control" content="no-store" />
+<meta http-equiv="Cache-Control" content="max-age=0" />
+<meta http-equiv="Cache-Control" content="must-revalidate" />
+<meta http-equiv="Cache-Control" content="proxy-revalidate" />
+<meta http-equiv="Cache-Control" content="post-check=0, pre-check=0, FALSE" />
+<meta name="language" content="de" />
+<meta name="revisit-after" content="1 days" />
+<meta name="robots" content="noindex" />
+<meta name="audience" content="alle" />
+<meta name="date" content="2013-06-11" />
+<meta name="copyright" content="cosinex GmbH, Gesundheitscampus-S&#252;d 31, 44801 Bochum, www.cosinex.de" />
+<meta name="keywords" content="&Ouml;ffentliche Ausschreibungen, Ausschreibung, Vergabe, &ouml;ffentliche Bekanntmachung, Auktion, Auftr&auml;ge, Beschaffung, Vergabemarktplatz, E-Government, Vergabeplattform, Ausschreibungsdienst, elektronische Vergabe, eVergabe, Vergabel&ouml;sung, Vergabeunterlagen" />
+<meta name="description" content="Auf dem Deutschen Vergabeportal (DTVP) k&ouml;nnen Sie als Unternehmen nach Bekanntmachungen zu Ausschreibungen und Auktionen suchen. Als registriertes Unternehmen k&ouml;nnen Sie au&szlig;erdem die Vergabeunterlagen herunterladen, an der Kommunikation mit der Vergabestelle teilnehmen und elektronische Angebote abgeben." />
+<link rel="stylesheet" type="text/css" href="../../../../../styles/style.css" media="all" nonce="X0ai-PIyLNZwX4deK4ytRL6O" />
+<link rel="stylesheet" type="text/css" href="../../../../../styles/10_dtvp_custom.css" media="all" nonce="X0ai-PIyLNZwX4deK4ytRL6O" />
+<link rel="stylesheet" type="text/css" href="../../../../../styles/common_input_validation.css" media="all" nonce="X0ai-PIyLNZwX4deK4ytRL6O" />
+<script type="text/javascript" src="../../../../../assets/js/functions.js" nonce="X0ai-PIyLNZwX4deK4ytRL6O"></script>
+<script type="text/javascript" id="ping" src="../../../../../assets/js/ping.js" nonce="X0ai-PIyLNZwX4deK4ytRL6O"></script>
+<script type="text/javascript" src="../../../../../assets/js/openbox.js" nonce="X0ai-PIyLNZwX4deK4ytRL6O"></script>
+<script type="text/javascript" src="../../../../../js/calendar.js" nonce="X0ai-PIyLNZwX4deK4ytRL6O"></script>
+<script type="text/javascript" src="../../../../../js/jQuery/jquery.layout.js" nonce="X0ai-PIyLNZwX4deK4ytRL6O"></script>
+<script type="text/javascript" src="../../../../../js/jQuery/jquery.plugins.js" nonce="X0ai-PIyLNZwX4deK4ytRL6O"></script>
+<script type="text/javascript" src="../../../../../js/jQuery/jquery.init.js" nonce="X0ai-PIyLNZwX4deK4ytRL6O"></script>
+<script type="text/javascript" src="../../../../../js/jQuery/jquery.features.js" nonce="X0ai-PIyLNZwX4deK4ytRL6O"></script>
+<script type="text/javascript" src="../../../../../js/jQuery/jquery.filter_input.js" nonce="X0ai-PIyLNZwX4deK4ytRL6O"></script>
+<script type="text/javascript" src="../../../../../js/jQuery/jquery.features.filter.js" nonce="X0ai-PIyLNZwX4deK4ytRL6O"></script>
+<script type="text/javascript" src="../../../../../assets/js/cx_formular.js" nonce="X0ai-PIyLNZwX4deK4ytRL6O"></script>
+<script type="text/javascript" src="../../../../wicket/resource/com.cosinex.commons.ui.wicket.components.BasePage/BasePage-ver-60A2E8A4D036CF3EDF824EBEA5B30487.js" nonce="X0ai-PIyLNZwX4deK4ytRL6O"></script>
+<title>CXP4Y5P4DT4 | Sanierung, Umbau und Erweiterung Bürgerhaus Schortens - Dachabdichtungs- und Klempnerarbeiten | www.dtvp.de</title><meta name="title" content="CXP4Y5P4DT4 | Sanierung, Umbau und Erweiterung Bürgerhaus Schortens - Dachabdichtungs- und Klempnerarbeiten | www.dtvp.de" />
+<link rel="shortcut icon" href="/Satellite/images/custom/dtvp/favicon.ico" type="image/x-icon">
+<meta name="robots" content="nofollow" />
+<script type="text/javascript" nonce="X0ai-PIyLNZwX4deK4ytRL6O">
+/*<![CDATA[*/
+Wicket.Event.add(window, "domready", function(event) { 
+Wicket.Ajax.ajax({"u":"./documents;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02?0-1.0-contentComponent-participationInfo-loginLink","c":"id1","e":"click","pd":true});;
+initSystemMessageOnScroll("Systemmeldungen anzeigen", "Systemmeldungen ausblenden");;
+CXBasePage.initWaitClick({loadingText:"Bitte warten..."});;
+Wicket.Event.publish(Wicket.Event.Topic.AJAX_HANDLERS_BOUND);
+;});
+/*]]>*/
+</script>
+</head>
+
+<body>
+	<!--  START EINBAU LOGIC FUER TESTSYSTEMBOX -->
+	
+		<div>
+			
+		</div>
+		
+		
+	
+	
+
+	<!--  ENDE EINBAU LOGIC FUER TESTSYSTEMBOX -->
+	<div id="mainBox" class="fluid">
+		<!--  HEADER  -->
+		<div id="header" class="header">
+  <div id="topHeader">
+    
+  <div class="topHeaderLeft">
+    <a href="https://www.dtvp.de"
+       title="Zur Startseite des Deutschen Vergabeportals"></a>
+  </div>
+
+  <div class="topHeaderCenter">
+    <a title="Zur Startseite Bundesanzeiger Verlag" target="_blank"
+       href="http://www.bundesanzeiger-verlag.de"></a>
+
+  </div>
+  <div class="topHeaderRight">
+    <a title="Zur Startseite der cosinex GmbH" target="_blank"
+       href="http://www.cosinex.de/"></a>
+  </div>
+
+  </div>
+</div>
+
+		<!--  MAINNAV  -->
+		<div id="mainNav">
+			<!-- mainNav Start -->
+			<div class="sticky-logo"></div>
+			<div>
+		<div>		
+			<ul>
+        <li id="backToCenter"><a href="https://www.dtvp.de/Center/" title="Zur Vergabeplattform">
+          Zur Vergabeplattform
+        </a></li>
+				<li><a href="javascript:void(0);" data-print-page="" title="Seite drucken">Seite drucken</a></li>
+			</ul>
+		</div>
+
+		<div class="contentFileSystemMessage" id="contentFileSystemMessage">
+			<a tabindex="0"
+			   title=""
+			   id="contentFileSystemMessageButton"
+			   aria-haspopup="true"
+			   aria-controls="expand_systemmessage"
+			   aria-expanded="false"
+			   href="javascript: void(0);"
+			   class="contentFileSystemMessage__button">
+					<span class="contentFileSystemMessage__statusbox">
+						<span class="contentFileSystemMessage__statusbox-noticebox"
+							  data-system-status="error">
+						</span>
+
+						<span class="contentFileSystemMessage__statusbox-noticebox"
+							  data-system-status="warning">
+						</span>
+
+						<span class="contentFileSystemMessage__statusbox-noticebox"
+							  data-system-status="info" >
+						</span>
+
+						<span class="contentFileSystemMessage__statusbox-noticebox"
+							  data-system-status="success">
+						</span>
+					</span>
+				<span class="linkClosed" aria-hidden="true"
+					  id="contentFileSystemMessageToggleIcon"></span>
+			</a>
+			<div class="contentFileSystemMessage__content" id="expand_systemmessage"></div>
+		</div>
+		<!-- der Initialisierungscode ist nun in MainNavPanel#renderHead zu finden -->
+
+		
+		
+			
+		
+		
+		
+		
+		
+		
+	</div>
+			<!-- mainNav End -->
+		</div>
+
+		<!--  SUBNAV  -->
+		<div id="subNav">
+			<!-- subNav Start -->
+			
+		<ul>
+			<li>
+		<a href="./overview;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02">Übersicht</a>
+		
+		
+		
+		
+		
+
+	</li><li>
+		<a href="../../../../CXP4Y5P4DT4/de/processdata;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02">Verfahrensangaben</a>
+		
+		
+		
+		
+		
+
+	</li><li>
+		<a id="subActive" href="./documents;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02">Vergabeunterlagen</a>
+		
+		
+		
+		
+		
+
+	</li><li>
+		<a href="./communication/anonym;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02">Kommunikation</a>
+		
+		
+		
+		
+		
+
+	</li><li class="disabled">
+		Angebote
+		
+		
+		
+		
+		
+
+	</li>
+		</ul>
+		<div id="participateToolTippText" class="tooltip"
+			data-extra-tool-tip="">
+			<table>
+				<thead>
+					<tr>
+						<th>Hinweis</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>Um Zugriff auf dieses Modul zu erhalten müssen Sie am Vergabeverfahren teilnehmen.
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	
+			<!-- subNav End -->
+		</div>
+
+		<!--  CONTENT  -->
+		<div id="content">
+
+			<span>
+  <div id="projectRoomTitleBox">
+    <a href="#projectRoomContent" rel="toggle" class="toggleLinkShow"></a>
+    <div id="projectRoomTitleText">
+      <span></span>
+      <span title="Sanierung, Umbau und Erweiterung Bürgerhaus Schortens - Dachabdichtungs- und Klempnerarbeiten">Sanierung, Umbau und Erweiterung Bürgerhaus Schortens - Dachabdichtungs- und Klemp...</span>
+    </div>
+    <div class="projectRoomTitleData" id="projectRoomContent">
+      <table>
+        <tbody>
+        <tr>
+          <td class="tdLabel">
+            <abbr title="Vergabeordnung">
+              VO:
+            </abbr>
+          </td>
+          <td>
+            VOB
+          </td>
+          <td class="tdSpace"></td>
+          <td class="tdLabel">
+            <span>Vergabeart:</span>
+          </td>
+          <td>
+            <span class="margin-right-4 flagIcon flagEuro">&nbsp;</span>
+            <span>Offenes Verfahren</span>
+          </td>
+          <td class="tdSpace"></td>
+          <td class="tdLabel">
+            <span>Status:</span>
+          </td>
+          <td>
+            <span>Veröffentlicht</span>
+          </td>
+        </tr>
+        <div>
+</div>
+        <div>
+  </div>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <span>
+</span>
+
+  
+
+
+  
+
+  
+
+  
+
+  
+</span>
+			<span>
+		
+	</span>
+			<span id="feedbackPanel">
+  
+</span>
+			<div id="id2">
+		<h2>Vergabeunterlagen</h2>
+
+		
+		<span>
+        <div class="participateContainer">
+            <div class="ribbon-wrapper">
+                <div class="ribbon">teilnehmen</div>
+            </div>
+            <h2>Teilnahme am Verfahren</h2>
+
+            <p class="showInfoIcon margin-right-35">
+                <span class="screenReaderText">Info</span>
+                <b>Ohne Bestätigung</b> der Teilnahme an diesem Verfahren erfolgt <b>keine E-Mail Benachrichtigung</b> über neue Nachrichten der Vergabestelle (z.B. Aktualisierung der Vergabeunterlagen).
+            </p>
+            <p>Bestätigen Sie die Teilnahme am Verfahren um folgende Vorteile nutzen zu können:</p>
+            <ol class="defaultList margin-top--10 margin-left-18">
+                <li>
+                        <span class="text">
+                            Sie werden über neue Nachrichten der Vergabestelle automatisch per E-Mail informiert (z.B. Änderungen an den Vergabeunterlagen).
+                        </span>
+                </li>
+                <li>
+                        <span class="text">
+                            Sie können direkt über den Kommunikationsbereich der Vergabestelle eigene Nachrichten zukommen lassen.
+                        </span>
+                </li>
+                <li>
+                        <span class="text">
+                            Sie können elektr. Angebote / Teilnahmeanträge abgeben, sofern diese Möglichkeit von der Vergabestelle zugelassen wurde.
+                        </span>
+                </li>
+            </ol>
+            <div class="buttonContainer no-border">
+                <a class="participateLink disabled" title="Jetzt teilnehmen">Jetzt teilnehmen</a>
+                <a id="id1" href="#" class="participateLink login" title="Anmelden">Anmelden</a>
+            </div>
+        </div>
+    </span>
+	
+
+		<div id="id3" hidden="" data-wicket-placeholder=""></div>
+		
+		<div class="projectRoomHeads">Anschreiben</div>
+		<span id="id4">
+    
+    <div>
+</div>
+    <table class="margin-bottom-20">
+        <thead>
+        <tr>
+            <th scope="col">
+                Dateiname
+            </th>
+            <th class="table-head-column-width-150" scope="col">
+                Hinzugefügt am
+            </th>
+            <th class="table-head-column-width-100" scope="col">
+                Typ
+            </th>
+            <th class="table-head-column-width-120" scope="col">
+                Größe
+            </th>
+            <th class="table-head-action-column-default" scope="col">
+                Aktion
+            </th>
+        </tr>
+        </thead>
+        <tbody>
+        <span>
+        <tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="A-1_211_Bürgerhaus-Dach+Klempner_Aufforderung.pdf">A-1_211_Bürgerhaus-Dach+Klempner_Aufforderung.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">06.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">174,4 KB</td>
+            <td class="text-center">
+        <a href="./documents/address/A-1_211_B%25C3%25BCrgerhaus-Dach%252BKlempner_Aufforderung.pdf;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="A-2_212_Bürgerhaus-Dach+Klempner_TB.pdf">A-2_212_Bürgerhaus-Dach+Klempner_TB.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">06.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">35,5 KB</td>
+            <td class="text-center">
+        <a href="./documents/address/A-2_212_B%25C3%25BCrgerhaus-Dach%252BKlempner_TB.pdf;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="A-3_216_Bürgerhaus_Dach+Klempner_Unterlagen.pdf">A-3_216_Bürgerhaus_Dach+Klempner_Unterlagen.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">06.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">239,8 KB</td>
+            <td class="text-center">
+        <a href="./documents/address/A-3_216_B%25C3%25BCrgerhaus_Dach%252BKlempner_Unterlagen.pdf;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr>
+    </span>
+        </tbody>
+        <div>
+</div>
+    </table>
+    <div>
+</div>
+
+
+
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</span>
+		
+		<div class="projectRoomHeads">Leistungsbeschreibungen</div>
+		<span id="id5">
+    
+    <div>
+</div>
+    <table class="margin-bottom-20">
+        <thead>
+        <tr>
+            <th scope="col">
+                Dateiname
+            </th>
+            <th class="table-head-column-width-150" scope="col">
+                Hinzugefügt am
+            </th>
+            <th class="table-head-column-width-100" scope="col">
+                Typ
+            </th>
+            <th class="table-head-column-width-120" scope="col">
+                Größe
+            </th>
+            <th class="table-head-action-column-default" scope="col">
+                Aktion
+            </th>
+        </tr>
+        </thead>
+        <tbody>
+        <span>
+        <tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="B-1_Bürgerhaus-Dach+Klempner_Anlagen.zip">B-1_Bürgerhaus-Dach+Klempner_Anlagen.zip</span>
+    </span>
+            </td>
+            <td class="text-center">06.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default zipIcon" title="Typ: zip"></span>
+    </td>
+            <td class="text-center">30 MB</td>
+            <td class="text-center">
+        <a href="./documents/serviceDescription/B-1_B%25C3%25BCrgerhaus-Dach%252BKlempner_Anlagen.zip;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr>
+    </span>
+        </tbody>
+        <div>
+</div>
+    </table>
+    <div>
+</div>
+
+
+
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</span>
+		
+		<div class="projectRoomHeads">Vom Unternehmen auszufüllende Dokumente</div>
+		<span id="id6">
+    
+    <div>
+</div>
+    <table class="margin-bottom-20">
+        <thead>
+        <tr>
+            <th scope="col">
+                Dateiname
+            </th>
+            <th class="table-head-column-width-150" scope="col">
+                Hinzugefügt am
+            </th>
+            <th class="table-head-column-width-100" scope="col">
+                Typ
+            </th>
+            <th class="table-head-column-width-120" scope="col">
+                Größe
+            </th>
+            <th class="table-head-action-column-default" scope="col">
+                Aktion
+            </th>
+        </tr>
+        </thead>
+        <tbody>
+        <span>
+        <tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="C-1_213_Bürgerhaus-Dach+Klempner_Angebotsschreiben.pdf">C-1_213_Bürgerhaus-Dach+Klempner_Angebotsschreiben.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">06.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">215,8 KB</td>
+            <td class="text-center">
+        <a href="./documents/filledByCompany/C-1_213_B%25C3%25BCrgerhaus-Dach%252BKlempner_Angebotsschreiben.pdf;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="C-2_Bürgerhaus-Dach+Klempner_LV.pdf">C-2_Bürgerhaus-Dach+Klempner_LV.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">06.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">3,9 MB</td>
+            <td class="text-center">
+        <a href="./documents/filledByCompany/C-2_B%25C3%25BCrgerhaus-Dach%252BKlempner_LV.pdf;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="C-2_Bürgerhaus-Dach+Klempner_LV.X83">C-2_Bürgerhaus-Dach+Klempner_LV.X83</span>
+    </span>
+            </td>
+            <td class="text-center">06.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default gaebX83Icon" title="Typ: X83"></span>
+    </td>
+            <td class="text-center">5,5 MB</td>
+            <td class="text-center">
+        <a href="./documents/filledByCompany/C-2_B%25C3%25BCrgerhaus-Dach%252BKlempner_LV.X83;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02" class="actionDownloadIcon" title="Die Datei herunterladen"></a><a href="./documents/preview/filledByCompany/C-2_B%25C3%25BCrgerhaus-Dach%252BKlempner_LV.X83;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02?projectId=354337" class="fileManagementContainer geabViewerIcon" title="Datei anzeigen" onclick="OpenBox.show(&#039;preview&#039;, &#039;C-2_Bürgerhaus-Dach+Klempner_LV.X83&#039;, &#039;&lt;iframe id=&quot;previewIframe&quot; name=&quot;previewIframe&quot; src=&quot;./documents/preview/filledByCompany/C-2_B%25C3%25BCrgerhaus-Dach%252BKlempner_LV.X83;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02?projectId=354337&quot; width=&quot;800px&quot; class=&quot;openBoxIframe&quot; height=&quot;720px&quot; marginwidth=&quot;0&quot; marginheight=&quot;0&quot; frameborder=&quot;0&quot; style=&quot;height: 896px;&quot;&gt;&lt;/iframe&gt;&#039;);OpenBox.layout(&#039;preview&#039;);OpenBox.resize(&#039;preview&#039;, 800);return false;"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="C-3_124_Bürgerhaus_Dach+Klempner_EE.pdf">C-3_124_Bürgerhaus_Dach+Klempner_EE.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">06.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">286,6 KB</td>
+            <td class="text-center">
+        <a href="./documents/filledByCompany/C-3_124_B%25C3%25BCrgerhaus_Dach%252BKlempner_EE.pdf;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="C-4_221_222_Bürgerhaus_Dach+Klempner_Preisermittlung.pdf">C-4_221_222_Bürgerhaus_Dach+Klempner_Preisermittlung.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">06.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">81,4 KB</td>
+            <td class="text-center">
+        <a href="./documents/filledByCompany/C-4_221_222_B%25C3%25BCrgerhaus_Dach%252BKlempner_Preisermittlung.pdf;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="C-6_234_Bürgerhaus_Dach+Klempner_BIEGE.pdf">C-6_234_Bürgerhaus_Dach+Klempner_BIEGE.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">06.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">55,1 KB</td>
+            <td class="text-center">
+        <a href="./documents/filledByCompany/C-6_234_B%25C3%25BCrgerhaus_Dach%252BKlempner_BIEGE.pdf;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="C-7_Bürgerhaus-Dach+Klempner_EE-RU-Sanktionen.pdf">C-7_Bürgerhaus-Dach+Klempner_EE-RU-Sanktionen.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">06.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">146,3 KB</td>
+            <td class="text-center">
+        <a href="./documents/filledByCompany/C-7_B%25C3%25BCrgerhaus-Dach%252BKlempner_EE-RU-Sanktionen.pdf;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="C-8-1_Bürgerhaus-Dach+Klempner_Tariftreue_Bieter.pdf">C-8-1_Bürgerhaus-Dach+Klempner_Tariftreue_Bieter.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">06.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">77,7 KB</td>
+            <td class="text-center">
+        <a href="./documents/filledByCompany/C-8-1_B%25C3%25BCrgerhaus-Dach%252BKlempner_Tariftreue_Bieter.pdf;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="C-8-2_Bürgerhaus-Dach+Klempner_Tariftreue_UAN.pdf">C-8-2_Bürgerhaus-Dach+Klempner_Tariftreue_UAN.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">06.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">114,4 KB</td>
+            <td class="text-center">
+        <a href="./documents/filledByCompany/C-8-2_B%25C3%25BCrgerhaus-Dach%252BKlempner_Tariftreue_UAN.pdf;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="C-9_235_Bürgerhaus_Dach+Klempner_Eignungsleihe.pdf">C-9_235_Bürgerhaus_Dach+Klempner_Eignungsleihe.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">06.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">58 KB</td>
+            <td class="text-center">
+        <a href="./documents/filledByCompany/C-9_235_B%25C3%25BCrgerhaus_Dach%252BKlempner_Eignungsleihe.pdf;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr>
+    </span>
+        </tbody>
+        <div>
+</div>
+    </table>
+    <div>
+</div>
+
+
+
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</span>
+		
+		<div class="projectRoomHeads">Vertragsbedingungen</div>
+		<span id="id7">
+    
+    <div>
+</div>
+    <table class="margin-bottom-20">
+        <thead>
+        <tr>
+            <th scope="col">
+                Dateiname
+            </th>
+            <th class="table-head-column-width-150" scope="col">
+                Hinzugefügt am
+            </th>
+            <th class="table-head-column-width-100" scope="col">
+                Typ
+            </th>
+            <th class="table-head-column-width-120" scope="col">
+                Größe
+            </th>
+            <th class="table-head-action-column-default" scope="col">
+                Aktion
+            </th>
+        </tr>
+        </thead>
+        <tbody>
+        <span>
+        <tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="B-2_214_Bürgerhaus-Dach+Klempner_BVB.pdf">B-2_214_Bürgerhaus-Dach+Klempner_BVB.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">06.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">70 KB</td>
+            <td class="text-center">
+        <a href="./documents/contractCondition/B-2_214_B%25C3%25BCrgerhaus-Dach%252BKlempner_BVB.pdf;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="B-3_241_Bürgerhaus-Dach+Klempner_Abfall.pdf">B-3_241_Bürgerhaus-Dach+Klempner_Abfall.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">06.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">53,5 KB</td>
+            <td class="text-center">
+        <a href="./documents/contractCondition/B-3_241_B%25C3%25BCrgerhaus-Dach%252BKlempner_Abfall.pdf;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="B-4_244_Bürgerhaus-Dach+Klempner_Datenverarbeitung.pdf">B-4_244_Bürgerhaus-Dach+Klempner_Datenverarbeitung.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">06.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">42,9 KB</td>
+            <td class="text-center">
+        <a href="./documents/contractCondition/B-4_244_B%25C3%25BCrgerhaus-Dach%252BKlempner_Datenverarbeitung.pdf;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="B-5_Bürgerhaus-Dach+Klempner_Ergänzung-BVB.pdf">B-5_Bürgerhaus-Dach+Klempner_Ergänzung-BVB.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">06.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">126,5 KB</td>
+            <td class="text-center">
+        <a href="./documents/contractCondition/B-5_B%25C3%25BCrgerhaus-Dach%252BKlempner_Erg%25C3%25A4nzung-BVB.pdf;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr>
+    </span>
+        </tbody>
+        <div>
+</div>
+    </table>
+    <div>
+</div>
+
+
+
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</span>
+		
+		<div class="projectRoomHeads">Sonstiges</div>
+		<span id="id8">
+    
+    <div>
+</div>
+    <table class="margin-bottom-20">
+        <thead>
+        <tr>
+            <th scope="col">
+                Dateiname
+            </th>
+            <th class="table-head-column-width-150" scope="col">
+                Hinzugefügt am
+            </th>
+            <th class="table-head-column-width-100" scope="col">
+                Typ
+            </th>
+            <th class="table-head-column-width-120" scope="col">
+                Größe
+            </th>
+            <th class="table-head-action-column-default" scope="col">
+                Aktion
+            </th>
+        </tr>
+        </thead>
+        <tbody>
+        <span>
+        <tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="D-1_223_Bürgerhaus_Dach+Klempner_Einheitspreise.pdf">D-1_223_Bürgerhaus_Dach+Klempner_Einheitspreise.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">06.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">71,1 KB</td>
+            <td class="text-center">
+        <a href="./documents/misc/D-1_223_B%25C3%25BCrgerhaus_Dach%252BKlempner_Einheitspreise.pdf;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="D-2_236_Bürgerhaus-Dach+Klempner_Verpflichtung-NU.pdf">D-2_236_Bürgerhaus-Dach+Klempner_Verpflichtung-NU.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">06.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">48,2 KB</td>
+            <td class="text-center">
+        <a href="./documents/misc/D-2_236_B%25C3%25BCrgerhaus-Dach%252BKlempner_Verpflichtung-NU.pdf;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr>
+    </span>
+        </tbody>
+        <div>
+</div>
+    </table>
+    <div>
+</div>
+
+
+
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</span>
+		
+		<span>
+			<div class="csx-project-form">
+				<div class="buttonContainer text-right">
+					<a class="btn" href="./documents/archive/Vergabeunterlagen_CXP4Y5P4DT4.zip;jsessionid=yWol_dY2GRiKXbBa1Q_9uYg-GzvtjKmghRtRRyNk.psat02" title="Alle Dokumente als ZIP-Datei herunterladen">
+						Alle Dokumente als ZIP-Datei herunterladen
+					</a>
+				</div>
+			</div>
+		</span>
+	
+		<div id="preview">
+		</div>
+
+		
+	</div>
+		</div>
+
+		<!--  FOOTER  -->
+		<div id="footer">
+		
+		<div>
+			<p>
+				<span class="toolLink-mandatorNumberHint mandatorNumber">
+		
+	</span>
+				DTVP 11.5.6 <span>
+			| &copy; 2026 
+				<a href="http://www.dtvp.de" title="Startseite Deutsches Vergabeportal GmbH" target="_blank">Deutsches Vergabeportal GmbH</a>
+		</span> |
+				Systemzeit: 09.12.2026 08:44 Uhr |  
+				<a href="https://dtvp.de/impressum" target="_blank">Impressum</a>
+				<span>
+		
+	</span>
+				<span>
+		
+	</span>
+			</p>
+			<div class="tooltip" id="mandatorNumberHint">
+			<table class="margin-bottom-0">
+				<thead>
+					<tr>
+						<th>Mandantennummer</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							Die systemweite interne Identifikationsnummer dieses Mandanten.
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+			<!-- TOP BUTTON  -->
+			<a title="Zum Seitenanfang" class="to-top-button display-block" href="#">
+			    <span class="arrow-up"></span>
+			</a>
+		</div>
+		<span id="LOGIN">
+		
+	</span>
+		
+		
+
+		
+		
+	</div>
+
+		<!--  DEBUG  -->
+		<div id="debug" class="footer">
+		
+	</div>
+
+		<div id="id9" class="dialog-theme-default">
+	
+</div>
+
+		<div id="WaitingBox:bgHidden" class="bgHidden waiting-overlay-offscreen"></div>
+		
+		<div id="WaitingBox:openBox" class="waitingDialogBox">
+			<div id="WaitingBox:openBoxcontent" class="containerLoadingAnim">
+				<div class="loading-anim-box">
+					<span class="spinnerContainer"> <span class="spinner"></span>
+					</span> <span class="work-in-progress-text" id="waitingDialogText">Bitte warten...</span>
+				</div>
+			</div>
+		</div>
+	</div>
+  
+</body>
+</html>
