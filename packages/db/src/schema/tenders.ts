@@ -30,6 +30,8 @@ export const tenderNotice = pgTable('tenderNotice', {
     // the normalizeVersion it was read with; a lower one is read again
     version: integer().notNull(),
     normalizedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
+    // the partiesVersion its buyers and winners were matched to organisations with; null until they are
+    partiesVersion: integer(),
 }, t => [
     index('IX_tenderNotice_tenderId').on(t.tenderId),
 ]);

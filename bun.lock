@@ -54,6 +54,7 @@
     "apps/worker": {
       "name": "@ignite/worker",
       "dependencies": {
+        "@ignite/companies": "workspace:*",
         "@ignite/db": "workspace:*",
         "@ignite/documents": "workspace:*",
         "@ignite/shared": "workspace:*",
@@ -79,6 +80,7 @@
     "packages/db": {
       "name": "@ignite/db",
       "dependencies": {
+        "@ignite/companies": "workspace:*",
         "@ignite/search-sets": "workspace:*",
         "@ignite/sources": "workspace:*",
         "drizzle-orm": "^0.45.4",
