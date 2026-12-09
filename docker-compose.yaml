@@ -34,6 +34,9 @@ services:
 
   tika:
     image: apache/tika:latest-full
+    command: ["-c", "/tika-config.json"]
+    volumes:
+      - ./tika-config.json:/tika-config.json:ro
     ports:
       - 127.0.0.1:9998:9998
     restart: unless-stopped

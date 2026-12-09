@@ -27,6 +27,12 @@ cd apps/worker
 bun run documents:download --limit 20    # --platform satellite, --out <dir>
 ```
 
+# Improvements
+- OCR. Tika doesn't read scans itself: it hands images and image-only PDF pages to an engine, by default
+Tesseract, which `apache/tika:latest-full` includes. `tika-config.json` sets it to German and English. Tika 4.2 can
+also hand them to a vision model (`claude-vlm-parser`, `gemini-vlm-parser`, `openai-vlm-parser`), which may read
+scanned forms, tables and drawings better.
+
 # Requirements
 A tool that keeps a register of German tender notices up to date, categories every notice
 against search sets, and shows which private companies are behind the matches.
