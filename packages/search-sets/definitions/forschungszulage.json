@@ -18,7 +18,9 @@
       { "match": "wissenschaftlich", "weight": 1 },
       { "match": "stand der technik", "as": "word", "weight": 1 },
       { "match": "laborbedarf", "weight": -2 },
-      { "match": "verbrauchsmaterial", "weight": -2 }
+      { "match": "verbrauchsmaterial", "weight": -2 },
+      { "match": "forschungsgesellschaft landschaftsentwicklung", "weight": -3 },
+      { "match": "forschungsgesellschaft für straßen", "weight": -3 }
     ],
     "cpv": [
       { "code": "73000000", "weight": 3 },
