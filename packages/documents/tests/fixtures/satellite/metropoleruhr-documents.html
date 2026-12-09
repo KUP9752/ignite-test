@@ -1,0 +1,1005 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="de" xml:lang="de">
+<head><script type="text/javascript" src="../../../../wicket/resource/org.apache.wicket.resource.JQueryResourceReference/jquery/jquery-3.7.1-ver-962A4A135B116C30221466C5E4F0E7A1.js" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce"></script>
+<script type="text/javascript" src="../../../../wicket/resource/org.apache.wicket.ajax.AbstractDefaultAjaxBehavior/res/js/wicket-ajax-jquery-ver-8FBF37ACEFA139878F1F4590E87D62F8.js" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce"></script>
+<script type="text/javascript" id="wicket-ajax-base-url" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce">
+/*<![CDATA[*/
+Wicket.Ajax.baseUrl="company/project/CXPSYYSD7GK/de/documents";
+/*]]>*/
+</script>
+<script type="text/javascript" src="../../../../wicket/resource/com.cosinex.commons.ui.wicket.components.FeedbackPanel/FeedbackPanel-ver-A9988A55A436AD812EA1F007CC99011E.js" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce"></script>
+<script type="text/javascript" src="../../../../wicket/resource/com.cosinex.commons.ui.wicket.components.MainNavPanel/MainNavPanel-ver-63D3ECC9F7712DF1AC14A1891C2A8B89.js" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce"></script>
+<script type="text/javascript" src="../../../../../assets/js/project_room_header.js" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce"></script>
+<script type="text/javascript" src="../../../../wicket/resource/com.cosinex.ikm.satellite.web.common.project.HeaderInfoPanel/HeaderInfoPanel-ver-17A3A2618E1A38BC79E5FF7AB7FCA67A.js" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce"></script>
+<link rel="stylesheet" type="text/css" href="../../../../wicket/resource/com.cosinex.basic.dialog.CsxModalDialog/CsxModalDialog-ver-CEBBA2D78A5CD5BFD30A276289FA728C.css" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce" />
+<script type="text/javascript" src="../../../../wicket/resource/com.cosinex.basic.dialog.CsxModalDialog/CsxModalDialog-ver-7812088561340D9E76BE38874C20410D.js" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce"></script>
+<link rel="stylesheet" type="text/css" href="../../../../wicket/resource/org.apache.wicket.extensions.ajax.markup.html.modal.theme.DefaultTheme/theme-ver-BBC518C7938CD2F60EC1F58AC73E7CC1.css" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce" />
+
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<meta http-equiv="Expires" content="Fri, 05 Mar 1999 06:00:00 GMT" />
+<meta http-equiv="Last-Modified" content="Wed, 09 Dec 2026 08:44:13 +0100" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Cache-Control" content="no-cache" />
+<meta http-equiv="Cache-Control" content="no-store" />
+<meta http-equiv="Cache-Control" content="max-age=0" />
+<meta http-equiv="Cache-Control" content="must-revalidate" />
+<meta http-equiv="Cache-Control" content="proxy-revalidate" />
+<meta http-equiv="Cache-Control" content="post-check=0, pre-check=0, FALSE" />
+<meta name="language" content="de" />
+<meta name="revisit-after" content="1 days" />
+<meta name="robots" content="index,follow" />
+<meta name="audience" content="alle" />
+<meta name="date" content="2010-02-02" />
+<meta name="copyright" content="cosinex GmbH, Gesundheitscampus-S&#252;d 31, 44801 Bochum, www.cosinex.de" />
+<meta name="keywords" content="Ausschreibung, Vergabe, Bekanntmachung, Auktion, Auftrag, Beschaffung, Vergaberecht, Vergabemarktplatz, E-Government, Vergabeplattform" />
+<meta name="description" content="Auf dem Vergabesatellit Metropole Ruhr  k&ouml;nnen Sie als Unternehmen nach Bekanntmachungen zu Ausschreibungen und Auktionen suchen. Als registriertes Unternehmen k&ouml;nnen Sie au&szlig;erdem die Vergabeunterlagen herunterladen, an der Kommunikation mit der Vergabestelle teilnehmen und digitale Angebote abgeben." />
+<link rel="stylesheet" type="text/css" href="../../../../../styles/style.css" media="all" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce" />
+<link rel="stylesheet" type="text/css" href="../../../../../styles/10_metropole_custom.css" media="all" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce" />
+<link rel="stylesheet" type="text/css" href="../../../../../styles/common_input_validation.css" media="all" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce" />
+<script type="text/javascript" src="../../../../../assets/js/functions.js" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce"></script>
+<script type="text/javascript" id="ping" src="../../../../../assets/js/ping.js" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce"></script>
+<script type="text/javascript" src="../../../../../assets/js/openbox.js" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce"></script>
+<script type="text/javascript" src="../../../../../js/calendar.js" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce"></script>
+<script type="text/javascript" src="../../../../../js/jQuery/jquery.layout.js" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce"></script>
+<script type="text/javascript" src="../../../../../js/jQuery/jquery.plugins.js" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce"></script>
+<script type="text/javascript" src="../../../../../js/jQuery/jquery.init.js" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce"></script>
+<script type="text/javascript" src="../../../../../js/jQuery/jquery.features.js" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce"></script>
+<script type="text/javascript" src="../../../../../js/jQuery/jquery.filter_input.js" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce"></script>
+<script type="text/javascript" src="../../../../../js/jQuery/jquery.features.filter.js" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce"></script>
+<script type="text/javascript" src="../../../../../assets/js/cx_formular.js" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce"></script>
+<script type="text/javascript" src="../../../../wicket/resource/com.cosinex.commons.ui.wicket.components.BasePage/BasePage-ver-60A2E8A4D036CF3EDF824EBEA5B30487.js" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce"></script>
+<title>CXPSYYSD7GK | Trockenbauarbeiten, Haus der Musik, Marienplatz 2-4, 44787 Bochum | www.vergabe.metropoleruhr.de</title><meta name="title" content="CXPSYYSD7GK | Trockenbauarbeiten, Haus der Musik, Marienplatz 2-4, 44787 Bochum | www.vergabe.metropoleruhr.de" />
+<link rel="shortcut icon" href="/VMPSatellite/images/custom/metropole/favicon.ico" type="image/x-icon">
+<meta name="robots" content="nofollow" />
+<script type="text/javascript" nonce="uUxsloWM0o9N1e5vAUkSQ5Ce">
+/*<![CDATA[*/
+Wicket.Event.add(window, "domready", function(event) { 
+Wicket.Ajax.ajax({"u":"./documents;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01?0-1.0-contentComponent-participationInfo-loginLink","c":"id1","e":"click","pd":true});;
+initSystemMessageOnScroll("Systemmeldungen anzeigen", "Systemmeldungen ausblenden");;
+CXBasePage.initWaitClick({loadingText:"Bitte warten..."});;
+Wicket.Event.publish(Wicket.Event.Topic.AJAX_HANDLERS_BOUND);
+;});
+/*]]>*/
+</script>
+</head>
+
+<body>
+	<!--  START EINBAU LOGIC FUER TESTSYSTEMBOX -->
+	
+		<div>
+			
+		</div>
+		
+		
+	
+	
+
+	<!--  ENDE EINBAU LOGIC FUER TESTSYSTEMBOX -->
+	<div id="mainBox" class="fluid">
+		<!--  HEADER  -->
+		<div id="header" class="header">
+  <div id="topHeader">
+    
+  <div class="topHeaderLeft">
+    <span role="img" aria-label="Die Abbildung zeigt das Logo der Metropole Ruhr"></span>
+  </div>
+  <div class="topHeaderCenter">
+    <a title="Zur Startseite Kommunales Rechenzentrum Minden-Ravensberg/Lippe" tabindex="1"
+       target="_blank" href="http://www.krz.de/">
+      <span class="screenReaderText">Kommunales Rechenzentrum Minden-Ravensberg/Lippe</span>
+    </a>
+  </div>
+  <div class="topHeaderRight">
+    <a title="Zur NRW.de Startseite" tabindex="2" target="_blank" href="http://www.nrw.de/">
+      <span class="screenReaderText">Landesregierung Nordrhein-Westfalen</span>
+    </a>
+  </div>
+
+  </div>
+</div>
+
+		<!--  MAINNAV  -->
+		<div id="mainNav">
+			<!-- mainNav Start -->
+			<div class="sticky-logo"></div>
+			<div>
+		<div>
+			<div class="sticky-logo"></div>
+			<ul class="miscellaneousNav float-right">
+        <li id="backToCenter"><a href="https://www.evergabe.nrw.de/VMPCenter/" title="Zur Vergabeplattform">
+          Zur Vergabeplattform
+        </a></li>
+				<li><a href="javascript:void(0);" data-print-page="" title="Seite drucken">Seite drucken</a>
+				</li>
+			</ul>
+		</div>
+
+		<div class="contentFileSystemMessage" id="contentFileSystemMessage">
+			<a tabindex="0"
+			   title=""
+			   id="contentFileSystemMessageButton"
+			   aria-haspopup="true"
+			   aria-controls="expand_systemmessage"
+			   aria-expanded="false"
+			   href="javascript: void(0);"
+			   class="contentFileSystemMessage__button">
+					<span class="contentFileSystemMessage__statusbox">
+						<span class="contentFileSystemMessage__statusbox-noticebox"
+							  data-system-status="error">
+						</span>
+
+						<span class="contentFileSystemMessage__statusbox-noticebox"
+							  data-system-status="warning">
+						</span>
+
+						<span class="contentFileSystemMessage__statusbox-noticebox"
+							  data-system-status="info" >
+						</span>
+
+						<span class="contentFileSystemMessage__statusbox-noticebox"
+							  data-system-status="success">
+						</span>
+					</span>
+				<span class="linkClosed" aria-hidden="true"
+					  id="contentFileSystemMessageToggleIcon"></span>
+			</a>
+			<div class="contentFileSystemMessage__content" id="expand_systemmessage"></div>
+		</div>
+		<!-- der Initialisierungscode ist nun in MainNavPanel#renderHead zu finden -->
+
+		
+		
+			
+		
+		
+		
+		
+		
+		
+	</div>
+			<!-- mainNav End -->
+		</div>
+
+		<!--  SUBNAV  -->
+		<div id="subNav">
+			<!-- subNav Start -->
+			
+		<ul>
+			<li>
+		<a href="./overview;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01">Übersicht</a>
+		
+		
+		
+		
+		
+
+	</li><li>
+		<a href="../../../../CXPSYYSD7GK/de/processdata;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01">Verfahrensangaben</a>
+		
+		
+		
+		
+		
+
+	</li><li>
+		<a id="subActive" href="./documents;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01">Vergabeunterlagen</a>
+		
+		
+		
+		
+		
+
+	</li><li>
+		<a href="./communication/anonym;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01">Kommunikation</a>
+		
+		
+		
+		
+		
+
+	</li><li class="disabled">
+		Angebote
+		
+		
+		
+		
+		
+
+	</li>
+		</ul>
+		<div id="participateToolTippText" class="tooltip"
+			data-extra-tool-tip="">
+			<table>
+				<thead>
+					<tr>
+						<th>Hinweis</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>Um Zugriff auf dieses Modul zu erhalten müssen Sie am Vergabeverfahren teilnehmen.
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	
+			<!-- subNav End -->
+		</div>
+
+		<!--  CONTENT  -->
+		<div id="content">
+
+			<span>
+  <div id="projectRoomTitleBox">
+    <a href="#projectRoomContent" rel="toggle" class="toggleLinkShow"></a>
+    <div id="projectRoomTitleText">
+      <span></span>
+      <span title="Trockenbauarbeiten, Haus der Musik, Marienplatz 2-4, 44787 Bochum">Trockenbauarbeiten, Haus der Musik, Marienplatz 2-4, 44787 Bochum</span>
+    </div>
+    <div class="projectRoomTitleData" id="projectRoomContent">
+      <table>
+        <tbody>
+        <tr>
+          <td class="tdLabel">
+            <abbr title="Vergabeordnung">
+              VO:
+            </abbr>
+          </td>
+          <td>
+            VOB
+          </td>
+          <td class="tdSpace"></td>
+          <td class="tdLabel">
+            <span>Vergabeart:</span>
+          </td>
+          <td>
+            <span class="margin-right-4 flagIcon flagEuro">&nbsp;</span>
+            <span>Offenes Verfahren</span>
+          </td>
+          <td class="tdSpace"></td>
+          <td class="tdLabel">
+            <span>Status:</span>
+          </td>
+          <td>
+            <span>Veröffentlicht</span>
+          </td>
+        </tr>
+        <div>
+</div>
+        <div>
+  </div>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <span>
+</span>
+
+  
+
+
+  
+
+  
+
+  
+
+  
+</span>
+			<span>
+		
+	</span>
+			<span id="feedbackPanel">
+  
+</span>
+			<div id="id2">
+		<h2>Vergabeunterlagen</h2>
+
+		
+		<span>
+        <div class="participateContainer">
+            <div class="ribbon-wrapper">
+                <div class="ribbon">teilnehmen</div>
+            </div>
+            <h2>Teilnahme am Verfahren</h2>
+
+            <p class="showInfoIcon margin-right-35">
+                <span class="screenReaderText">Info</span>
+                <b>Ohne Bestätigung</b> der Teilnahme an diesem Verfahren erfolgt <b>keine E-Mail Benachrichtigung</b> über neue Nachrichten der Vergabestelle (z.B. Aktualisierung der Vergabeunterlagen).
+            </p>
+            <p>Bestätigen Sie die Teilnahme am Verfahren um folgende Vorteile nutzen zu können:</p>
+            <ol class="defaultList margin-top--10 margin-left-18">
+                <li>
+                        <span class="text">
+                            Sie werden über neue Nachrichten der Vergabestelle automatisch per E-Mail informiert (z.B. Änderungen an den Vergabeunterlagen).
+                        </span>
+                </li>
+                <li>
+                        <span class="text">
+                            Sie können direkt über den Kommunikationsbereich der Vergabestelle eigene Nachrichten zukommen lassen.
+                        </span>
+                </li>
+                <li>
+                        <span class="text">
+                            Sie können elektr. Angebote / Teilnahmeanträge abgeben, sofern diese Möglichkeit von der Vergabestelle zugelassen wurde.
+                        </span>
+                </li>
+            </ol>
+            <div class="buttonContainer no-border">
+                <a class="participateLink disabled" title="Jetzt teilnehmen">Jetzt teilnehmen</a>
+                <a id="id1" href="#" class="participateLink login" title="Anmelden">Anmelden</a>
+            </div>
+        </div>
+    </span>
+	
+
+		<div id="id3" hidden="" data-wicket-placeholder=""></div>
+		
+		<div class="projectRoomHeads">Anschreiben</div>
+		<span id="id4">
+    
+    <div>
+</div>
+    <table class="margin-bottom-20">
+        <thead>
+        <tr>
+            <th scope="col">
+                Dateiname
+            </th>
+            <th class="table-head-column-width-150" scope="col">
+                Hinzugefügt am
+            </th>
+            <th class="table-head-column-width-100" scope="col">
+                Typ
+            </th>
+            <th class="table-head-column-width-120" scope="col">
+                Größe
+            </th>
+            <th class="table-head-action-column-default" scope="col">
+                Aktion
+            </th>
+        </tr>
+        </thead>
+        <tbody>
+        <span>
+        <tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="1c - Information nach Art. 13 DS-GVO.docx">1c - Information nach Art. 13 DS-GVO.docx</span>
+    </span>
+            </td>
+            <td class="text-center">08.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default docxIcon" title="Typ: docx"></span>
+    </td>
+            <td class="text-center">51,9 KB</td>
+            <td class="text-center">
+        <a href="./documents/address/1c+-+Information+nach+Art.+13+DS-GVO.docx;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="Ausschließlich elektronische Angebotsabgabe.docx">Ausschließlich elektronische Angebotsabgabe.docx</span>
+    </span>
+            </td>
+            <td class="text-center">08.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default docxIcon" title="Typ: docx"></span>
+    </td>
+            <td class="text-center">25,9 KB</td>
+            <td class="text-center">
+        <a href="./documents/address/Ausschlie%25C3%259Flich+elektronische+Angebotsabgabe.docx;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="Begleitschreiben GAEB 01 2026.docx">Begleitschreiben GAEB 01 2026.docx</span>
+    </span>
+            </td>
+            <td class="text-center">08.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default docxIcon" title="Typ: docx"></span>
+    </td>
+            <td class="text-center">13 KB</td>
+            <td class="text-center">
+        <a href="./documents/address/Begleitschreiben+GAEB+01+2026.docx;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="Einladung zur Vergabe EU Stadt Bochum 02 2026.docx">Einladung zur Vergabe EU Stadt Bochum 02 2026.docx</span>
+    </span>
+            </td>
+            <td class="text-center">08.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default docxIcon" title="Typ: docx"></span>
+    </td>
+            <td class="text-center">84,3 KB</td>
+            <td class="text-center">
+        <a href="./documents/address/Einladung+zur+Vergabe+EU+Stadt+Bochum+02+2026.docx;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="Weihnachtsschließung 2026 2027.pdf">Weihnachtsschließung 2026 2027.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">08.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">45,4 KB</td>
+            <td class="text-center">
+        <a href="./documents/address/Weihnachtsschlie%25C3%259Fung+2026+2027.pdf;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr>
+    </span>
+        </tbody>
+        <div>
+</div>
+    </table>
+    <div>
+</div>
+
+
+
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</span>
+		
+		<div class="projectRoomHeads">Leistungsbeschreibungen</div>
+		<span id="id5">
+    
+    <div>
+</div>
+    <table class="margin-bottom-20">
+        <thead>
+        <tr>
+            <th scope="col">
+                Dateiname
+            </th>
+            <th class="table-head-column-width-150" scope="col">
+                Hinzugefügt am
+            </th>
+            <th class="table-head-column-width-100" scope="col">
+                Typ
+            </th>
+            <th class="table-head-column-width-120" scope="col">
+                Größe
+            </th>
+            <th class="table-head-action-column-default" scope="col">
+                Aktion
+            </th>
+        </tr>
+        </thead>
+        <tbody>
+        <span>
+        <tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="2 - LV Trockenbauarbeiten.pdf">2 - LV Trockenbauarbeiten.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">08.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">2,5 MB</td>
+            <td class="text-center">
+        <a href="./documents/serviceDescription/2+-+LV+Trockenbauarbeiten.pdf;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="HdM_XTB_LV_VE 03.07 LV TrockenbauarbeitenX83_O.X83">HdM_XTB_LV_VE 03.07 LV TrockenbauarbeitenX83_O.X83</span>
+    </span>
+            </td>
+            <td class="text-center">08.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default gaebX83Icon" title="Typ: X83"></span>
+    </td>
+            <td class="text-center">1,5 MB</td>
+            <td class="text-center">
+        <a href="./documents/serviceDescription/HdM_XTB_LV_VE+03.07+LV+TrockenbauarbeitenX83_O.X83;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01" class="actionDownloadIcon" title="Die Datei herunterladen"></a><a href="./documents/preview/serviceDescription/HdM_XTB_LV_VE+03.07+LV+TrockenbauarbeitenX83_O.X83;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01?projectId=116682" class="fileManagementContainer geabViewerIcon" title="Datei anzeigen" onclick="OpenBox.show(&#039;preview&#039;, &#039;HdM_XTB_LV_VE 03.07 LV TrockenbauarbeitenX83_O.X83&#039;, &#039;&lt;iframe id=&quot;previewIframe&quot; name=&quot;previewIframe&quot; src=&quot;./documents/preview/serviceDescription/HdM_XTB_LV_VE+03.07+LV+TrockenbauarbeitenX83_O.X83;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01?projectId=116682&quot; width=&quot;800px&quot; class=&quot;openBoxIframe&quot; height=&quot;720px&quot; marginwidth=&quot;0&quot; marginheight=&quot;0&quot; frameborder=&quot;0&quot; style=&quot;height: 896px;&quot;&gt;&lt;/iframe&gt;&#039;);OpenBox.layout(&#039;preview&#039;);OpenBox.resize(&#039;preview&#039;, 800);return false;"></a>
+    </td>
+        </tr>
+    </span>
+        </tbody>
+        <div>
+</div>
+    </table>
+    <div>
+</div>
+
+
+
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</span>
+		
+		<div class="projectRoomHeads">Vom Unternehmen auszufüllende Dokumente</div>
+		<span id="id6">
+    
+    <div>
+</div>
+    <table class="margin-bottom-20">
+        <thead>
+        <tr>
+            <th scope="col">
+                Dateiname
+            </th>
+            <th class="table-head-column-width-150" scope="col">
+                Hinzugefügt am
+            </th>
+            <th class="table-head-column-width-100" scope="col">
+                Typ
+            </th>
+            <th class="table-head-column-width-120" scope="col">
+                Größe
+            </th>
+            <th class="table-head-action-column-default" scope="col">
+                Aktion
+            </th>
+        </tr>
+        </thead>
+        <tbody>
+        <span>
+        <tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="1 - Angebotsschreiben_Stadt Bochum_EU_01_2026.pdf">1 - Angebotsschreiben_Stadt Bochum_EU_01_2026.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">08.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">387,5 KB</td>
+            <td class="text-center">
+        <a href="./documents/filledByCompany/1+-+Angebotsschreiben_Stadt+Bochum_EU_01_2026.pdf;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="1a - Eigenerklärung_Sanktionen_EU.pdf">1a - Eigenerklärung_Sanktionen_EU.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">08.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">69,6 KB</td>
+            <td class="text-center">
+        <a href="./documents/filledByCompany/1a+-+Eigenerkl%25C3%25A4rung_Sanktionen_EU.pdf;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="1e - Eigenerklärung Steuern und Abgaben 01 2026.pdf">1e - Eigenerklärung Steuern und Abgaben 01 2026.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">08.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">53,8 KB</td>
+            <td class="text-center">
+        <a href="./documents/filledByCompany/1e+-+Eigenerkl%25C3%25A4rung+Steuern+und+Abgaben+01+2026.pdf;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="3 - Formblatt 124_Eigenerklärung_zur_Eignung 2019.pdf">3 - Formblatt 124_Eigenerklärung_zur_Eignung 2019.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">08.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">280,2 KB</td>
+            <td class="text-center">
+        <a href="./documents/filledByCompany/3+-+Formblatt+124_Eigenerkl%25C3%25A4rung_zur_Eignung+2019.pdf;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="4 - Formblatt 221.pdf">4 - Formblatt 221.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">08.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">138,2 KB</td>
+            <td class="text-center">
+        <a href="./documents/filledByCompany/4+-+Formblatt+221.pdf;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="5 - Formblatt 222.pdf">5 - Formblatt 222.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">08.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">142,3 KB</td>
+            <td class="text-center">
+        <a href="./documents/filledByCompany/5+-+Formblatt+222.pdf;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="6 - Formblatt 233_Nachunternehmerleistungen.pdf">6 - Formblatt 233_Nachunternehmerleistungen.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">08.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">57,9 KB</td>
+            <td class="text-center">
+        <a href="./documents/filledByCompany/6+-+Formblatt+233_Nachunternehmerleistungen.pdf;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="7 - Formblatt 235_Leistungen_anderer_Unternehmer.pdf">7 - Formblatt 235_Leistungen_anderer_Unternehmer.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">08.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">62,2 KB</td>
+            <td class="text-center">
+        <a href="./documents/filledByCompany/7+-+Formblatt+235_Leistungen_anderer_Unternehmer.pdf;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="8 - Formblatt 236_Verpflichtungserklärung_anderer_Unternehmer.pdf">8 - Formblatt 236_Verpflichtungserklärung_anderer_Unternehmer.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">08.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">64,1 KB</td>
+            <td class="text-center">
+        <a href="./documents/filledByCompany/8+-+Formblatt+236_Verpflichtungserkl%25C3%25A4rung_anderer_Unternehmer.pdf;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr>
+    </span>
+        </tbody>
+        <div>
+</div>
+    </table>
+    <div>
+</div>
+
+
+
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</span>
+		
+		<div class="projectRoomHeads">Vertragsbedingungen</div>
+		<span id="id7">
+    
+    <div>
+</div>
+    <table class="margin-bottom-20">
+        <thead>
+        <tr>
+            <th scope="col">
+                Dateiname
+            </th>
+            <th class="table-head-column-width-150" scope="col">
+                Hinzugefügt am
+            </th>
+            <th class="table-head-column-width-100" scope="col">
+                Typ
+            </th>
+            <th class="table-head-column-width-120" scope="col">
+                Größe
+            </th>
+            <th class="table-head-action-column-default" scope="col">
+                Aktion
+            </th>
+        </tr>
+        </thead>
+        <tbody>
+        <span>
+        <tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="10 - BVB Bau Stadt Bochum 01 2026.pdf">10 - BVB Bau Stadt Bochum 01 2026.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">08.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">324,7 KB</td>
+            <td class="text-center">
+        <a href="./documents/contractCondition/10+-+BVB+Bau+Stadt+Bochum+01+2026.pdf;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="11 - ZVB Bau Stadt Bochum 01 2026.pdf">11 - ZVB Bau Stadt Bochum 01 2026.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">08.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">350,4 KB</td>
+            <td class="text-center">
+        <a href="./documents/contractCondition/11+-+ZVB+Bau+Stadt+Bochum+01+2026.pdf;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr><tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="9 - BVB_Tariftreue_und_Mindestarbeitsbed.2018.pdf">9 - BVB_Tariftreue_und_Mindestarbeitsbed.2018.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">08.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">77,9 KB</td>
+            <td class="text-center">
+        <a href="./documents/contractCondition/9+-+BVB_Tariftreue_und_Mindestarbeitsbed.2018.pdf;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr>
+    </span>
+        </tbody>
+        <div>
+</div>
+    </table>
+    <div>
+</div>
+
+
+
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</span>
+		
+		<div class="projectRoomHeads">Sonstiges</div>
+		<span id="id8">
+    
+    <div>
+</div>
+    <table class="margin-bottom-20">
+        <thead>
+        <tr>
+            <th scope="col">
+                Dateiname
+            </th>
+            <th class="table-head-column-width-150" scope="col">
+                Hinzugefügt am
+            </th>
+            <th class="table-head-column-width-100" scope="col">
+                Typ
+            </th>
+            <th class="table-head-column-width-120" scope="col">
+                Größe
+            </th>
+            <th class="table-head-action-column-default" scope="col">
+                Aktion
+            </th>
+        </tr>
+        </thead>
+        <tbody>
+        <span>
+        <tr>
+            <td class="truncate-data-cell-nowrap">
+                <span>
+        <span data-title-with-breaks="" class="truncate-span-ie8-ie9" title="2a - Anhänge.pdf">2a - Anhänge.pdf</span>
+    </span>
+            </td>
+            <td class="text-center">08.12.2026</td>
+            <td class="text-center">
+    <span class="fileTypeContainer icon-correction cursor-default pdfIcon" title="Typ: pdf"></span>
+    </td>
+            <td class="text-center">59,5 MB</td>
+            <td class="text-center">
+        <a href="./documents/misc/2a+-+Anh%25C3%25A4nge.pdf;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01" class="actionDownloadIcon" title="Die Datei herunterladen"></a>
+    </td>
+        </tr>
+    </span>
+        </tbody>
+        <div>
+</div>
+    </table>
+    <div>
+</div>
+
+
+
+    
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+</span>
+		
+		<span>
+			<div class="csx-project-form">
+				<div class="buttonContainer text-right">
+					<a class="btn" href="./documents/archive/Vergabeunterlagen_CXPSYYSD7GK.zip;jsessionid=mAEWS91BrvgyjmLSU6pF5FvycvJ49K1SQRTJdenX.skrzvmr01" title="Alle Dokumente als ZIP-Datei herunterladen">
+						Alle Dokumente als ZIP-Datei herunterladen
+					</a>
+				</div>
+			</div>
+		</span>
+	
+		<div id="preview">
+		</div>
+
+		
+	</div>
+		</div>
+
+		<!--  FOOTER  -->
+		<div id="footer">
+		
+		<div>
+			<p>
+				<span class="toolLink-mandatorNumberHint mandatorNumber">
+		
+	</span>
+				VMP 11.5.6 <span>
+			| &copy; 2026 
+				<a href="http://www.cosinex.de" title="Startseite cosinex GmbH" target="_blank">cosinex GmbH</a> / <a href="http://www.d-nrw.de" title="Startseite d-NRW" target="_blank">d-NRW</a>
+		</span> |
+				Systemzeit: 09.12.2026 08:44 Uhr |  
+				<a href="https://www.d-nrw.de/impressum" target="_blank">Impressum</a>
+				<span>
+			|
+			<a href="https://www.vergabe.nrw.de/wirtschaft/datenschutz" title="Datenschutz" target="_blank">
+				<span>Datenschutz</span>
+			</a>
+		</span>
+				<span>
+		
+	</span>
+			</p>
+			<div class="tooltip" id="mandatorNumberHint">
+			<table class="margin-bottom-0">
+				<thead>
+					<tr>
+						<th>Mandantennummer</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>
+							Die systemweite interne Identifikationsnummer dieses Mandanten.
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+			<!-- TOP BUTTON  -->
+			<a title="Zum Seitenanfang" class="to-top-button display-block" href="#">
+			    <span class="arrow-up"></span>
+			</a>
+		</div>
+		<span id="LOGIN">
+		
+	</span>
+		
+		
+
+		
+		
+	</div>
+
+		<!--  DEBUG  -->
+		<div id="debug" class="footer">
+		
+	</div>
+
+		<div id="id9" class="dialog-theme-default">
+	
+</div>
+
+		<div id="WaitingBox:bgHidden" class="bgHidden waiting-overlay-offscreen"></div>
+		
+		<div id="WaitingBox:openBox" class="waitingDialogBox">
+			<div id="WaitingBox:openBoxcontent" class="containerLoadingAnim">
+				<div class="loading-anim-box">
+					<span class="spinnerContainer"> <span class="spinner"></span>
+					</span> <span class="work-in-progress-text" id="waitingDialogText">Bitte warten...</span>
+				</div>
+			</div>
+		</div>
+	</div>
+  
+</body>
+</html>

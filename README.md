@@ -1,3 +1,46 @@
+# Running
+Needs a `.env` in the repo root.
+
+```sh
+bun install
+bun run infra:up    # postgres, tika
+bun run db:migrate
+bun run --filter @ignite/worker dev
+bun run --filter @ignite/api dev
+bun run --filter @ignite/web dev
+```
+
+`bun run dev` starts all three, `bun run stack` runs everything in docker.
+
+The worker backfills TED from 2023-10-25 on its first run. To load only recent days, set a fake cursor first:
+
+```sql
+insert into "sourceCursor" (source, "lastLoadedOn") values ('ted', '2026-11-30');
+```
+
+The worker stores tender documents in `DOCUMENTS_DIR` (default `data/documents`) and checks at most `DOCUMENT_PAGE_LIMIT` pages (default 50), rechecking those daily until their tender deadline. It reads their text through Tika at `TIKA_URL` (default `http://localhost:9998`, started by `infra:up`).
+
+Jobs, their retries and errors are in `pgboss.job`; jobs out of retries move to the `*.failed` queues:
+
+```sql
+select name, state, retry_count, start_after, output from pgboss.job where name like 'documents%' order by created_on desc;
+select status, count(*) from "documentLink" group by 1;
+select "extractStatus", "extractError", count(*) from "documentBlob" group by 1, 2;
+```
+
+To download the files of pending document pages to `downloads/`:
+
+```sh
+cd apps/worker
+bun run documents:download --limit 20    # --platform satellite, --out <dir>
+```
+
+# Improvements
+- OCR. Tika doesn't read scans itself: it hands images and image-only PDF pages to an engine, by default
+Tesseract, which `apache/tika:latest-full` includes. `tika-config.json` sets it to German and English. Tika 4.2 can
+also hand them to a vision model (`claude-vlm-parser`, `gemini-vlm-parser`, `openai-vlm-parser`), which may read
+scanned forms, tables and drawings better.
+
 # Requirements
 A tool that keeps a register of German tender notices up to date, categories every notice
 against search sets, and shows which private companies are behind the matches.

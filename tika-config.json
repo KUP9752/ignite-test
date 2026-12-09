@@ -1,0 +1,6 @@
+{
+  "server": {},
+  "text-recognizers": [
+    { "tesseract-ocr-parser": { "language": "deu+eng" } }
+  ]
+}
