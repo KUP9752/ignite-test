@@ -1,3 +1,5 @@
+import { isEmpty, isNullish } from 'remeda';
+
 const hourMs = 3_600_000;
 
 /** A page that was read is checked again a day later. */
@@ -9,3 +11,20 @@ export const retryAt = (now: Date, failCount: number) =>
 
 // some 404s pass within minutes, so a page is given up only after 404s over about 15 hours
 export const notFoundLimit = 5;
+
+// 95% of TED notices that give a deadline are due within 56 days of their publication
+const undatedOpenDays = 60;
+
+export type PageNotice = { publishedOn: Temporal.PlainDate; deadline?: Date | undefined };
+
+/**
+ * When a page's documents stop changing: the latest deadline among its notices, or, when none of
+ * them gives one, 60 days after the latest of them was published.
+ */
+export const pageClosesAt = (notices: readonly PageNotice[]): Date | undefined => {
+    const deadlines = notices.flatMap(({ deadline }) => (isNullish(deadline) ? [] : [deadline.getTime()]));
+    if (!isEmpty(deadlines)) return new Date(Math.max(...deadlines));
+
+    const published = notices.map(({ publishedOn }) => publishedOn).sort(Temporal.PlainDate.compare).at(-1);
+    return isNullish(published) ? undefined : new Date(published.add({ days: undatedOpenDays }).toString());
+};

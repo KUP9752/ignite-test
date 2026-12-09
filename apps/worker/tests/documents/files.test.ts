@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { changedFiles, filesToDownload, removedFiles, type StoredFile } from '../../src/documents/files';
-import { recheckAt, retryAt } from '../../src/documents/schedule';
+import { pageClosesAt, recheckAt, retryAt } from '../../src/documents/schedule';
 
 const stored = (path: string, set: Partial<StoredFile> = {}): StoredFile => ({
     id: `id-${path}`,
@@ -66,5 +66,24 @@ describe('schedule', () => {
 
     test('failures back off from an hour to a day', () => {
         expect([1, 2, 3, 4, 5, 6, 10].map(failCount => hoursLater(retryAt(now, failCount)))).toEqual([1, 2, 4, 8, 16, 24, 24]);
+    });
+
+    const day = (text: string) => Temporal.PlainDate.from(text);
+
+    test('a page closes at the latest deadline of its notices', () => {
+        expect(pageClosesAt([
+            { publishedOn: day('2026-11-02'), deadline: new Date('2026-12-08T09:00:00Z') },
+            { publishedOn: day('2026-11-20'), deadline: new Date('2027-01-12T09:20:00Z') },
+            { publishedOn: day('2026-12-01') },
+        ])).toEqual(new Date('2027-01-12T09:20:00Z'));
+    });
+
+    test('a page whose notices give no deadline closes 60 days after the latest was published', () => {
+        expect(pageClosesAt([{ publishedOn: day('2026-11-02') }, { publishedOn: day('2026-12-01') }]))
+            .toEqual(new Date('2027-01-30T00:00:00Z'));
+    });
+
+    test('a page without notices never closes', () => {
+        expect(pageClosesAt([])).toBeUndefined();
     });
 });

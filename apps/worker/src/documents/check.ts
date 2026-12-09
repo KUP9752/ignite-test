@@ -1,17 +1,49 @@
-import { db, documentBlob, documentFile, documentLink, documentVersion, eq, inArray, sql, type DocumentLink } from '@ignite/db';
+import {
+    db,
+    documentBlob,
+    documentFile,
+    documentLink,
+    documentVersion,
+    eq,
+    inArray,
+    noticeDocumentLink,
+    rawNotice,
+    sql,
+    type DocumentLink,
+} from '@ignite/db';
 import { manifestHash, platformFetcher, storeBlob, type PageListing } from '@ignite/documents';
+import { sourceAdapter } from '@ignite/sources';
 import { isEmpty, isNullish } from 'remeda';
 import type { JobHandler } from '../boss';
 import { changedFiles, filesToDownload, removedFiles, type DownloadedFile } from './files';
-import { notFoundLimit, recheckAt, retryAt } from './schedule';
+import { notFoundLimit, pageClosesAt, recheckAt, retryAt, type PageNotice } from './schedule';
 import { documentsDir } from './store';
 
 type LinkUpdate = Partial<typeof documentLink.$inferInsert>;
 
-/** Stores new and changed files, marks the ones gone, and moves the page on to its next check, in one transaction. */
-const syncFiles = async (link: DocumentLink, listing: Extract<PageListing, { status: 'ok' }>, now: Date) => {
+/** The page's notices, with the deadline their source reads from each. */
+const pageNotices = async (documentLinkId: string): Promise<PageNotice[]> => {
+    const rows = await db
+        .select({ source: rawNotice.source, publishedOn: rawNotice.publishedOn, payload: rawNotice.payload })
+        .from(noticeDocumentLink)
+        .innerJoin(rawNotice, eq(rawNotice.id, noticeDocumentLink.rawNoticeId))
+        .where(eq(noticeDocumentLink.documentLinkId, documentLinkId));
+
+    return rows.map(({ source, publishedOn, payload }) => ({
+        publishedOn,
+        deadline: sourceAdapter(source).noticeDocuments?.(payload).deadline,
+    }));
+};
+
+/** Stores new and changed files, marks the ones gone, and moves the page on to `next`, in one transaction. */
+const syncFiles = async (
+    link: DocumentLink,
+    listing: Extract<PageListing, { status: 'ok' }>,
+    now: Date,
+    next: Pick<LinkUpdate, 'status' | 'nextCheckAt'>,
+) => {
     const manifest = manifestHash(listing.files);
-    const done: LinkUpdate = { status: 'ok', failCount: 0, lastError: null, lastCheckedAt: now, nextCheckAt: recheckAt(now) };
+    const done: LinkUpdate = { ...next, failCount: 0, lastError: null, lastCheckedAt: now };
 
     if (manifest === link.manifestHash) {
         await db.update(documentLink).set(done).where(eq(documentLink.id, link.id));
@@ -85,7 +117,8 @@ const syncFiles = async (link: DocumentLink, listing: Extract<PageListing, { sta
 
 /**
  * Lists a tender page's files through its platform's fetcher and stores the new and changed ones.
- * A page that can't be read gets its next check set back; only the worker's own errors fail the job.
+ * A page read after its deadline is closed: its documents won't change again. A page that can't be
+ * read gets its next check set back; only the worker's own errors fail the job.
  */
 export const checkDocumentPage: JobHandler<'documents.check'> = async ({ data: { documentLinkId } }) => {
     const [link] = await db.select().from(documentLink).where(eq(documentLink.id, documentLinkId));
@@ -103,8 +136,17 @@ export const checkDocumentPage: JobHandler<'documents.check'> = async ({ data: {
     try {
         listing = await fetcher.open(link);
         if (listing.status === 'ok') {
-            const result = await syncFiles(link, listing, now);
-            console.info(`${name}: ${result.files} files, ${result.downloaded} downloaded, ${result.changed} new content, ${result.removed} removed`);
+            const closesAt = pageClosesAt(await pageNotices(link.id));
+            const closed = !isNullish(closesAt) && closesAt <= now;
+            const result = await syncFiles(
+                link,
+                listing,
+                now,
+                closed ? { status: 'closed', nextCheckAt: null } : { status: 'ok', nextCheckAt: recheckAt(now) },
+            );
+            console.info(
+                `${name}: ${result.files} files, ${result.downloaded} downloaded, ${result.changed} new content, ${result.removed} removed${closed ? ', closed' : ''}`,
+            );
             return;
         }
     } catch (error) {
