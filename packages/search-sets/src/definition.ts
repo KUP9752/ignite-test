@@ -43,8 +43,7 @@ const term = strict({
         v.minLength(2, 'A term needs at least 2 characters'),
         v.maxLength(100),
     ),
-    // SEE: part by default, as German packs words into compounds; the judge weeds out what that lets through
-    as: v.optional(v.picklist(termModes), 'part'),
+    as: v.optional(v.picklist(termModes), 'part'), // part by default
     weight,
 });
 
@@ -58,9 +57,15 @@ const cpvCode = strict({
     weight,
 });
 
-// SEE: each term and code counts once per tender, so the best score a tender can reach is the sum of the positive weights
-const bestScore = ({ terms, cpv }: { terms: { weight: number }[]; cpv: { weight: number }[] }) =>
-    sumBy([...terms, ...cpv], signal => Math.max(signal.weight, 0));
+// eachterm and code is counted once per tender, so the best score is the sum of >0 scores
+type BestScoreParams = {
+    terms: { weight: number }[];
+    cpv: { weight: number }[];
+};
+const bestScore = ({ terms, cpv }: BestScoreParams) => sumBy(
+    [...terms, ...cpv],
+    signal => Math.max(signal.weight, 0)
+);
 
 const signals = v.pipe(
     strict({
@@ -119,13 +124,12 @@ const wantedAndRuledOut = ({ allOf, anyOf, noneOf }: MatchRule) => intersection(
 
 const judge = v.pipe(
     strict({
-        // SEE: the default model is written into the parsed definition, so changing it later doesn't change published sets
+        // written into parsed def, so that chaning this later does not change published sets
         model: v.optional(
             v.pipe(v.string(), v.regex(/^claude-[a-z0-9-]+$/, 'Expected a Claude model id such as claude-opus-5-5')),
             'claude-opus-5-5',
         ),
         instructions: text(4000),
-        // SEE: at most 12 questions, so each keeps the judge's attention and a judgement stays cheap
         questions: v.pipe(v.array(question), v.minLength(1, 'Ask at least one question'), v.maxLength(12)),
         match: matchRule,
     }),
