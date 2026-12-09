@@ -10,9 +10,11 @@
     "test": "bun test"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
     "@ignite/companies": "workspace:*",
     "@ignite/db": "workspace:*",
     "@ignite/documents": "workspace:*",
+    "@ignite/search-sets": "workspace:*",
     "@ignite/shared": "workspace:*",
     "@ignite/sources": "workspace:*",
     "pg-boss": "^12.41.0",

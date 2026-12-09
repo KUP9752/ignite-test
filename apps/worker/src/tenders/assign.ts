@@ -115,7 +115,10 @@ export const assignTenders: JobHandler<'tenders.assign'> = async () => {
         const rows = await pendingNotices(unreadable);
         if (isEmpty(rows)) {
             console.info(`[tenders.assign] ${totals.notices} notices, ${totals.created} new tenders, ${totals.merged} merged; none left`);
-            if (totals.notices > 0) await sendJob('companies.assign', {}, { singletonKey: 'companies' });
+            if (totals.notices > 0) {
+                await sendJob('companies.assign', {}, { singletonKey: 'companies' });
+                await sendJob('evaluations.run', {}, { singletonKey: 'evaluations' });
+            }
             return;
         }
 

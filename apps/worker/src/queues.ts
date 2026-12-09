@@ -15,6 +15,7 @@ const checkDocuments = v.object({ documentLinkId: v.pipe(v.string(), v.uuid()) }
 const extractDocument = v.object({ sha256: v.pipe(v.string(), v.regex(/^[0-9a-f]{64}$/)) });
 const assignTenders = v.object({});
 const assignCompanies = v.object({});
+const runEvaluations = v.object({});
 
 const schemas = {
     'notices.plan': planNotices,
@@ -27,6 +28,7 @@ const schemas = {
     'documents.extract.failed': extractDocument,
     'tenders.assign': assignTenders,
     'companies.assign': assignCompanies,
+    'evaluations.run': runEvaluations,
 };
 
 /** What the jobs on each queue carry, as a sender passes it and a handler receives it. */
@@ -130,6 +132,16 @@ export const queues: readonly QueueDefinition[] = [
         policy: 'stately',
         retryLimit: 3,
         retryDelay: 60,
+        expireInSeconds: minutes(10),
+    },
+    {
+        // evaluates tenders against the search sets where the tender, its documents or the set changed;
+        // one runs at a time, one more waits
+        name: 'evaluations.run',
+        policy: 'stately',
+        retryLimit: 3,
+        retryDelay: 60,
+        // a run starts tenders for 4 minutes, then queues the next; the last judge calls can take a minute
         expireInSeconds: minutes(10),
     },
 ];
