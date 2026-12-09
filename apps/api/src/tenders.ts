@@ -1,10 +1,10 @@
-import { vValidator } from '@hono/valibot-validator';
 import { db, sql, type EvaluationOutcome, type JudgeAnswer } from '@ignite/db';
 import { parseSearchSetDefinition, searchSetKey } from '@ignite/search-sets';
 import type { NormalizedNotice } from '@ignite/sources/adapter';
 import { Hono } from 'hono';
 import * as v from 'valibot';
 import { csv } from './csv';
+import { uuidParam, validate } from './validate';
 
 const isoDay = v.pipe(v.string(), v.isoDate());
 
@@ -31,9 +31,7 @@ const listQuery = v.object({
 
 type ListQuery = v.InferOutput<typeof listQuery>;
 
-const validQuery = vValidator('query', listQuery, (result, c) => {
-    if (!result.success) return c.json({ issues: result.issues.map(issue => ({ path: v.getDotPath(issue) ?? '', message: issue.message })) }, 400);
-});
+const validQuery = validate('query', listQuery);
 
 export type TenderRow = {
     id: string;
@@ -227,7 +225,7 @@ export const tenders = new Hono()
         c.header('Content-Disposition', `attachment; filename="${query.set}-${query.outcome}.csv"`);
         return c.body(csv(csvColumns, rows.map(row => ({ ...row, buyers: row.buyers.join('; '), winners: row.winners.join('; '), regions: row.regions.join(' '), sources: row.sources.join(' ') }))));
     })
-    .get('/:id', vValidator('param', v.object({ id: v.pipe(v.string(), v.uuid()) })), async c => {
+    .get('/:id', uuidParam, async c => {
         const detail = await tenderDetail(c.req.valid('param').id);
         if (!detail) return c.json({ issues: [{ path: 'id', message: 'No such tender' }] }, 404);
         return c.json(detail, 200);

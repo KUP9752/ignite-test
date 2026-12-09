@@ -1,12 +1,10 @@
-import { vValidator } from '@hono/valibot-validator';
 import { db, sql, type EvaluationOutcome } from '@ignite/db';
 import { searchSetKey } from '@ignite/search-sets';
 import { Hono } from 'hono';
 import * as v from 'valibot';
+import { uuidParam, validate } from './validate';
 
 export const organisationKinds = ['private', 'public-undertaking', 'authority', 'unknown'] as const;
-
-const issues = (result: { issues: v.BaseIssue<unknown>[] }) => ({ issues: result.issues.map(issue => ({ path: v.getDotPath(issue) ?? '', message: issue.message })) });
 
 const searchQuery = v.object({
     q: v.pipe(v.string(), v.trim(), v.minLength(2, 'Enter at least 2 characters'), v.maxLength(200)),
@@ -164,11 +162,11 @@ const prospects = async ({ set, months }: v.InferOutput<typeof prospectsQuery>) 
     `)) as unknown as Prospect[];
 
 export const companies = new Hono()
-    .get('/', vValidator('query', searchQuery, (result, c) => { if (!result.success) return c.json(issues(result), 400); }), async c =>
+    .get('/', validate('query', searchQuery), async c =>
         c.json(await searchCompanies(c.req.valid('query')), 200))
-    .get('/prospects', vValidator('query', prospectsQuery, (result, c) => { if (!result.success) return c.json(issues(result), 400); }), async c =>
+    .get('/prospects', validate('query', prospectsQuery), async c =>
         c.json(await prospects(c.req.valid('query')), 200))
-    .get('/:id', vValidator('param', v.object({ id: v.pipe(v.string(), v.uuid()) })), async c => {
+    .get('/:id', uuidParam, async c => {
         const detail = await companyDetail(c.req.valid('param').id);
         if (!detail) return c.json({ issues: [{ path: 'id', message: 'No such company' }] }, 404);
         return c.json(detail, 200);

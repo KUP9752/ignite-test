@@ -1,16 +1,8 @@
-import { vValidator } from '@hono/valibot-validator';
 import { db, eq, searchSet, sql, type SearchSet } from '@ignite/db';
-import { type DefinitionIssue, parseSearchSetDefinition, readDefinitionFiles, searchSetKey } from '@ignite/search-sets';
+import { parseSearchSetDefinition, readDefinitionFiles, searchSetKey } from '@ignite/search-sets';
 import { Hono } from 'hono';
 import * as v from 'valibot';
-
-const issuesOf = (issues: v.BaseIssue<unknown>[]): DefinitionIssue[] =>
-    issues.map(issue => ({ path: v.getDotPath(issue) ?? '', message: issue.message }));
-
-const validate = <T extends v.GenericSchema, Target extends 'param' | 'json'>(target: Target, schema: T) =>
-    vValidator(target, schema, (result, c) => {
-        if (!result.success) return c.json({ issues: issuesOf(result.issues) }, 400);
-    });
+import { validate } from './validate';
 
 const keyParam = validate('param', v.object({ key: searchSetKey }));
 
