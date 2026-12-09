@@ -10,11 +10,14 @@ const plainDay = v.pipe(v.string(), v.isoDate(), v.transform(text => Temporal.Pl
 
 const planNotices = v.object({ source: v.string() });
 const fetchNoticeDay = v.object({ source: v.string(), day: plainDay });
+const checkDocuments = v.object({ documentLinkId: v.pipe(v.string(), v.uuid()) });
 
 const schemas = {
     'notices.plan': planNotices,
     'notices.fetch-day': fetchNoticeDay,
     'notices.fetch-day.failed': fetchNoticeDay,
+    'documents.check': checkDocuments,
+    'documents.check.failed': checkDocuments,
 };
 
 /** What the jobs on each queue carry, as a sender passes it and a handler receives it. */
@@ -63,5 +66,21 @@ export const queues: readonly QueueDefinition[] = [
         name: 'notices.plan',
         policy: 'exclusive',
         expireInSeconds: minutes(5),
+    },
+    {
+        name: 'documents.check.failed',
+        retentionSeconds: days(90),
+    },
+    {
+        // one tender page, keyed by its documentLink id: lists its files and stores new and changed ones
+        name: 'documents.check',
+        policy: 'exclusive',
+        // a page that can't be read is tried again through its nextCheckAt; these retries are for the worker's own errors
+        retryLimit: 3,
+        retryDelay: 60,
+        retryBackoff: true,
+        // a page can hold hundreds of MB
+        expireInSeconds: minutes(30),
+        deadLetter: 'documents.check.failed',
     },
 ];

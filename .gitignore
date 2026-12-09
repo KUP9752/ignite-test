@@ -3,6 +3,8 @@ node_modules
 
 # tender documents downloaded by the worker's documents:download script
 downloads
+# the document blob store, when DOCUMENTS_DIR is not set
+data
 
 # output
 out
