@@ -28,7 +28,7 @@
       { "code": "45000000", "weight": -3 },
       { "code": "90900000", "weight": -3 }
     ],
-    "minScore": 3
+    "minScore": 2
   },
   "judge": {
     "instructions": "The Forschungszulage is the German tax credit for research and development. Work counts as R&D when it aims at new knowledge, has an uncertain technical outcome, and follows a planned, systematic approach. Routine work, standard implementation and pure purchases of existing products do not count. Judge the work the contract covers, not who buys it: cleaning a research institute is not R&D, while a city commissioning a new kind of sensor can be.",
