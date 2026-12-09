@@ -1,5 +1,6 @@
 import { XMLParser } from 'fast-xml-parser';
 import { isDefined, isNonNullish, isString, unique } from 'remeda';
+import { plainText } from '../text';
 
 /**
  * One notice version from the Bekanntmachungsservice, as stored in rawNotice.payload.
@@ -73,7 +74,7 @@ export const path = (node: XmlNode, ...names: string[]) =>
 
 export const text = (node: XmlNode | undefined) => {
     const value = node?.['#text'];
-    return isString(value) && value.trim() !== '' ? value.trim() : undefined;
+    return isString(value) && value.trim() !== '' ? plainText(value.trim()) : undefined;
 };
 
 export const texts = (nodes: XmlNode[]) => nodes.map(text).filter(isDefined);

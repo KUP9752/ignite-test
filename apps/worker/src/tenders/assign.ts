@@ -20,7 +20,7 @@ import { sendJob, type JobHandler } from '../boss';
 import { noticeKeys, planTenders } from './plan';
 
 /** Raise when a source's normalize reads notices differently: every stored notice is read again. */
-export const normalizeVersion = 1;
+export const normalizeVersion = 2;
 
 const batchSize = 500;
 

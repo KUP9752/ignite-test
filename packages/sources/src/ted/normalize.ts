@@ -2,6 +2,7 @@ import { isEmpty, isNullish, isNumber, isPlainObject, isString, sumBy, unique, u
 import type { Money, NormalizedNotice, NoticeParty } from '../adapter';
 import { cpvCodes } from '../cpv';
 import { knownAmount } from '../money';
+import { plainText } from '../text';
 
 const list = (value: unknown): unknown[] => (isNullish(value) ? [] : Array.isArray(value) ? value : [value]);
 
@@ -9,7 +10,7 @@ const list = (value: unknown): unknown[] => (isNullish(value) ? [] : Array.isArr
 const inGerman = (value: unknown): unknown =>
     isPlainObject(value) ? (value['deu'] ?? Object.values(value)[0]) : value;
 
-const filled = (value: unknown) => (isString(value) && value.trim() !== '' ? value.trim() : undefined);
+const filled = (value: unknown) => (isString(value) && value.trim() !== '' ? plainText(value.trim()) : undefined);
 
 const strings = (value: unknown) => list(inGerman(value)).map(filled).filter(isString);
 
