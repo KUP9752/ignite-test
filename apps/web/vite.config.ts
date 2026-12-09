@@ -8,4 +8,7 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
+  server: {
+    proxy: { '/api': process.env.API_URL ?? 'http://localhost:5000' },
+  },
 })
