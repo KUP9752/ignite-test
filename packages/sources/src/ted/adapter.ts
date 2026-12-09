@@ -3,6 +3,7 @@ import type { RawNoticeInput, SourceAdapter } from "../adapter";
 import type { TedField } from ".";
 import { tedClient } from "./client";
 import { tedNoticeDocuments } from "./documents";
+import { normalizeTedNotice } from "./normalize";
 
 const tedFields: TedField[] = [
     'publication-number',
@@ -64,6 +65,7 @@ export const tedAdapter: SourceAdapter = {
     source: 'ted',
     startDay: Temporal.PlainDate.from('2023-10-25'),
     noticeDocuments: tedNoticeDocuments,
+    normalize: normalizeTedNotice,
     fetchDay: async (day: Temporal.PlainDate) => {
         const rows: RawNoticeInput[] = [];
         let token: string | undefined;

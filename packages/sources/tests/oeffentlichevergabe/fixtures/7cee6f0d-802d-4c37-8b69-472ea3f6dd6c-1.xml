@@ -1,0 +1,110 @@
+<can:ContractAwardNotice xmlns:can="urn:oasis:names:specification:ubl:schema:xsd:ContractAwardNotice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2" xmlns:efac="http://data.europa.eu/p27/eforms-ubl-extension-aggregate-components/1" xmlns:efbc="http://data.europa.eu/p27/eforms-ubl-extension-basic-components/1" xmlns:efext="http://data.europa.eu/p27/eforms-ubl-extensions/1" xmlns:ext="urn:oasis:names:specification:ubl:schema:xsd:CommonExtensionComponents-2">
+   <cbc:UBLVersionID>2.3</cbc:UBLVersionID>
+   <cbc:CustomizationID>eforms-sdk-0.1</cbc:CustomizationID>
+   <cbc:ID>7cee6f0d-802d-4c37-8b69-472ea3f6dd6c</cbc:ID>
+   <cbc:ContractFolderID>21aaeacf-59cd-4650-bd52-7f468bd0add0</cbc:ContractFolderID>
+   <cbc:IssueDate>2026-12-02+01:00</cbc:IssueDate>
+   <cbc:IssueTime>13:05:23+01:00</cbc:IssueTime>
+   <cbc:VersionID>1</cbc:VersionID>
+   <cbc:RequestedPublicationDate>2026-10-28</cbc:RequestedPublicationDate>
+   <cbc:RegulatoryDomain>de-uvgo</cbc:RegulatoryDomain>
+   <cbc:NoticeTypeCode listName="result">can-standard</cbc:NoticeTypeCode>
+   <cbc:NoticeLanguageCode>DEU</cbc:NoticeLanguageCode>
+   <cac:ContractingParty>
+      <cac:Party>
+         <cac:PartyName>
+            <cbc:Name languageID="DEU">Thüringer Institut für Lehrerfortbildung, Lehrplanentwicklung und Medien</cbc:Name>
+         </cac:PartyName>
+         <cac:PostalAddress>
+            <cbc:StreetName>Heinrich-Heine-Allee 2-4</cbc:StreetName>
+            <cbc:CityName>Bad Berka</cbc:CityName>
+            <cbc:PostalZone>99438</cbc:PostalZone>
+            <cac:Country>
+               <cbc:IdentificationCode>DEU</cbc:IdentificationCode>
+            </cac:Country>
+         </cac:PostalAddress>
+         
+         <cac:ServiceProviderParty>
+            <cbc:ServiceTypeCode listName="organisation-role">ted-esen</cbc:ServiceTypeCode>
+            <cac:Party>
+               <cbc:EndpointID>http://bescha.bund.de:9930:DE122268496</cbc:EndpointID>
+               <cac:PartyName>
+                  <cbc:Name>Beschaffungsamt des BMI</cbc:Name>
+               </cac:PartyName>
+               <cac:PostalAddress>
+                  <cbc:StreetName>Brühler Str. 3</cbc:StreetName>
+                  <cbc:CityName>Bonn</cbc:CityName>
+                  <cbc:PostalZone>53119</cbc:PostalZone>
+                  <cbc:CountrySubentityCode listName="nuts">DEA22</cbc:CountrySubentityCode>
+                  <cac:Country>
+                     <cbc:IdentificationCode>DEU</cbc:IdentificationCode>
+                  </cac:Country>
+               </cac:PostalAddress>
+               <cac:PartyLegalEntity>
+                  <cbc:CompanyID>0204: 991-1405-10</cbc:CompanyID>
+               </cac:PartyLegalEntity>
+               
+            </cac:Party>
+         </cac:ServiceProviderParty>
+      </cac:Party>
+   </cac:ContractingParty>
+   <cac:TenderingProcess>
+      <cbc:ProcedureCode listName="procurement-procedure-type">de-comp-wo-call</cbc:ProcedureCode>
+   </cac:TenderingProcess>
+   <cac:ProcurementProject>
+      <cbc:ID schemeName="InternalID">ThILLM-VoT 02-2026</cbc:ID>
+      <cbc:Name languageID="DEU">Lieferung und Aufbau von 10 Interaktiven Touchdisplays einschließlich Zubehör</cbc:Name>
+      <cbc:Description languageID="DEU">Lieferung und Aufbau von 10 Interaktiven Touchdisplays einschließlich Zubehör (siehe Leistungsbeschreibung)</cbc:Description>
+      <cbc:Note languageID="DEU">Bestimmungen über die Ausführungsfrist: Mitte Dezember 2026</cbc:Note>
+   </cac:ProcurementProject>
+   <cac:ProcurementProjectLot>
+      <cbc:ID schemeName="Lot">LOT-0000</cbc:ID>
+      <cac:TenderingTerms>
+         <cac:RequiredFinancialGuarantee>
+            <cbc:GuaranteeTypeCode listName="required-guarantee">none</cbc:GuaranteeTypeCode>
+         </cac:RequiredFinancialGuarantee>
+      </cac:TenderingTerms>
+      <cac:ProcurementProject>
+         <cbc:ID schemeName="InternalID">ThILLM-VoT 02-2026</cbc:ID>
+         <cbc:Name languageID="DEU">Lieferung und Aufbau von 10 Interaktiven Touchdisplays einschließlich Zubehör</cbc:Name>
+         <cbc:Description languageID="DEU">Lieferung und Aufbau von 10 Interaktiven Touchdisplays einschließlich Zubehör (siehe Leistungsbeschreibung)</cbc:Description>
+         <cbc:Note languageID="DEU">Bestimmungen über die Ausführungsfrist: Mitte Dezember 2026</cbc:Note>
+         <cac:PlannedPeriod>
+            <cbc:DescriptionCode listName="timeperiod">UNKNOWN</cbc:DescriptionCode>
+         </cac:PlannedPeriod>
+      </cac:ProcurementProject>
+   </cac:ProcurementProjectLot>
+   <cac:TenderResult>
+      <cbc:TenderResultCode listName="winner-selection-status">selec-w</cbc:TenderResultCode>
+      <cbc:AwardDate>2000-01-01</cbc:AwardDate>
+      <cac:WinningParty>
+         <cac:Party>
+            <cac:PartyName>
+               <cbc:Name>Hansa Computer GmbH</cbc:Name>
+            </cac:PartyName>
+            <cac:ServiceProviderParty>
+               <cbc:ServiceTypeCode listName="organisation-role">ted-esen</cbc:ServiceTypeCode>
+               <cac:Party>
+                  <cbc:EndpointID>http://bescha.bund.de:9930:DE122268496</cbc:EndpointID>
+                  <cac:PartyName>
+                     <cbc:Name>Beschaffungsamt des BMI</cbc:Name>
+                  </cac:PartyName>
+                  <cac:PostalAddress>
+                     <cbc:StreetName>Brühler Str. 3</cbc:StreetName>
+                     <cbc:CityName>Bonn</cbc:CityName>
+                     <cbc:PostalZone>53119</cbc:PostalZone>
+                     <cbc:CountrySubentityCode listName="nuts">DEA22</cbc:CountrySubentityCode>
+                     <cac:Country>
+                        <cbc:IdentificationCode>DEU</cbc:IdentificationCode>
+                     </cac:Country>
+                  </cac:PostalAddress>
+                  <cac:PartyLegalEntity>
+                     <cbc:CompanyID>0204: 991-1405-10</cbc:CompanyID>
+                  </cac:PartyLegalEntity>
+                  
+               </cac:Party>
+            </cac:ServiceProviderParty>
+         </cac:Party>
+      </cac:WinningParty>
+   </cac:TenderResult>
+</can:ContractAwardNotice>

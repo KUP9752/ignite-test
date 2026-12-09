@@ -1,6 +1,7 @@
 import { unzipSync } from 'fflate';
 import type { RawNoticeInput, SourceAdapter } from '../adapter';
 import { fetchExport } from './client';
+import { normalizeOeffentlichevergabeNotice } from './normalize';
 import { parseNotice } from './notice';
 
 export const oeffentlichevergabeSource = 'oeffentlichevergabe';
@@ -42,6 +43,7 @@ export const oeffentlichevergabeAdapter: SourceAdapter = {
     // 2022-12-12 is a one-off import of 114,354 older notices (157 MB zipped, 632 MB of XML), too large
     // for one fetch-day job to hold or insert at once. 2022-12-13 is the first ordinary day (~1 MB)
     startDay: Temporal.PlainDate.from('2022-12-13'),
+    normalize: normalizeOeffentlichevergabeNotice,
     fetchDay: async (day: Temporal.PlainDate) => {
         // the eForms export, not OCDS: OCDS is converted from it and leaves out the legal basis and
         // most of the notice (a 139 KB notice comes out as 9 KB); the version survives only in a URL
