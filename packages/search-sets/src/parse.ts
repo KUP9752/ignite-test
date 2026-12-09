@@ -17,7 +17,8 @@ export type ParsedDefinition =
  */
 export const parseSearchSetDefinition = (input: unknown): ParsedDefinition => {
     const result = v.safeParse(searchSetDefinition, input);
-    if (result.success) return { ok: true, definition: result.output };
+    
+    if (result.success) return {ok: true, definition: result.output };
 
     return {
         ok: false,

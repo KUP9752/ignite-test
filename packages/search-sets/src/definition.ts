@@ -127,7 +127,7 @@ const judge = v.pipe(
         // written into parsed def, so that chaning this later does not change published sets
         model: v.optional(
             v.pipe(v.string(), v.regex(/^claude-[a-z0-9-]+$/, 'Expected a Claude model id such as claude-opus-5-5')),
-            'claude-opus-5-5',
+            'claude-haiku-5-5',
         ),
         instructions: text(4000),
         questions: v.pipe(v.array(question), v.minLength(1, 'Ask at least one question'), v.maxLength(12)),
