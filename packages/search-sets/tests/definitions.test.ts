@@ -1,21 +1,19 @@
 import { expect, test } from 'bun:test';
-import { Glob } from 'bun';
-import { basename } from 'node:path';
 import * as v from 'valibot';
 import { searchSetKey } from '../src/definition';
+import { readDefinitionFiles } from '../src/files';
 import { parseSearchSetDefinition } from '../src/parse';
 
-const definitionsDir = `${import.meta.dir}/../definitions`;
-const files = Array.from(new Glob('*.json').scanSync(definitionsDir));
+const files = await readDefinitionFiles();
 
 test('there are definitions to check', () => {
-    expect(files).toContain('forschungszulage.json');
+    expect(files.map(file => file.key)).toContain('forschungszulage');
 });
 
-test.each(files)('%s is named by a key and parses to a definition that parses to itself', async file => {
-    expect(v.is(searchSetKey, basename(file, '.json'))).toBe(true);
+test.each(files)('$key is named by a key and parses to a definition that parses to itself', ({ key, input }) => {
+    expect(v.is(searchSetKey, key)).toBe(true);
 
-    const first = parseSearchSetDefinition(await Bun.file(`${definitionsDir}/${file}`).json());
+    const first = parseSearchSetDefinition(input);
     expect(first).toMatchObject({ ok: true });
     if (!first.ok) return;
 
